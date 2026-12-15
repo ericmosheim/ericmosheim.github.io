@@ -348,11 +348,10 @@ window.SITE_DATA = {
         "I then moved from images to physical experiments. Paper models and cardboard prototypes let me test how slatted forms throw light, which cuts and curves made the strongest rays, and how a bulb behaves inside each shape. I kept the experiments that worked and pushed them further, scaling the form up until the light washed the whole room. The final lamp is built in poplar, and it brings the film’s atmosphere into a space that feels calm and relaxed."
       ],
       "images": [
-        {"src": "img/burst-1.jpg", "cap": ""},
         {"src": "img/burst-2.jpg", "cap": ""},
-        {"src": "img/burst-3.jpg", "cap": ""},
-        {"src": "img/burst-4.jpg", "cap": ""},
-        {"src": "img/burst-5.jpg", "cap": ""}
+        {"src": "img/burst-1.jpg", "cap": ""},
+        {"title": " "},
+        {"row": [{"src": "img/burst-4.jpg", "cap": ""}, {"src": "img/burst-5.jpg", "cap": ""}], "cap": "Cardboard prototype, and a still from Burst City."}
       ],
       "placeholders": 0,
       "caps": {}
