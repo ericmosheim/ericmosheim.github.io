@@ -185,8 +185,8 @@ window.SITE_DATA = {
       "text": ["I aimed to capture the essence of woodworking: the mastery of shaping and controlling raw timber into enduring structures. With that as the central idea, I used steel rods, similar to a truss rod in a guitar neck, to make “wooden” legs resistant to warping. Taking inspiration from Shaker furniture, I blended future-proofing industrialization with timeless tradition in the final form."],
       "images": [
         {"src": "img/birch-table-1.jpg", "cap": ""},
-        {"src": "img/birch-table-2.jpg", "cap": ""},
-        {"src": "img/birch-table-3.jpg", "cap": ""}
+        {"src": "img/birch-table-3.jpg", "cap": ""},
+        {"src": "img/birch-table-2.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}
