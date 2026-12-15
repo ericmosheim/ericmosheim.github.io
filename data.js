@@ -36,12 +36,15 @@ window.SITE_DATA = {
         ["Exhibited", "Horse show, Joint NYC"],
         ["Dimensions", "[confirm]"]
       ],
-      "text": ["A wall cabinet made for a horse show at Joint NYC. The door carries a horse portrait carved as a halftone, and inside is a small altar of horse things: a horseshoe I found hiking with my family, and a stack of CDs by bands and albums with horses in their names or titles."],
+      "text": [
+        "A wall cabinet with a horse portrait carved into the door as a halftone. Inside is a small altar of horse things: a horseshoe I found hiking with my family, and a stack of CDs by bands and albums with horses in their names or titles.",
+        "Exhibited at Joint NYC on December 12, 2026."
+      ],
       "images": [
         {"src": "img/horse-altar-1.jpg", "cap": ""},
         {"src": "img/horse-altar-2.jpg", "cap": ""},
-        {"src": "img/horse-altar-3.jpg", "cap": ""},
-        {"src": "img/horse-altar-4.jpg", "cap": ""}
+        {"src": "img/horse-altar-3.jpg", "cap": "", "zoom": true},
+        {"src": "img/horse-altar-4.jpg", "cap": "The altar in Joint NYC."}
       ],
       "placeholders": 0,
       "caps": {}
