@@ -140,7 +140,7 @@ window.SITE_DATA = {
         ["Venue", "Fredericks and Mae, 6 Allen St, New York"]
       ],
       "text": [
-        "A group furniture show I curated with Max Hurley, named for the surrealist drawing game in which each player adds to a figure without seeing the rest. We invited around 30 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
+        "A group furniture show I curated with Max Hurley at Fredericks and Mae in New York, named for the surrealist drawing game in which each player adds to a figure without seeing the rest. We invited 36 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
         "We made the seats. The legs were then grouped at random in threes and attached, so no one knew what their leg would stand beside. Each stool is the result of three separate decisions and could not have been planned."
       ],
       "images": [
