@@ -265,7 +265,7 @@ function projectFlow(it){
     if(b.type==='title'){cls+=' tt';inner='<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p><h1 class="t">'+esc(it.title)+'</h1><p class="season">'+esc(it.season||'')+'</p>'}
     else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>'}
     else if(b.type==='row'){cls+=' rw';inner=b.row.map(function(r){return '<figure>'+media(r,it.title)+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')}
-    else if(b.type==='text'){inner=(b.head?'<h2 class="hd">'+esc(b.head)+'</h2>':'')+'<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+'</div>'}
+    else if(b.type==='text'){inner=(b.head?'<h2 class="hd">'+esc(b.head)+'</h2>':'')+'<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+(b.rows?'<dl class="specs">'+b.rows.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'')+'</div>'}
     else if(b.type==='specs'){inner='<div class="body">'+specs+longs+'</div>'}
     var attr='', m='';
     if(b.stage){
