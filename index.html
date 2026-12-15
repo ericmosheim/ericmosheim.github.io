@@ -9,13 +9,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
+@property --ink{syntax:'<color>';inherits:true;initial-value:#111}
+@property --gray{syntax:'<color>';inherits:true;initial-value:#9a9a9a}
+@property --soft{syntax:'<color>';inherits:true;initial-value:#edeae2}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#f8f6f0}
+@property --cap{syntax:'<color>';inherits:true;initial-value:#444}
+@property --rule{syntax:'<color>';inherits:true;initial-value:#dad7ce}
+@property --blue{syntax:'<color>';inherits:true;initial-value:#2c62b6}
+@property --red{syntax:'<color>';inherits:true;initial-value:#d2321f}
+@property --green{syntax:'<color>';inherits:true;initial-value:#2f8f3f}
+@property --orange{syntax:'<color>';inherits:true;initial-value:#e8820c}
 :root{
+  transition:--ink .7s ease,--gray .7s ease,--soft .7s ease,--bg .7s ease,--cap .7s ease,--rule .7s ease,--blue .7s ease,--red .7s ease,--green .7s ease,--orange .7s ease;
   --ink:#111; --gray:#9a9a9a; --soft:#edeae2; --bg:#f8f6f0; --cap:#444; --rule:#dad7ce;
   --blue:#2c62b6; --red:#d2321f; --green:#2f8f3f; --orange:#e8820c;
   --sans:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.65,0,.35,1);
   color-scheme:light;
 }
+@media (prefers-reduced-motion:reduce){:root{transition:none}}
 html.dark{color-scheme:dark;--ink:#ece8df; --gray:#8d897f; --soft:#22211f; --bg:#121110; --cap:#b9b5ab; --rule:#34322e; --blue:#5b92e6; --red:#e8503a; --green:#4cb65f; --orange:#f09a2c}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -222,6 +234,7 @@ function stageShow(slug){
   g.innerHTML=im?'<img'+(it.hover?' class="sh"':'')+' src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
   var el=g.querySelector('img');if(el){var go=function(){requestAnimationFrame(function(){el.classList.add('on')})};if(el.complete)go();else el.onload=go}
 }
+function setDark(slug){var it=bySlug(slug);document.documentElement.classList.toggle('dark',!!(it&&it.section==='lighting'))}
 function stageClear(){var g=document.getElementById('stg');if(g){var i=g.querySelector('img');if(i)i.classList.remove('on')}}
 
 function figure(im,title){if(/\.mp4$/.test(im.src))return '<figure><video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video></figure>';return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'"></figure>'}
@@ -322,10 +335,10 @@ function show(mode,cur,txt,imgs,title,cls){
   $txt.innerHTML=txt;$imgs.innerHTML=imgs;
   if(mode==='home'){
     $nav.querySelectorAll('a.hv').forEach(function(a){
-      a.addEventListener('mouseenter',function(){stageShow(a.dataset.slug)});
-      a.addEventListener('focus',function(){stageShow(a.dataset.slug)});
+      a.addEventListener('mouseenter',function(){stageShow(a.dataset.slug);setDark(a.dataset.slug)});
+      a.addEventListener('focus',function(){stageShow(a.dataset.slug);setDark(a.dataset.slug)});
     });
-    $nav.onmouseleave=stageClear;
+    $nav.onmouseleave=function(){stageClear();document.documentElement.classList.remove('dark')};
   }else{$nav.onmouseleave=null}
   var tx=document.querySelector('.txt');tx.style.position='';if(tx.offsetHeight>window.innerHeight-24&&window.innerWidth>860)tx.style.position='static';
   document.title=title;window.scrollTo(0,0);tick();
