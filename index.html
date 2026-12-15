@@ -108,6 +108,7 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:var(--c
 .scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .scene.on{opacity:1}
 .scene.on img{cursor:zoom-in;pointer-events:auto}
+.scene.nz img,.mscene.nz img{cursor:default}
 .mscene img,.blk.zm img{cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #zoom.on{display:flex}
@@ -259,8 +260,8 @@ function media(im,alt){
 }
 function fig(im,alt){return '<figure>'+media(im,alt)+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
 function sceneOf(st){
-  if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images};
-  return {layout:'one',images:[st]};
+  if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images,zoom:st.zoom};
+  return {layout:'one',images:[st],zoom:st.zoom};
 }
 function defaultFlow(it){
   var im=it.images, f=[], hero=im[0], k=1;
@@ -290,7 +291,7 @@ function projectFlow(it){
     var attr='', m='';
     if(b.stage){
       var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
-      m='<div class="mscene '+(sc.layout==='row'?'row':'')+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>';
+      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
   });
@@ -298,7 +299,7 @@ function projectFlow(it){
   h+='<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
   var hero;
   if(scenes.length){
-    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(i===0?' on':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
+    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(i===0?' on':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
 }
@@ -368,7 +369,7 @@ function route(){
     var t=e.target;
     if(t.closest&&t.closest('.zn')){e.stopPropagation();step(t.closest('.zn').classList.contains('zp')?-1:1);return}
     if(t.closest&&t.closest('#zoom')){if(t===zi&&!z.classList.contains('full')){z.classList.add('full');z.scrollLeft=(zi.offsetWidth-z.clientWidth)/2;z.scrollTop=(zi.offsetHeight-z.clientHeight)/2}else close();return}
-    if(t.tagName==='IMG'&&t.closest('.scene.on,.mscene,.blk.zm')){
+    if(t.tagName==='IMG'&&t.closest('.scene.on,.mscene,.blk.zm')&&!t.closest('.nz')){
       var sc=t.closest('.scene,.mscene');
       grp=sc?[].slice.call(sc.querySelectorAll('img')):[t];
       var n=grp.indexOf(t);if(n<0){grp=[t];n=0}

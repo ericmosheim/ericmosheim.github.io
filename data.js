@@ -151,8 +151,7 @@ window.SITE_DATA = {
       "date": "2025-06",
       "season": "Summer 2025",
       "specs": [
-        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"],
-        ["Exhibited at", "Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025"]
+        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"]
       ],
       "text": [
         "A furniture experiment I curated with Max Hurley, based on the surrealist game of the same name, in which each player adds to a figure without seeing the rest. We invited 39 designers, from established names to emerging makers, to each design and build a single stool leg. The only rule was that it be 15 inches tall.",
@@ -164,12 +163,13 @@ window.SITE_DATA = {
       "placeholders": 0,
       "caps": {},
       "flow": [
-        {"type": "title", "stage": {"src": "img/exquisite-corpse-1.jpg"}},
+        {"type": "title", "stage": {"src": "img/exquisite-corpse-1.jpg", "zoom": false}},
         {"type": "text"},
+        {"type": "text", "paras": [], "rows": [["Exhibited at", "Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025"]]},
         {"type": "img", "src": "img/exquisite-corpse-2.jpg"},
         {"type": "specs"},
         {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
-        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg"}]}, "head": "My leg", "rows": [["Materials", "Dust hose, acrylic, silicone, LEDs"], ["Alongside", "Alexis and Ginger’s and Zane Keating-Bell’s legs"]]}
+        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg"}], "zoom": false}, "head": "My leg", "rows": [["Materials", "Dust hose, acrylic, silicone, LEDs"]]}
       ]
     },
     {
