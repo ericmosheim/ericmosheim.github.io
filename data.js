@@ -180,7 +180,7 @@ window.SITE_DATA = {
       "date": "2023-03",
       "season": "Spring 2023",
       "specs": [
-        ["Materials", "Maple top, steel rod, birch sticks (thanks Emma)"]
+        ["Materials", "Maple, Steel rod, Birch logs from Minnesota"]
       ],
       "text": ["I aimed to capture the essence of woodworking: the mastery of shaping and controlling raw timber into enduring structures. With that as the central idea, I used steel rods, similar to a truss rod in a guitar neck, to make “wooden” legs resistant to warping. Taking inspiration from Shaker furniture, I blended future-proofing industrialization with timeless tradition."],
       "images": [
