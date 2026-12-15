@@ -96,7 +96,7 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:var(--c
 .scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .scene.on{opacity:1}
 .scene.on img{cursor:zoom-in;pointer-events:auto}
-.mscene img,.blk img{cursor:zoom-in}
+.mscene img,.blk.zm img{cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #zoom.on{display:flex}
 #zoom img{max-width:94vw;max-height:94vh;width:auto;height:auto;display:block}
@@ -251,7 +251,7 @@ function defaultFlow(it){
   for(;k<im.length;k++){
     var x=im[k];
     if('title' in x) f.push({type:'rule',label:x.title.trim()});
-    else if(x.row) f.push({type:'row',row:x.row,cap:x.cap});
+    else if(x.row) f.push({type:'row',row:x.row,cap:x.cap,zoom:x.zoom});
     else f.push({type:'img',src:x.src,cap:x.cap});
   }
   return f;
@@ -262,7 +262,7 @@ function projectFlow(it){
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
   f.forEach(function(b){
-    var inner='', cls='blk'+(b.gap?' big':''), lab=('label' in b||b.type==='rule')?'<div class="brk">'+esc((b.label||'').trim())+'</div>':'';
+    var inner='', cls='blk'+(b.gap?' big':'')+(b.zoom?' zm':''), lab=('label' in b||b.type==='rule')?'<div class="brk">'+esc((b.label||'').trim())+'</div>':'';
     if(b.type==='title'){cls+=' tt';inner='<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p><h1 class="t">'+esc(it.title)+'</h1><p class="season">'+esc(it.season||'')+'</p>'}
     else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>'}
     else if(b.type==='row'){cls+=' rw';inner=b.row.map(function(r){return '<figure>'+media(r,it.title)+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')}
@@ -345,7 +345,7 @@ function route(){
   document.addEventListener('click',function(e){
     var t=e.target;
     if(t.closest&&t.closest('#zoom')){close();return}
-    if(t.tagName==='IMG'&&t.closest('.scene.on,.mscene,.blk')){zi.src=t.currentSrc||t.src;z.classList.add('on')}
+    if(t.tagName==='IMG'&&t.closest('.scene.on,.mscene,.blk.zm')){zi.src=t.currentSrc||t.src;z.classList.add('on')}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   window.addEventListener('hashchange',close);

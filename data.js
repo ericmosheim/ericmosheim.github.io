@@ -366,7 +366,7 @@ window.SITE_DATA = {
         {"src": "img/burst-2.jpg", "cap": ""},
         {"src": "img/burst-1.jpg", "cap": ""},
         {"title": " "},
-        {"row": [{"src": "img/burst-4.jpg", "cap": "Cardboard prototype"}, {"src": "img/burst-5.jpg", "cap": "Burst City"}], "cap": ""}
+        {"row": [{"src": "img/burst-4.jpg", "cap": "Cardboard prototype"}, {"src": "img/burst-5.jpg", "cap": "Burst City"}], "cap": "", "zoom": true}
       ],
       "placeholders": 0,
       "caps": {}
