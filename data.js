@@ -151,12 +151,12 @@ window.SITE_DATA = {
       "date": "2025-06",
       "season": "Summer 2025",
       "specs": [
-        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"]
+        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"],
+        ["Exhibited at", "Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025"]
       ],
       "text": [
         "A furniture experiment I curated with Max Hurley, based on the surrealist game of the same name, in which each player adds to a figure without seeing the rest. We invited 39 designers, from established names to emerging makers, to each design and build a single stool leg. The only rule was that it be 15 inches tall.",
-        "We made the seats. The legs were grouped in threes in the order they arrived, making 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces come together.",
-        "The show was at Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025."
+        "We made the seats. The legs were grouped in threes in the order they arrived, making 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces come together."
       ],
       "images": [
         {"src": "img/exquisite-corpse-1.jpg", "cap": ""}
