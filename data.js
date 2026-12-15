@@ -125,7 +125,7 @@ window.SITE_DATA = {
         ["Materials", "Ash, Paper, Hardware"],
         ["Dimensions", "[confirm]"]
       ],
-      "text": ["This light is made from ash that fell on a friend’s property in West Virginia. It was milled by a local Amish man, carried to school, and passed along to me as a piece no one wanted. Insects had riddled the wood with small holes. I kept the panels thin enough for light to pass through them, so the lamp shows what lived in the tree. I see the holes as evidence of life, not damage, and the light as a way of accepting them."],
+      "text": ["This light is made from ash that fell on a friend’s property in West Virginia. It was milled by a local Amish man, carried to school, and passed along to me as a piece no one wanted. Insects had riddled the wood with small holes. I kept the panels thin enough for light to pass through them, so the lamp shows what lived in the tree. I see the holes as evidence of life, not damage, and the light as a way of celebrating them."],
       "images": [
         {"src": "img/ash-light-1.jpg", "cap": ""},
         {"src": "img/ash-light-2.jpg", "cap": ""},
