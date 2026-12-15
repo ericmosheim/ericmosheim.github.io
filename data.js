@@ -178,10 +178,15 @@ window.SITE_DATA = {
       ],
       "text": [
         "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/).",
-        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair from materials we produced ourselves, at their most basic level. Overseeing every step of production made the materials trustworthy, with moral and carbon-positive consequences. The systems we rely on for recycling and for ensuring sustainable, humane practices are unreliable. The FSC was established to create an international system for certifying sustainable lumber, but critics say it has mostly served as cover for trafficking in illegal timber. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, we used recycled paper and natural adhesives to make a paper pulp that emulates the structure and durability of wood. We made our own wood from scratch."
+        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair from materials we produced ourselves, at their most basic level. Overseeing every step of production made the materials trustworthy, with moral and carbon-positive consequences. The systems we rely on for recycling and for ensuring sustainable, humane practices are unreliable. The FSC was established to create an international system for certifying sustainable lumber, but critics say it has mostly served as cover for trafficking in illegal timber. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, we used recycled paper and natural adhesives to make a paper pulp that emulates the structure and durability of wood. We made our own wood from scratch.",
+        "The chair shown is a prototype, built in wood and dressed with our felt. The paper pulp samples are our material studies."
       ],
-      "images": [],
-      "placeholders": 3,
+      "images": [
+        {"src": "img/from-scratch-1.jpg", "cap": ""},
+        {"src": "img/from-scratch-2.jpg", "cap": ""},
+        {"src": "img/from-scratch-3.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
       "caps": {}
     },
     {
@@ -337,7 +342,9 @@ window.SITE_DATA = {
       "images": [
         {"src": "img/burst-1.jpg", "cap": ""},
         {"src": "img/burst-2.jpg", "cap": ""},
-        {"src": "img/burst-3.jpg", "cap": ""}
+        {"src": "img/burst-3.jpg", "cap": ""},
+        {"src": "img/burst-4.jpg", "cap": ""},
+        {"src": "img/burst-5.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}
