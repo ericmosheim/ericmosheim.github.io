@@ -32,7 +32,7 @@ window.SITE_DATA = {
       "date": "2026-12",
       "season": "Winter 2026",
       "specs": [
-        ["Materials", "Walnut, found objects [confirm]"],
+        ["Materials", "Iroko, Walnut, Brass, Hardware"],
         ["Exhibited", "Horse show, Joint NYC"],
         ["Dimensions", "[confirm]"]
       ],
