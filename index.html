@@ -80,9 +80,14 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .stk figure{margin:0 0 2vw;width:100%;display:flex;justify-content:center}
 .body p a{text-decoration:underline;text-underline-offset:2px}
 .body p a:hover{color:var(--gray)}
-.longspec{margin:1vw 0 0;font-size:clamp(12px,.95vw,14px);line-height:1.5;max-width:70ch}
+.longspec{margin:1.6em 0 0;font-size:clamp(11px,.85vw,13px);line-height:1.45}
 .longspec span{display:block;color:var(--gray);margin-bottom:.3em}
 .longspec p{margin:0}
+.stk .brk{width:100%;margin:2vw 0 1.6vw;padding-top:.9vw;border-top:1px solid #d8d8d8;color:var(--gray);font-size:clamp(12px,.95vw,14px)}
+.stk .row{display:flex;gap:1.4vw;width:100%;margin:0 0 2vw}
+.stk .row figure{flex:1;margin:0;min-width:0;display:block}
+.stk .row img{width:100%;height:auto;max-height:none;display:block}
+.rowcap{width:100%;margin:-1vw 0 2vw;font-size:clamp(12px,.95vw,14px);color:#444}
 .stk video{display:block;width:100%;max-height:84vh;background:#f0f0ee}
 .stk img{display:block;width:auto;max-width:100%;max-height:84vh}
 .gal{column-count:3;column-gap:1.4vw}
@@ -176,20 +181,24 @@ function placeholders(it){
 function projectTxt(it){
   var sec=secOf(it.section);
   var shortSpecs=it.specs.filter(function(s){return String(s[1]).length<=200});
+  var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
   var text=it.text.map(function(p){return '<p>'+rich(p)+'</p>'}).join('');
   var list=ITEMS.filter(function(x){return x.section!=='prints'}), idx=list.indexOf(it), prev=list[idx+1], next=list[idx-1];
   return '<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p>'+
     '<h1 class="t">'+esc(it.title)+'</h1>'+
     (it.season?'<p class="season">'+esc(it.season)+'</p>':'<p class="season"></p>')+
-    '<div class="body">'+text+specs+'</div>'+
+    '<div class="body">'+text+specs+longs+'</div>'+
     '<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
 }
 function projectImgs(it){
-  var long=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
-  return '<div class="stk">'+it.images.map(function(im){return figure(im,it.title)}).join('')+placeholders(it)+'</div>'+long;
+  var h=it.images.map(function(im){
+    if(im.title) return '<div class="brk">'+esc(im.title)+'</div>';
+    if(im.row) return '<div class="row">'+im.row.map(function(r){return '<figure><img src="'+r.src+'" alt="'+esc(it.title)+'"></figure>'}).join('')+'</div>'+(im.cap?'<p class="rowcap">'+esc(im.cap)+'</p>':'');
+    return figure(im,it.title);
+  }).join('');
+  return '<div class="stk">'+h+placeholders(it)+'</div>';
 }
-
 function printsImgs(){
   return '<div class="pgrid">'+by('prints').map(function(it){
     var meta=it.specs.map(function(s){return esc(s[1])}).join(', '), im=it.images[0];
