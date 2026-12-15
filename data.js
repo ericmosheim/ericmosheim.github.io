@@ -143,12 +143,15 @@ window.SITE_DATA = {
       ],
       "text": [
         "A furniture experiment I curated with Max Hurley at Fredericks and Mae in New York, based on the surrealist game in which each player adds to a figure without seeing the rest. We invited 39 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
-        "We made the seats. The legs were grouped in threes in the order they arrived, which made 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces are put together."
+        "We made the seats. The legs were grouped in threes in the order they arrived, which made 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces are put together.",
+        "My leg is a light, shown here off and on."
       ],
       "images": [
         {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-2.jpg", "cap": ""},
-        {"src": "img/exquisite-corpse-3.jpg", "cap": ""}
+        {"src": "img/exquisite-corpse-3.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-4.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-5.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}
