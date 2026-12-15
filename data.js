@@ -356,7 +356,7 @@ window.SITE_DATA = {
       "date": "2022-05",
       "season": "2022",
       "specs": [
-        ["Materials", "Poplar, rivets, walnut stain finish"]
+        ["Materials", "Poplar, Hardware"]
       ],
       "text": [
         "Burst started with a film. Gakuryū Ishii’s 1982 Burst City is a punk dystopia of smoke, dust, and shafts of hard light cutting through industrial space. I collected stills and reference images from it, along with dust storms, steam, and rock formations, and tried to name what made that light feel the way it does.",
