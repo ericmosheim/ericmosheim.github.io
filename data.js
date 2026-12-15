@@ -154,7 +154,7 @@ window.SITE_DATA = {
       "caps": {},
       "flow": [
         {"type": "title", "stage": {"src": "img/exquisite-corpse-1.jpg"}},
-        {"type": "img", "src": "img/exquisite-corpse-2.jpg", "ratio": "3/2"},
+        {"type": "img", "src": "img/exquisite-corpse-2.jpg", "ratio": "3/2", "pos": "top"},
         {"type": "text"},
         {"type": "specs"},
         {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
