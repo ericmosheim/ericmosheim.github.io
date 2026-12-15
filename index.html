@@ -131,6 +131,9 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:var(--c
 .scene.one img,.scene.one video{max-height:calc(100vh - 150px)}
 .scene.col img{max-height:calc((100vh - 150px - 12px*(var(--n) - 1))/var(--n))}
 .scene.row{gap:1.4vw}
+.scene.vc{align-items:center}
+.scene.vc figure{position:relative}
+.scene.vc figcaption{position:absolute;left:0;right:0;top:100%}
 .scene.row figure{flex:1 1 0}
 .scene.row img{max-width:100%;max-height:calc(100vh - 150px)}
 .mscene{display:none}
@@ -260,7 +263,7 @@ function media(im,alt){
 }
 function fig(im,alt){return '<figure>'+media(im,alt)+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
 function sceneOf(st){
-  if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images,zoom:st.zoom};
+  if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images,zoom:st.zoom,vc:st.vcenter};
   return {layout:'one',images:[st],zoom:st.zoom};
 }
 function defaultFlow(it){
@@ -299,7 +302,7 @@ function projectFlow(it){
   h+='<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
   var hero;
   if(scenes.length){
-    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(i===0?' on':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
+    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
 }
