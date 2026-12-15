@@ -11,7 +11,7 @@
 <style>
 :root{
   --ink:#111; --gray:#9a9a9a; --soft:#f1f1ef; --bg:#fff;
-  --blue:#2c62b6; --red:#d2321f; --green:#2f8f3f;
+  --blue:#2c62b6; --red:#d2321f; --green:#2f8f3f; --orange:#e8820c;
   --sans:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.65,0,.35,1);
   color-scheme:light;
@@ -31,25 +31,23 @@ a{color:inherit;text-decoration:none}
 
 .nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-right:2vw;font-size:clamp(18px,1.9vw,28px);line-height:1.18;letter-spacing:-.012em;}
 #grid.compact .nav{font-size:clamp(12px,1vw,15px)}
-#grid .nav.home{font-size:clamp(18px,2.1vw,32px);line-height:1.15;grid-column:1/-1;position:relative;overflow:visible;max-height:none;top:auto;width:36vw;padding-right:0;letter-spacing:-.012em}
-.nav.home .grp{margin:0 0 .5em;display:block}
-.nav .grp{margin:0 0 1.1em}
-.nav .sep{color:var(--gray)}
-.nav.home a.hv:hover,.nav.home a.hv:focus-visible{font-style:italic;outline:none}
+#grid .nav.home{grid-column:1/-1;position:fixed;left:5vw;right:5vw;top:54vh;bottom:6vh;max-height:none;overflow:visible;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:baseline;column-gap:1.1em;row-gap:.12em;font-size:clamp(24px,3.5vw,58px);line-height:1.1;letter-spacing:-.02em;text-align:center}
+.nav.home a.hv{white-space:nowrap}
+.nav.home a.hv sup{font-size:.26em;letter-spacing:.04em;text-transform:uppercase;vertical-align:.95em;margin-left:.25em;font-weight:400;line-height:0}
+.nav.home:hover a.hv{opacity:.22}
+.nav.home a.hv:hover,.nav.home a.hv:focus-visible{opacity:1;outline:none;color:var(--ink)}
 .nav h4{font-weight:400;font-size:.9em;color:var(--gray);margin:1.3em 0 .3em}
 .nav h4:first-child{margin-top:0}
 .nav .dot{display:inline-block;width:.46em;height:.46em;border-radius:50%;margin-right:.55em;vertical-align:.06em}
 .nav .legend{margin-top:1.8em;font-size:.9em;color:var(--gray)}
 .nav .legend span{display:block}
-.stage{position:fixed;left:33.333vw;right:0;top:100px;bottom:56px;z-index:-1;pointer-events:none;display:flex;flex-direction:column;gap:10px;min-height:0}
+.stage{position:fixed;left:12vw;right:12vw;top:96px;bottom:47vh;z-index:-1;pointer-events:none;display:flex;flex-direction:column;gap:10px;min-height:0}
 .stage .stg{flex:1;min-height:0}
 .stage .stg{display:flex;justify-content:center;align-items:center}
 .stage .stg img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;opacity:0;transition:opacity .6s ease}
 .stage .stg img.on{opacity:1}
-.stage .cap{text-align:center;opacity:0;transition:opacity .6s ease}
-.stage .cap.on{opacity:1}
 .stage .stg .ph{height:60%;max-width:70%}
-.stage .cap{font-size:clamp(11px,.85vw,13px);color:#444;margin:0}
+.nav .dot.o{}
 .nav .lbl{display:block;font-weight:500}
 .nav a.it{display:block}
 .nav a:hover{color:var(--gray)}
@@ -78,7 +76,11 @@ dl.specs dd{margin:0}
 figure{margin:0}
 figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;line-height:1.3}
 .ph{display:flex;align-items:center;justify-content:center;width:100%;background:var(--soft);color:var(--gray);font-size:12px}
-.stk figure{margin:0 0 2vw}
+.stk{display:flex;flex-direction:column;align-items:center}
+.stk figure{margin:0 0 2vw;width:100%;display:flex;justify-content:center}
+.body p a{text-decoration:underline;text-underline-offset:2px}
+.body p a:hover{color:var(--gray)}
+.stk video{display:block;width:100%;max-height:84vh;background:#f0f0ee}
 .stk img{display:block;width:auto;max-width:100%;max-height:84vh}
 .gal{column-count:3;column-gap:1.4vw}
 .gal figure{break-inside:avoid;margin:0 0 1.4vw}
@@ -91,6 +93,10 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
   .wrap{padding:16px 18px 60px}
   #grid,#grid.compact{display:block;margin-top:4vh}
   .nav{position:static;max-height:none;font-size:20px !important;padding:0 0 4vh}
+  #grid .nav.home{position:static;display:block;font-size:30px;text-align:left;padding:2vh 0}
+  .nav.home a.hv{display:block;white-space:normal;margin-bottom:.15em}
+  .nav.home:hover a.hv{opacity:1}
+  .stage{display:none}
   .txt{position:static;padding:0 !important;margin-bottom:4vh}
   .gal{column-count:2}
   .pgrid{grid-template-columns:1fr}
@@ -104,11 +110,21 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 <script>
 var DATA = window.SITE_DATA;
 var SECTIONS = [
-  {key:'objects', label:'Objects', color:'var(--blue)', mode:'list'},
-  {key:'curated', label:'Curated', color:'var(--green)', mode:'list'},
-  {key:'prints', label:'Prints', color:'var(--red)', mode:'page', slug:'prints'}
+  {key:'furniture', label:'Furniture', color:'var(--blue)', mode:'list'},
+  {key:'lighting', label:'Lighting', color:'var(--red)', mode:'list'},
+  {key:'objects', label:'Objects', color:'var(--green)', mode:'list'},
+  {key:'curated', label:'Curated', color:'var(--orange)', mode:'list'},
+  {key:'prints', label:'Objects', color:'var(--green)', mode:'page', slug:'prints'}
 ];
-var ITEMS = DATA.items, SITE = DATA.site;
+function secOf(k){return SECTIONS.filter(function(x){return x.key===k})[0]||SECTIONS[2]}
+function rows(){
+  var r=[];
+  ITEMS.forEach(function(i){ if(i.section!=='prints') r.push({slug:i.slug,title:bare(i.title),date:i.date,section:i.section}); });
+  var pr=by('prints'); if(pr.length) r.push({slug:'prints',title:'Prints',date:pr[0].date,section:'prints'});
+  r.sort(function(a,b){return a.date<b.date?1:-1});
+  return r;
+}
+var ITEMS = DATA.items.filter(function(i){return !i.hidden}), SITE = DATA.site;
 ITEMS.forEach(function(i){
   i.slug=i.slug||String(i.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   i.specs=i.specs||[];i.text=i.text||[];i.images=i.images||[];i.subtitle=i.subtitle||'';i.date=i.date||'2000-01';
@@ -120,63 +136,47 @@ function bySlug(s){return ITEMS.filter(function(i){return i.slug===s})[0]}
 function bare(s){return s.replace(/:$/,'')}
 
 function navHome(){
-  var h='';
-  SECTIONS.forEach(function(s){
-    if(s.mode==='list'){
-      var list=by(s.key); if(!list.length) return;
-      h+='<div class="grp"><span class="lbl" style="color:'+s.color+';display:inline;font-weight:500">'+s.label+':</span> '+
-        list.map(function(i){return '<a class="hv" href="#'+i.slug+'" data-slug="'+i.slug+'">'+esc(bare(i.title))+'</a>'}).join('<span class="sep"> / </span>')+'</div>';
-    }else{
-      h+='<div class="grp"><a class="hv" style="color:'+s.color+';font-weight:500" href="#'+s.slug+'" data-slug="'+s.slug+'">'+esc(s.label)+'</a></div>';
-    }
-  });
-  return h;
+  return rows().map(function(r){var sc=secOf(r.section);
+    return '<a class="hv" href="#'+r.slug+'" data-slug="'+r.slug+'">'+esc(r.title)+'<sup style="color:'+sc.color+'">'+esc(sc.label)+'</sup></a>'}).join('');
 }
 function navList(cur){
-  var rows=[];
-  ITEMS.forEach(function(i){ if(i.section!=='prints') rows.push({slug:i.slug,title:bare(i.title),date:i.date,section:i.section}); });
-  var pr=by('prints'); if(pr.length) rows.push({slug:'prints',title:'Prints',date:pr[0].date,section:'prints'});
-  rows.sort(function(a,b){return a.date<b.date?1:-1});
   var h='',yr='';
-  rows.forEach(function(r){
+  rows().forEach(function(r){
     var y=r.date.slice(0,4);
     if(y!==yr){h+='<h4>'+y+'</h4>';yr=y}
-    var s=SECTIONS.filter(function(x){return x.key===r.section})[0];
-    h+='<a class="it'+(cur===r.slug?' cur':'')+'" href="#'+r.slug+'"><i class="dot" style="background:'+s.color+'"></i>'+esc(r.title)+'</a>';
+    h+='<a class="it'+(cur===r.slug?' cur':'')+'" href="#'+r.slug+'"><i class="dot" style="background:'+secOf(r.section).color+'"></i>'+esc(r.title)+'</a>';
   });
-  h+='<div class="legend">'+SECTIONS.map(function(s){return '<span><i class="dot" style="background:'+s.color+'"></i>'+s.label+'</span>'}).join('')+'</div>';
+  h+='<div class="legend">'+SECTIONS.filter(function(s){return s.mode==='list'}).map(function(s){return '<span><i class="dot" style="background:'+s.color+'"></i>'+s.label+'</span>'}).join('')+'</div>';
   return h;
 }
-function stageHtml(){return '<div class="stage"><div class="stg" id="stg"></div><p class="cap" id="stgcap"></p></div>'}
+function stageHtml(){return '<div class="stage"><div class="stg" id="stg"></div></div>'}
 function stageShow(slug){
-  var it=bySlug(slug)||by('prints')[0], g=document.getElementById('stg'), c=document.getElementById('stgcap');
+  var it=bySlug(slug)||by('prints')[0], g=document.getElementById('stg');
   if(slug==='prints'){stageClear();return}
   if(!it||!g) return;
   var im=it.images[0];
   g.innerHTML=im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
   var el=g.querySelector('img');if(el){var go=function(){requestAnimationFrame(function(){el.classList.add('on')})};if(el.complete)go();else el.onload=go}
-  c.classList.add('on');
-  c.textContent=(slug==='prints'?'Prints':bare(it.title))+(slug==='prints'?'':', '+(it.season||it.date.slice(0,4)));
 }
-function stageClear(){var g=document.getElementById('stg'),c=document.getElementById('stgcap');if(g){var i=g.querySelector('img');if(i)i.classList.remove('on')}if(c)c.classList.remove('on')}
+function stageClear(){var g=document.getElementById('stg');if(g){var i=g.querySelector('img');if(i)i.classList.remove('on')}}
 
-function figure(im,title){return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'">'+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
+function figure(im,title){if(/\.mp4$/.test(im.src))return '<figure><video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video></figure>';return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'"></figure>'}
+function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
 function placeholders(it){
   var h='';
   for(var k=0;k<(it.placeholders||0);k++){
-    var c=(it.caps&&it.caps[it.images.length+k+1])||'';
-    h+='<figure><div class="ph" style="aspect-ratio:'+(k%2?'4/5':'3/2')+'">photo</div>'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'</figure>';
+    h+='<figure><div class="ph" style="aspect-ratio:'+(k%2?'4/5':'3/2')+'">photo</div></figure>';
   }
   return h;
 }
 
 function projectTxt(it){
-  var sec=SECTIONS.filter(function(s){return s.key===it.section})[0]||SECTIONS[0];
+  var sec=secOf(it.section);
   var specs=it.specs.length?'<dl class="specs">'+it.specs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
-  var text=it.text.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
-  var list=by(it.section), idx=list.indexOf(it), prev=list[idx+1], next=list[idx-1];
+  var text=it.text.map(function(p){return '<p>'+rich(p)+'</p>'}).join('');
+  var list=ITEMS.filter(function(x){return x.section!=='prints'}), idx=list.indexOf(it), prev=list[idx+1], next=list[idx-1];
   return '<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p>'+
-    '<h1 class="t">'+esc(it.title)+(it.subtitle?'<span class="sub">'+esc(it.subtitle)+'</span>':'')+'</h1>'+
+    '<h1 class="t">'+esc(it.title)+'</h1>'+
     (it.season?'<p class="season">'+esc(it.season)+'</p>':'<p class="season"></p>')+
     '<div class="body">'+text+specs+'</div>'+
     '<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
@@ -195,7 +195,7 @@ function printsImgs(){
 function aboutTxt(){
   var ex=SITE.exhibitions&&SITE.exhibitions.length?'<dl class="specs"><dt style="grid-column:1/-1;margin-top:.8em">Exhibited</dt>'+SITE.exhibitions.map(function(e){return '<dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd>'}).join('')+'</dl>':'';
   return '<div class="page"><h1>About</h1><p>'+esc(SITE.about)+' It is currently <span id="clock"></span>.</p>'+ex+
-    '<div class="links">'+(SITE.cv?'<a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">CV</a>':'')+'<a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">Instagram @ericmosh</a><a href="mailto:'+esc(SITE.email)+'">'+esc(SITE.email)+'</a></div></div>';
+    '<div class="links">'+(SITE.cv?'<a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">CV</a>':'')+'<a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">Instagram</a><a href="mailto:'+esc(SITE.email)+'">Email</a></div></div>';
 }
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
@@ -222,7 +222,7 @@ function show(mode,cur,txt,imgs,title){
 function route(){
   var h=(location.hash||'').replace('#',''), it=bySlug(h);
   if(h==='about') show('compact','about',aboutTxt(),(SITE.portrait?'<img src="'+esc(SITE.portrait)+'" alt="Eric Mosheim" style="display:block;max-width:520px;width:100%">':'<div class="ph" style="aspect-ratio:4/5;max-width:520px">portrait</div>'),'About | '+SITE.name);
-  else if(h==='prints') show('compact','prints','<div class="page"><h1>Prints</h1></div>',printsImgs(),'Prints | '+SITE.name);
+  else if(h==='prints') show('compact','prints','',printsImgs(),'Prints | '+SITE.name);
   else if(it&&it.section!=='prints') show('compact',it.slug,projectTxt(it),projectImgs(it),bare(it.title)+' | '+SITE.name);
   else show('home','','',stageHtml(),SITE.name);
 }

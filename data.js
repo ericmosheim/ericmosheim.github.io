@@ -1,10 +1,11 @@
 // ERIC MOSHEIM SITE CONTENT
 // To add a project: put its images in the img folder (name them like my-new-piece-1.jpg, my-new-piece-2.jpg),
 // then copy any project block below, paste it at the end of the list (add a comma between blocks) and edit it.
-//   section: "objects", "curated" or "prints"
+//   section: "furniture", "lighting", "objects", "curated" or "prints"
+//   hidden: true keeps a project in this file but off the site. Delete that line to bring it back.
 //   date: "YYYY-MM" decides the order (newest first)
 //   specs: the small gray label/value rows under the paragraph. Add or delete rows freely.
-//   images: lead image first. "cap" is an optional caption.
+//   images: lead image first.
 // To remove a project, delete its block. Keep all commas and quotation marks as they are.
 window.SITE_DATA = {
   "site": {
@@ -15,12 +16,7 @@ window.SITE_DATA = {
     "email": "ericmosheim@gmail.com",
     "instagram": "https://instagram.com/ericmosh",
     "exhibitions": [
-      ["2026", "Horse show, Joint NYC"],
-      ["2026", "Apparatus: Hooks Made From Waste, Estúdio Morto Vivo, Porto"],
-      ["2026", "For the Time Being, Royal Beef Gallery, New York"],
-      ["2025", "Exquisite Corpse, Fredericks and Mae, New York (curated with Max Hurley)"],
-      ["2025", "Ornament sale, Fredericks and Mae, New York"],
-      ["2024", "Continuum, Parsons thesis show, New York"]
+
     ]
   },
   "items": [
@@ -40,11 +36,11 @@ window.SITE_DATA = {
       "images": [
         {"src": "img/horse-altar-1.jpg", "cap": ""},
         {"src": "img/horse-altar-2.jpg", "cap": ""},
-        {"src": "img/horse-altar-3.jpg", "cap": "horseshoe, found while hiking"},
+        {"src": "img/horse-altar-3.jpg", "cap": ""},
         {"src": "img/horse-altar-4.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {"3": "horseshoe, found while hiking"}
+      "caps": {}
     },
     {
       "slug": "sun-and-moon",
@@ -60,16 +56,17 @@ window.SITE_DATA = {
       ],
       "text": ["A sun and a moon, both lit, made for the Fredericks and Mae ornament sale."],
       "images": [
-        {"src": "img/sun-and-moon-1.jpg", "cap": ""},
         {"src": "img/sun-and-moon-2.jpg", "cap": ""},
+        {"src": "img/sun-and-moon-1.jpg", "cap": ""},
         {"src": "img/sun-and-moon-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {}
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "coral-fossil-light",
-      "section": "objects",
+      "section": "lighting",
       "title": "Coral Fossil Light",
       "subtitle": "",
       "date": "2026-05",
@@ -107,11 +104,12 @@ window.SITE_DATA = {
         {"src": "img/assemblage-wall-hook-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {}
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "ash-light",
-      "section": "objects",
+      "section": "lighting",
       "title": "Ash Light",
       "subtitle": "",
       "date": "2025-09",
@@ -123,12 +121,12 @@ window.SITE_DATA = {
       "text": ["A light made from ash that came down in West Virginia."],
       "images": [
         {"src": "img/ash-light-1.jpg", "cap": ""},
-        {"src": "img/ash-light-2.jpg", "cap": "legs"},
-        {"src": "img/ash-light-3.jpg", "cap": "grain"},
+        {"src": "img/ash-light-2.jpg", "cap": ""},
+        {"src": "img/ash-light-3.jpg", "cap": ""},
         {"src": "img/ash-light-4.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {"2": "legs", "3": "grain"}
+      "caps": {}
     },
     {
       "slug": "exquisite-corpse",
@@ -144,41 +142,44 @@ window.SITE_DATA = {
       "text": ["A group show I curated with Max Hurley at Fredericks and Mae. [One sentence on the premise goes here.]"],
       "images": [
         {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
-        {"src": "img/exquisite-corpse-2.jpg", "cap": "poster"}
+        {"src": "img/exquisite-corpse-2.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {"2": "poster"}
+      "caps": {}
     },
     {
       "slug": "birch-table",
-      "section": "objects",
+      "section": "furniture",
       "title": "Birch Table",
       "subtitle": "",
-      "date": "2023-10",
-      "season": "2023",
+      "date": "2023-03",
+      "season": "Spring 2023",
       "specs": [
-        ["Materials", "Maple, steel rod, birch"]
+        ["Materials", "Maple top, steel rod, birch sticks (thanks Emma)"]
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
+      "text": ["I aimed to capture the essence of woodworking: the mastery of shaping and controlling raw timber into enduring structures. With that as the central idea, I used steel rods, similar to a truss rod in a guitar neck, to make “wooden” legs resistant to warping. Taking inspiration from Shaker furniture, I blended future-proofing industrialization with timeless tradition in the final form."],
       "images": [
         {"src": "img/birch-table-1.jpg", "cap": ""},
-        {"src": "img/birch-table-2.jpg", "cap": ""}
+        {"src": "img/birch-table-2.jpg", "cap": ""},
+        {"src": "img/birch-table-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}
     },
     {
       "slug": "from-scratch",
-      "section": "objects",
+      "section": "furniture",
       "title": "From Scratch",
       "subtitle": "",
       "date": "2023-09",
-      "season": "2023",
+      "season": "Fall 2023",
       "specs": [
-        ["Materials", "[from your Cargo page]"],
-        ["With", "Thomas Granger"]
+        ["Materials", "Recycled paper, rice glue, milkweed, wool roving"]
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
+      "text": [
+        "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/).",
+        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair from materials we produced ourselves, at their most basic level. Overseeing every step of production made the materials trustworthy, with moral and carbon-positive consequences. The systems we rely on for recycling and for ensuring sustainable, humane practices are unreliable. The FSC was established to create an international system for certifying sustainable lumber, but critics say it has mostly served as cover for trafficking in illegal timber. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, we used recycled paper and natural adhesives to make a paper pulp that emulates the structure and durability of wood. We made our own wood from scratch."
+      ],
       "images": [],
       "placeholders": 3,
       "caps": {}
@@ -188,120 +189,232 @@ window.SITE_DATA = {
       "section": "objects",
       "title": "Ark",
       "subtitle": "",
-      "date": "2023-06",
-      "season": "2023",
-      "specs": [
-        ["Materials", "[from your Cargo page]"]
+      "date": "2023-10",
+      "season": "Fall 2023",
+      "specs": [],
+      "text": ["Poetics of Design was a class about crafting and understanding, taking “poetics” from its Greek root poiein, to make. We were given three prompts, each initially with only a one-week deadline: a thinking cap, a talisman, and a vestment, with an ark to hold them all. Each prompt came with its own readings and discussions, but mostly I made what I intuitively gathered from those simple terms. The result is a highly individual set of artifacts for retrospection. For the final paper, I used what I discovered in the process to write a manifesto, “[Design as Unspoken Dialogue](design-as-unspoken-dialogue.pdf),” outlining my poetics of design."],
+      "images": [
+        {"src": "img/ark-1.jpg", "cap": ""},
+        {"src": "img/ark-2.jpg", "cap": ""},
+        {"src": "img/ark-3.jpg", "cap": ""},
+        {"src": "img/ark-4.jpg", "cap": ""},
+        {"src": "img/ark-5.jpg", "cap": ""}
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
-      "images": [],
-      "placeholders": 3,
+      "placeholders": 0,
       "caps": {}
     },
     {
       "slug": "ad-hoc",
       "section": "objects",
-      "title": "Ad Hoc:",
-      "subtitle": "Thank you, National Grid!",
+      "title": "Ad Hoc",
+      "subtitle": "",
       "date": "2023-05",
       "season": "Spring 2023",
       "specs": [
-        ["Materials", "Street wood, Hardware"]
+        ["Materials", "Street wood, hardware"]
       ],
-      "text": ["Inspired by my visits to Skilset in Brooklyn, I decided to harvest from the fruits of the street (litter) and designed and made a coat rack from it. Thanks to National Grid's \"kindness\" in abandoning this plank in front of my building, I took it as an opportunity. With only my trusty jobsite table saw, I split the plank into four triangular beams, a lap-joint foot, and eight hooks. The pieces all fit together with simply 2 bolts in a cross formation."],
-      "images": [],
-      "placeholders": 3,
-      "caps": {}
+      "text": ["Inspired by my visits to [Skilset](https://www.instagram.com/skilset/) in Brooklyn, I decided to harvest the fruits of the street (litter) and design and make a coat rack from it. Thanks to National Grid’s “kindness” in abandoning this plank in front of my building, I had my opportunity. With only my trusty jobsite table saw, I split the plank into four triangular beams, a lap-joint foot, and eight hooks. The pieces fit together with just two bolts in a cross formation."],
+      "images": [
+        {"src": "img/ad-hoc-1.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "rocking-stool",
-      "section": "objects",
-      "title": "Rocking Stool:",
-      "subtitle": "Object in Motion",
+      "section": "furniture",
+      "title": "Rocking Stool",
+      "subtitle": "",
       "date": "2023-04",
       "season": "Spring 2023",
       "specs": [
         ["Materials", "Red oak legs, walnut seat, Osmo Oil finish"]
       ],
-      "text": ["This project started from a curiosity in steam bending wood. Initially, I asked myself, \"What is unique to steam bending wood, and what constraints does it present?\" What started as a focus on process evolved into an exploration into animacy, particularly how steaming frees movement in wood, and what this could mean for people and their environment. This stool is a prototype of \"steaming\" your sitting environment."],
-      "images": [],
-      "placeholders": 4,
-      "caps": {"3": "mold is double thickness, making less clamp-ups necessary"}
+      "text": ["This project started from a curiosity in steam bending wood. Initially, I asked myself, “What is unique to steam bending wood, and what constraints does it present?” What started as a focus on process evolved into an exploration of animacy, particularly how steaming frees movement in wood, and what this could mean for people and their environment. This stool is a prototype of “steaming” your sitting environment."],
+      "images": [
+        {"src": "img/rocking-stool-1.jpg", "cap": ""},
+        {"src": "img/rocking-stool-2.jpg", "cap": ""},
+        {"src": "img/rocking-stool-3.jpg", "cap": ""},
+        {"src": "img/rocking-stool-4.jpg", "cap": ""},
+        {"src": "img/rocking-stool-5.mp4", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {}
     },
     {
       "slug": "grandpa-in-the-woods",
       "section": "prints",
-      "title": "Grandpa in the woods",
+      "title": "Grandpa in the Woods",
       "subtitle": "",
-      "date": "2023-03",
+      "date": "2023-06",
       "season": "",
       "specs": [
-        ["Technique", "Printed on reclaimed industrial waste"]
+        ["Technique", "printed on reclaimed industrial waste"]
       ],
       "text": [],
-      "images": [],
-      "placeholders": 1,
-      "caps": {}
+      "images": [
+        {"src": "img/grandpa-in-the-woods-1.jpg", "cap": ""},
+        {"src": "img/grandpa-in-the-woods-2.jpg", "cap": ""},
+        {"src": "img/grandpa-in-the-woods-3.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "king-david",
       "section": "prints",
       "title": "King David",
       "subtitle": "",
-      "date": "2023-02",
+      "date": "2023-05",
       "season": "",
       "specs": [
-        ["Technique", "On glass"]
+        ["Technique", "on glass"]
       ],
       "text": [],
-      "images": [],
-      "placeholders": 1,
-      "caps": {}
+      "images": [
+        {"src": "img/king-david-1.jpg", "cap": ""},
+        {"src": "img/king-david-2.jpg", "cap": ""},
+        {"src": "img/king-david-3.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "vessel-chair",
-      "section": "objects",
+      "section": "furniture",
       "title": "Vessel Chair",
       "subtitle": "",
       "date": "2022-11",
       "season": "2022",
       "specs": [
-        ["Materials", "[from your Cargo page]"]
+        ["Materials", "PVC, walnut, internal straw apparatus"]
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
-      "images": [],
-      "placeholders": 3,
+      "text": ["The vessel chair started from a simple idea: a mechanism for carrying water from its source to your mouth. I thought about hydration as essential nourishment, integration, and a sense of home, and the design of the chair came out of that. It holds the recommended amount of water one should drink in a day."],
+      "images": [
+        {"src": "img/vessel-chair-1.jpg", "cap": ""},
+        {"src": "img/vessel-chair-2.jpg", "cap": ""},
+        {"src": "img/vessel-chair-3.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
       "caps": {}
     },
     {
       "slug": "jan-chair",
-      "section": "objects",
+      "section": "furniture",
       "title": "Jan Chair",
       "subtitle": "",
       "date": "2022-10",
-      "season": "2022",
+      "season": "Fall 2022",
       "specs": [
-        ["Materials", "[from your Cargo page]"]
+        ["Materials", "Walnut, steel, hand-dyed canvas"]
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
-      "images": [],
-      "placeholders": 3,
-      "caps": {}
+      "text": ["What chair is needed today? To answer this question, I explored furniture that aids recovery, which felt especially pertinent as we navigated strict COVID regulations. I drew inspiration from the Adirondack chair, used as a therapeutic tool for tuberculosis in the 19th century. It was made to be “simple but comfortable” and to “open your chest up.” Adapting this idea to the insecure post-COVID environment, I set out to fuse therapeutic aid with a throne. Beyond literally opening the chest, the design intends to revitalize it, to “pump your chest.”"],
+      "images": [
+        {"src": "img/jan-chair-1.jpg", "cap": ""},
+        {"src": "img/jan-chair-2.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
     },
     {
       "slug": "burst",
-      "section": "objects",
+      "section": "lighting",
       "title": "Burst",
       "subtitle": "",
       "date": "2022-05",
       "season": "2022",
       "specs": [
-        ["Materials", "[from your Cargo page]"]
+        ["Materials", "Poplar, rivets, walnut stain finish"]
       ],
-      "text": ["[Paste the paragraph from your current Cargo page.]"],
-      "images": [],
-      "placeholders": 3,
+      "text": [
+        "Burst started with a film. Gakuryū Ishii’s 1982 Burst City is a punk dystopia of smoke, dust, and shafts of hard light cutting through industrial space. I collected stills and reference images from it, along with dust storms, steam, and rock formations, and tried to name what made that light feel the way it does.",
+        "I then moved from images to physical experiments. Paper models and cardboard prototypes let me test how slatted forms throw light, which cuts and curves made the strongest rays, and how a bulb behaves inside each shape. I kept the experiments that worked and pushed them further, scaling the form up until the light washed the whole room. The final lamp is built in poplar, and it brings the film’s atmosphere into a space that feels calm and relaxed."
+      ],
+      "images": [
+        {"src": "img/burst-1.jpg", "cap": ""},
+        {"src": "img/burst-2.jpg", "cap": ""},
+        {"src": "img/burst-3.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
       "caps": {}
+    },
+    {
+      "slug": "mosh-logo",
+      "section": "prints",
+      "title": "MOSH Logo",
+      "subtitle": "",
+      "date": "2023-04",
+      "season": "",
+      "specs": [
+        ["Technique", "on felt, cover of the From Scratch process book"]
+      ],
+      "text": [],
+      "images": [
+        {"src": "img/mosh-logo-1.jpg", "cap": ""},
+        {"src": "img/mosh-logo-2.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
+    },
+    {
+      "slug": "mom-and-dad",
+      "section": "prints",
+      "title": "Mom and Dad in Golden Gate Park",
+      "subtitle": "",
+      "date": "2023-03",
+      "season": "",
+      "specs": [
+        ["Technique", "in a homemade walnut and mahogany frame"]
+      ],
+      "text": [],
+      "images": [
+        {"src": "img/mom-and-dad-1.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
+    },
+    {
+      "slug": "my-buddy-tombo",
+      "section": "prints",
+      "title": "My Buddy Tombo",
+      "subtitle": "",
+      "date": "2023-02",
+      "season": "",
+      "specs": [
+        ["Technique", "blockprint on Japanese masa paper"]
+      ],
+      "text": [],
+      "images": [
+        {"src": "img/my-buddy-tombo-1.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
+    },
+    {
+      "slug": "hey-bud",
+      "section": "prints",
+      "title": "Hey Bud",
+      "subtitle": "",
+      "date": "2023-01",
+      "season": "",
+      "specs": [
+        ["Technique", "from a found image of a happy guy"]
+      ],
+      "text": [],
+      "images": [
+        {"src": "img/hey-bud-1.jpg", "cap": ""},
+        {"src": "img/hey-bud-2.jpg", "cap": ""}
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "hidden": true
     }
   ]
 };
