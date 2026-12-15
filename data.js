@@ -69,9 +69,9 @@ window.SITE_DATA = {
       "hidden": true
     },
     {
-      "slug": "coral-fossil-light",
+      "slug": "fossil-mount",
       "section": "lighting",
-      "title": "Coral Fossil Light",
+      "title": "Fossil Mount",
       "subtitle": "",
       "date": "2026-05",
       "season": "2026",
