@@ -149,6 +149,7 @@ window.SITE_DATA = {
         {"title": "Opening, June 14"},
         {"src": "img/exquisite-corpse-opening-1.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-opening-2.jpg", "cap": ""},
+        {"title": "My leg"},
         {"row": [{"src": "img/exquisite-corpse-4.jpg", "cap": ""}, {"src": "img/exquisite-corpse-5.jpg", "cap": ""}], "cap": "My leg was a light actuated from sitting."}
       ],
       "placeholders": 0,
