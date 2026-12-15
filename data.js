@@ -177,9 +177,9 @@ window.SITE_DATA = {
         ["Materials", "Recycled paper, rice glue, milkweed, wool roving"]
       ],
       "text": [
-        "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/).",
-        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair from materials we produced ourselves, at their most basic level. Overseeing every step of production made the materials trustworthy, with moral and carbon-positive consequences. The systems we rely on for recycling and for ensuring sustainable, humane practices are unreliable. The FSC was established to create an international system for certifying sustainable lumber, but critics say it has mostly served as cover for trafficking in illegal timber. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, we used recycled paper and natural adhesives to make a paper pulp that emulates the structure and durability of wood. We made our own wood from scratch.",
-        "The chair shown is a prototype, built in wood and dressed with our felt. The paper pulp samples are our material studies."
+        "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/), who made the felt and the graphic identity, including the field guide.",
+        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair with every material produced ourselves, from the most basic level. Controlling the source and lifecycle of each material made it trustworthy. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, I developed a paper pulp composite from recycled paper and rice glue to take on the characteristics of wood. Thomas wet felted wool roving and milkweed seed fiber into a modular cushion.",
+        "I built the wooden prototype shown here, dressed with Thomas’s felt. The pulp samples are my material studies."
       ],
       "images": [
         {"src": "img/from-scratch-1.jpg", "cap": ""},
