@@ -7,6 +7,10 @@
 //   specs: the small gray label/value rows under the paragraph. Add or delete rows freely.
 //   images: lead image first.
 // To remove a project, delete its block. Keep all commas and quotation marks as they are.
+// Optional "flow" on an item sets the project page layout: a list of blocks shown in the middle column.
+// Block types: title, img (src, optional ratio like "3/2"), text (optional paras), specs, rule (optional label), row (row of images).
+// Any block can carry "stage": an image, or {"layout":"row"|"col","images":[...]}. The right column fades to it when that block scrolls into view.
+// Without "flow", the page is: title with image 1 on the right, image 2 as a break, text, specs, then remaining images.
 window.SITE_DATA = {
   "site": {
     "name": "Eric Mosheim",
@@ -144,16 +148,18 @@ window.SITE_DATA = {
         "The show was at Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025."
       ],
       "images": [
-        {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
-        {"row": [{"src": "img/exquisite-corpse-2.jpg", "cap": ""}, {"src": "img/exquisite-corpse-3.jpg", "cap": ""}], "cap": ""},
-        {"title": "Opening, June 14"},
-        {"src": "img/exquisite-corpse-opening-1.jpg", "cap": ""},
-        {"src": "img/exquisite-corpse-opening-2.jpg", "cap": ""},
-        {"title": " "},
-        {"row": [{"src": "img/exquisite-corpse-4.jpg", "cap": ""}, {"src": "img/exquisite-corpse-5.jpg", "cap": ""}], "cap": "My leg was a light actuated from sitting."}
+        {"src": "img/exquisite-corpse-1.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {}
+      "caps": {},
+      "flow": [
+        {"type": "title", "stage": {"src": "img/exquisite-corpse-1.jpg"}},
+        {"type": "img", "src": "img/exquisite-corpse-2.jpg", "ratio": "3/2"},
+        {"type": "text"},
+        {"type": "specs"},
+        {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}]}},
+        {"type": "text", "label": " ", "paras": ["My leg was a light actuated from sitting."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg"}]}}
+      ]
     },
     {
       "slug": "birch-table",
