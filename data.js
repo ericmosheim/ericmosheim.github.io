@@ -157,8 +157,8 @@ window.SITE_DATA = {
         {"type": "img", "src": "img/exquisite-corpse-2.jpg", "ratio": "3/2"},
         {"type": "text"},
         {"type": "specs"},
-        {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "grid", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-3.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}, {"src": "img/exquisite-corpse-vinyl.jpg"}]}},
-        {"type": "text", "label": " ", "paras": ["My leg was a light actuated from sitting."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg"}]}, "head": "My leg", "gap": true}
+        {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
+        {"type": "text", "label": " ", "paras": ["My leg was a light actuated from sitting."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg"}]}, "head": "My leg"}
       ]
     },
     {
