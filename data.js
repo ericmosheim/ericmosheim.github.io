@@ -81,10 +81,10 @@ window.SITE_DATA = {
       ],
       "text": ["A light built around a fossil I found on a beach in North Jersey."],
       "images": [
-        {"src": "img/coral-fossil-light-1.jpg", "cap": ""},
+        {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
         {"src": "img/coral-fossil-light-2.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-3.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-4.jpg", "cap": ""}
+        {"src": "img/coral-fossil-light-1.jpg", "cap": ""},
+        {"src": "img/coral-fossil-light-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}

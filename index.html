@@ -47,6 +47,7 @@ a{color:inherit;text-decoration:none}
 .stage .stg{display:flex;justify-content:center;align-items:center}
 .stage .stg img{display:block;max-width:58vw;max-height:68vh;width:auto;height:auto;opacity:0;transition:opacity .6s ease}
 .stage .stg img.on{opacity:.5}
+.stage .stg img.sh{box-shadow:0 14px 44px rgba(0,0,0,.4)}
 .stage .stg .ph{height:60%;max-width:70%}
 .nav .dot.o{}
 .nav .lbl{display:block;font-weight:500}
@@ -203,7 +204,7 @@ function stageShow(slug){
   if(slug==='prints'){stageClear();return}
   if(!it||!g) return;
   var im=it.hover?{src:it.hover}:it.images[0];
-  g.innerHTML=im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
+  g.innerHTML=im?'<img'+(it.hover?' class="sh"':'')+' src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
   var el=g.querySelector('img');if(el){var go=function(){requestAnimationFrame(function(){el.classList.add('on')})};if(el.complete)go();else el.onload=go}
 }
 function stageClear(){var g=document.getElementById('stg');if(g){var i=g.querySelector('img');if(i)i.classList.remove('on')}}
