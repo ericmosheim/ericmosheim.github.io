@@ -193,7 +193,7 @@ function projectTxt(it){
 }
 function projectImgs(it){
   var h=it.images.map(function(im){
-    if(im.title) return '<div class="brk">'+esc(im.title)+'</div>';
+    if('title' in im) return '<div class="brk">'+esc(im.title.trim())+'</div>';
     if(im.row) return '<div class="row">'+im.row.map(function(r){return '<figure><img src="'+r.src+'" alt="'+esc(it.title)+'"></figure>'}).join('')+'</div>'+(im.cap?'<p class="rowcap">'+esc(im.cap)+'</p>':'');
     return figure(im,it.title);
   }).join('');
@@ -208,7 +208,7 @@ function printsImgs(){
 
 function aboutTxt(){
   var ex=SITE.exhibitions&&SITE.exhibitions.length?'<dl class="specs"><dt style="grid-column:1/-1;margin-top:.8em">Exhibited</dt>'+SITE.exhibitions.map(function(e){return '<dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd>'}).join('')+'</dl>':'';
-  return '<div class="page"><h1>About</h1><p>'+esc(SITE.about)+' It is currently <span id="clock"></span>.</p>'+ex+
+  return '<div class="page"><h1>About</h1><p>'+esc(SITE.about)+'</p>'+ex+
     '<div class="links">'+(SITE.cv?'<a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">CV</a>':'')+'<a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">Instagram</a><a href="mailto:'+esc(SITE.email)+'">Email</a></div></div>';
 }
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
