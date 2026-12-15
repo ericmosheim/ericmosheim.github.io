@@ -148,6 +148,8 @@ window.SITE_DATA = {
       ],
       "images": [
         {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-opening-1.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-opening-2.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-2.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-3.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-4.jpg", "cap": ""},
