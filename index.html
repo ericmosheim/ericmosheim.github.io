@@ -93,6 +93,8 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .scene.on{opacity:1}
 .scene.col{flex-direction:column;align-items:center}
+.scene.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;justify-items:center;align-items:start}
+.scene.grid img{max-height:calc((100vh - 150px - 24px)/3)}
 .scene figure{margin:0;min-width:0;max-width:100%}
 .scene figcaption{margin-top:.6em}
 .scene.hc.one img{max-height:calc(100vh - 185px)}
@@ -101,13 +103,17 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .scene.one img,.scene.one video{max-height:calc(100vh - 150px)}
 .scene.col img{max-height:calc((100vh - 150px - 12px*(var(--n) - 1))/var(--n))}
 .scene.row{gap:1.4vw}
-.scene.row img{max-width:calc((100% - 1.4vw*(var(--n) - 1))/var(--n));max-height:calc(100vh - 150px)}
+.scene.row figure{flex:1 1 0}
+.scene.row img{max-width:100%;max-height:calc(100vh - 150px)}
 .mscene{display:none}
 .blk{margin:0 0 3.4vw}
 .blk.bi img,.blk.bi video{display:block;width:100%;height:auto}
 .blk.bi figcaption{margin-top:.6em}
 .blk.bi.crop img{object-fit:cover}
-.blk .brk{margin:0 0 1.4vw}
+.blk .brk{margin:0 0 1.4vw;padding-top:.9vw;border-top:1px solid #d8d8d8}
+.blk .brk:empty{padding-top:0;margin-bottom:1.6vw}
+.blk.big{margin-top:9vw}
+.blk .hd{font-weight:400;font-style:italic;font-size:clamp(22px,2.1vw,32px);line-height:1.05;letter-spacing:-.02em;margin:0 0 .7em}
 .blk.rw{display:flex;gap:1.4vw}
 .blk.rw figure{flex:1;min-width:0}
 .blk.rw img{display:block;width:100%;height:auto}
@@ -247,11 +253,11 @@ function projectFlow(it){
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
   f.forEach(function(b){
-    var inner='', cls='blk', lab=('label' in b||b.type==='rule')?'<div class="brk">'+esc((b.label||'').trim())+'</div>':'';
+    var inner='', cls='blk'+(b.gap?' big':''), lab=('label' in b||b.type==='rule')?'<div class="brk">'+esc((b.label||'').trim())+'</div>':'';
     if(b.type==='title'){cls+=' tt';inner='<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p><h1 class="t">'+esc(it.title)+'</h1><p class="season">'+esc(it.season||'')+'</p>'}
     else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>'}
     else if(b.type==='row'){cls+=' rw';inner=b.row.map(function(r){return '<figure>'+media(r,it.title)+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')}
-    else if(b.type==='text'){inner='<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+'</div>'}
+    else if(b.type==='text'){inner=(b.head?'<h2 class="hd">'+esc(b.head)+'</h2>':'')+'<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+'</div>'}
     else if(b.type==='specs'){inner='<div class="body">'+specs+longs+'</div>'}
     var attr='', m='';
     if(b.stage){
