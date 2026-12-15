@@ -139,14 +139,16 @@ window.SITE_DATA = {
         ["Curated with", "Max Hurley"],
         ["Venue", "Fredericks and Mae, 6 Allen St, New York"],
         ["Dates", "June 14 to July 12, 2025"],
-        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Han Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Leon Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"]
+        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"]
       ],
       "text": [
-        "A group furniture show I curated with Max Hurley at Fredericks and Mae in New York, named for the surrealist drawing game in which each player adds to a figure without seeing the rest. We invited 36 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
-        "We made the seats. The legs were then grouped at random in threes and attached, so no one knew what their leg would stand beside. Each stool is the result of three separate decisions and could not have been planned."
+        "A furniture experiment I curated with Max Hurley at Fredericks and Mae in New York, based on the surrealist game in which each player adds to a figure without seeing the rest. We invited 39 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
+        "We made the seats. The legs were grouped in threes in the order they arrived, which made 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces are put together."
       ],
       "images": [
-        {"src": "img/exquisite-corpse-1.jpg", "cap": ""}
+        {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-2.jpg", "cap": ""},
+        {"src": "img/exquisite-corpse-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
       "caps": {}
