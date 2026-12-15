@@ -88,6 +88,7 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .stk .row figure{flex:1;margin:0;min-width:0;display:block}
 .stk .row img{width:100%;height:auto;max-height:none;display:block}
 .rowcap{width:100%;margin:-1vw 0 2vw;font-size:clamp(12px,.95vw,14px);color:#444}
+.stk .row figure .rowcap{margin:.7vw 0 0}
 .stk video{display:block;width:100%;max-height:84vh;background:#f0f0ee}
 .stk img{display:block;width:auto;max-width:100%;max-height:84vh}
 .gal{column-count:3;column-gap:1.4vw}
@@ -194,7 +195,7 @@ function projectTxt(it){
 function projectImgs(it){
   var h=it.images.map(function(im){
     if('title' in im) return '<div class="brk">'+esc(im.title.trim())+'</div>';
-    if(im.row) return '<div class="row">'+im.row.map(function(r){return '<figure><img src="'+r.src+'" alt="'+esc(it.title)+'"></figure>'}).join('')+'</div>'+(im.cap?'<p class="rowcap">'+esc(im.cap)+'</p>':'');
+    if(im.row) return '<div class="row">'+im.row.map(function(r){return '<figure><img src="'+r.src+'" alt="'+esc(it.title)+'">'+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')+'</div>'+(im.cap?'<p class="rowcap">'+esc(im.cap)+'</p>':'');
     return figure(im,it.title);
   }).join('');
   return '<div class="stk">'+h+placeholders(it)+'</div>';
