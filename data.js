@@ -262,7 +262,7 @@ window.SITE_DATA = {
       "specs": [
         ["Materials", "Red oak legs, walnut seat, Osmo Oil finish"]
       ],
-      "text": ["This project began with a curiosity about steam bending. I focused on what makes steam bending unique and the constraints it imposes. That focus on process turned into an exploration of animacy: steaming frees movement in wood, and I wanted to know what that freedom could mean for people and the spaces they live in. This stool is a prototype of “freeing” your sitting environment."],
+      "text": ["This project began with a curiosity about steam bending. I focused on what makes steam bending unique and the constraints it imposes. That focus on process turned into an exploration of animacy: steaming frees movement in wood, and I wanted to know what that freedom could mean for people and the spaces they live in. This stool is a prototype of freeing your sitting environment."],
       "images": [
         {"src": "img/rocking-stool-1.jpg", "cap": ""},
         {"src": "img/rocking-stool-2.jpg", "cap": ""},
