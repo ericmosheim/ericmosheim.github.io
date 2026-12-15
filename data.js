@@ -79,7 +79,7 @@ window.SITE_DATA = {
       "date": "2026-05",
       "season": "2026",
       "specs": [
-        ["Materials", "Coral Fossil, Aluminum, Diffusion paper, Hardware"],
+        ["Materials", "Coral Fossil, Aluminum, Diffusion Paper, Hardware"],
         ["Dimensions", "[confirm]"]
       ],
       "text": ["A light built around a fossil I found on a beach in North Jersey."],
@@ -122,7 +122,7 @@ window.SITE_DATA = {
       "date": "2025-09",
       "season": "2025",
       "specs": [
-        ["Materials", "Ash, [confirm]"],
+        ["Materials", "Ash, Paper, Hardware"],
         ["Dimensions", "[confirm]"]
       ],
       "text": ["A light made from ash that came down in West Virginia."],
@@ -169,7 +169,7 @@ window.SITE_DATA = {
         {"type": "img", "src": "img/exquisite-corpse-2.jpg"},
         {"type": "specs"},
         {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
-        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg", "cap": "Lights up when sat"}], "zoom": false, "vcenter": true}, "rows": [["Materials", "Dust hose, acrylic, silicone, LEDs"]]}
+        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg", "cap": "Lights up when sat"}], "zoom": false, "vcenter": true}, "rows": [["Materials", "Dust Hose, Acrylic, Silicone, LEDs"]]}
       ]
     },
     {
@@ -180,7 +180,7 @@ window.SITE_DATA = {
       "date": "2023-03",
       "season": "Spring 2023",
       "specs": [
-        ["Materials", "Maple, Steel rod, Birch logs from Minnesota"]
+        ["Materials", "Maple, Steel Rod, Birch Logs from Minnesota"]
       ],
       "text": ["I aimed to capture the essence of woodworking: the mastery of shaping and controlling raw timber into enduring structures. With that as the central idea, I used steel rods, similar to a truss rod in a guitar neck, to make “wooden” legs resistant to warping. Taking inspiration from Shaker furniture, I blended future-proofing industrialization with timeless tradition."],
       "images": [
@@ -199,7 +199,7 @@ window.SITE_DATA = {
       "date": "2023-09",
       "season": "Fall 2023",
       "specs": [
-        ["Materials", "Recycled paper, rice glue, milkweed, wool roving"]
+        ["Materials", "Recycled Paper, Rice Glue, Milkweed, Wool Roving"]
       ],
       "text": [
         "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/), who made the felt and the graphic identity, including the field guide.",
@@ -242,7 +242,7 @@ window.SITE_DATA = {
       "date": "2023-05",
       "season": "Spring 2023",
       "specs": [
-        ["Materials", "Street wood, hardware"]
+        ["Materials", "Street Wood, Hardware"]
       ],
       "text": ["Inspired by my visits to [Skilset](https://www.instagram.com/skilset/) in Brooklyn, I decided to harvest the fruits of the street (litter) and design and make a coat rack from it. Thanks to National Grid’s “kindness” in abandoning this plank in front of my building, I had my opportunity. With only my trusty jobsite table saw, I split the plank into four triangular beams, a lap-joint foot, and eight hooks. The pieces fit together with just two bolts in a cross formation."],
       "images": [
@@ -321,7 +321,7 @@ window.SITE_DATA = {
       "date": "2022-11",
       "season": "2022",
       "specs": [
-        ["Materials", "PVC, walnut, internal straw apparatus"]
+        ["Materials", "PVC, Walnut, Internal Straw Apparatus"]
       ],
       "text": ["The vessel chair started from a simple idea: a mechanism for carrying water from its source to your mouth. I thought about hydration as essential nourishment, integration, and a sense of home, and the design of the chair came out of that. It holds the recommended amount of water one should drink in a day."],
       "images": [
@@ -340,7 +340,7 @@ window.SITE_DATA = {
       "date": "2022-10",
       "season": "Fall 2022",
       "specs": [
-        ["Materials", "Walnut, steel, hand-dyed canvas"]
+        ["Materials", "Walnut, Steel, Hand-Dyed Canvas"]
       ],
       "text": ["What chair is needed today? To answer this question, I explored furniture that aids recovery, which felt especially pertinent as we navigated strict COVID regulations. I drew inspiration from the Adirondack chair, used as a therapeutic tool for tuberculosis in the 19th century. It was made to be “simple but comfortable” and to “open your chest up.” Adapting this idea to the insecure post-COVID environment, I set out to fuse therapeutic aid with a throne. Beyond literally opening the chest, the design intends to revitalize it, to “pump your chest.”"],
       "images": [
