@@ -139,7 +139,10 @@ window.SITE_DATA = {
         ["Curated with", "Max Hurley"],
         ["Venue", "Fredericks and Mae, 6 Allen St, New York"]
       ],
-      "text": ["A group show I curated with Max Hurley at Fredericks and Mae. [One sentence on the premise goes here.]"],
+      "text": [
+        "A group furniture show I curated with Max Hurley, named for the surrealist drawing game in which each player adds to a figure without seeing the rest. We invited around 30 designers, from established names to emerging makers, to each design and build a single stool leg with one rule: it had to be 15 inches tall.",
+        "We made the seats. The legs were then grouped at random in threes and attached, so no one knew what their leg would stand beside. Each stool is the result of three separate decisions and could not have been planned."
+      ],
       "images": [
         {"src": "img/exquisite-corpse-1.jpg", "cap": ""},
         {"src": "img/exquisite-corpse-2.jpg", "cap": ""}
