@@ -130,7 +130,15 @@ window.SITE_DATA = {
         {"src": "img/ash-light-4.jpg", "cap": ""}
       ],
       "placeholders": 0,
-      "caps": {}
+      "caps": {},
+      "flow": [
+        {"type": "title", "stage": {"src": "img/ash-light-1.jpg"}},
+        {"type": "text"},
+        {"type": "specs"},
+        {"type": "img", "src": "img/ash-light-2.jpg"},
+        {"type": "img", "src": "img/ash-light-3.jpg"},
+        {"type": "img", "src": "img/ash-light-4.jpg"}
+      ]
     },
     {
       "slug": "exquisite-corpse",
