@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eric Mosheim</title>
+<meta name="claude:search" content="Draft portfolio site for Eric Mosheim, designer and maker in Brooklyn: objects, curated shows, prints. Menu, collage home page and project pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --gray:#9a9a9a; --soft:#f1f1ef; --bg:#fff;
+  --blue:#2c62b6; --red:#d2321f; --green:#2f8f3f;
+  --sans:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{padding:20px 32px 80px;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top a{font-size:clamp(30px,3.4vw,52px);line-height:1;letter-spacing:-.02em}
+.top a.cur{color:var(--gray);font-style:italic}
+
+#grid{display:grid;grid-template-columns:1fr 0fr 3fr;margin-top:7vh}
+#grid.compact{grid-template-columns:.62fr 1.1fr 2.3fr}
+#grid>*{min-width:0}
+
+.nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-right:2vw;font-size:clamp(18px,1.9vw,28px);line-height:1.18;letter-spacing:-.012em;}
+#grid.compact .nav{font-size:clamp(12px,1vw,15px)}
+#grid .nav.home{font-size:clamp(18px,2.1vw,32px);line-height:1.15;grid-column:1/-1;position:relative;overflow:visible;max-height:none;top:auto;width:36vw;padding-right:0;letter-spacing:-.012em}
+.nav.home .grp{margin:0 0 .5em;display:block}
+.nav .grp{margin:0 0 1.1em}
+.nav .sep{color:var(--gray)}
+.nav.home a.hv:hover,.nav.home a.hv:focus-visible{font-style:italic;outline:none}
+.nav h4{font-weight:400;font-size:.9em;color:var(--gray);margin:1.3em 0 .3em}
+.nav h4:first-child{margin-top:0}
+.nav .dot{display:inline-block;width:.46em;height:.46em;border-radius:50%;margin-right:.55em;vertical-align:.06em}
+.nav .legend{margin-top:1.8em;font-size:.9em;color:var(--gray)}
+.nav .legend span{display:block}
+.stage{position:fixed;left:33.333vw;right:0;top:100px;bottom:56px;z-index:-1;pointer-events:none;display:flex;flex-direction:column;gap:10px;min-height:0}
+.stage .stg{flex:1;min-height:0}
+.stage .stg{display:flex;justify-content:center;align-items:center}
+.stage .stg img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;opacity:0;transition:opacity .6s ease}
+.stage .stg img.on{opacity:1}
+.stage .cap{text-align:center;opacity:0;transition:opacity .6s ease}
+.stage .cap.on{opacity:1}
+.stage .stg .ph{height:60%;max-width:70%}
+.stage .cap{font-size:clamp(11px,.85vw,13px);color:#444;margin:0}
+.nav .lbl{display:block;font-weight:500}
+.nav a.it{display:block}
+.nav a:hover{color:var(--gray)}
+.nav a.cur{color:var(--gray);font-style:italic}
+
+.txt{position:sticky;top:20px;align-self:start;overflow:hidden;padding-right:0}
+#grid.compact .txt{padding-right:2.5vw}
+.imgs{min-width:0}
+
+.kind{font-size:13px;font-style:italic;margin:0 0 .6em}
+h1.t{font-weight:400;font-style:italic;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h1.t .sub{display:block;color:var(--gray)}
+.season{font-style:italic;color:var(--gray);margin:.9em 0 1.6em}
+.body p{margin:0 0 1em;font-size:clamp(14px,1.05vw,17px);max-width:46ch}
+dl.specs{margin:1.4em 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:1.2em;row-gap:.3em;font-size:clamp(12px,.95vw,14px)}
+dl.specs dt{color:var(--gray)}
+dl.specs dd{margin:0}
+.pn{display:flex;flex-direction:column;gap:.3em;margin-top:6vh;font-style:italic;font-size:clamp(14px,1.1vw,17px)}
+.pn a:hover{color:var(--gray)}
+.page h1{font-weight:400;font-style:italic;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.02em;margin:0 0 .6em;line-height:1.05}
+.page p{font-size:clamp(14px,1.05vw,17px);max-width:46ch;margin:0 0 1em}
+.links{margin-top:1.8em;font-size:clamp(14px,1.1vw,17px)}
+.links a{display:block}
+.links a:hover{color:var(--gray)}
+
+figure{margin:0}
+figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;line-height:1.3}
+.ph{display:flex;align-items:center;justify-content:center;width:100%;background:var(--soft);color:var(--gray);font-size:12px}
+.stk figure{margin:0 0 2vw}
+.stk img{display:block;width:auto;max-width:100%;max-height:84vh}
+.gal{column-count:3;column-gap:1.4vw}
+.gal figure{break-inside:avoid;margin:0 0 1.4vw}
+.gal img{display:block;width:100%}
+.gal figure:hover figcaption{color:var(--gray)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw 1.6vw}
+.pgrid img{display:block;width:100%}
+
+@media (max-width:860px){
+  .wrap{padding:16px 18px 60px}
+  #grid,#grid.compact{display:block;margin-top:4vh}
+  .nav{position:static;max-height:none;font-size:20px !important;padding:0 0 4vh}
+  .txt{position:static;padding:0 !important;margin-bottom:4vh}
+  .gal{column-count:2}
+  .pgrid{grid-template-columns:1fr}
+}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+var DATA = window.SITE_DATA;
+var SECTIONS = [
+  {key:'objects', label:'Objects', color:'var(--blue)', mode:'list'},
+  {key:'curated', label:'Curated', color:'var(--green)', mode:'list'},
+  {key:'prints', label:'Prints', color:'var(--red)', mode:'page', slug:'prints'}
+];
+var ITEMS = DATA.items, SITE = DATA.site;
+ITEMS.forEach(function(i){
+  i.slug=i.slug||String(i.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  i.specs=i.specs||[];i.text=i.text||[];i.images=i.images||[];i.subtitle=i.subtitle||'';i.date=i.date||'2000-01';
+});
+ITEMS.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function by(section){return ITEMS.filter(function(i){return i.section===section})}
+function bySlug(s){return ITEMS.filter(function(i){return i.slug===s})[0]}
+function bare(s){return s.replace(/:$/,'')}
+
+function navHome(){
+  var h='';
+  SECTIONS.forEach(function(s){
+    if(s.mode==='list'){
+      var list=by(s.key); if(!list.length) return;
+      h+='<div class="grp"><span class="lbl" style="color:'+s.color+';display:inline;font-weight:500">'+s.label+':</span> '+
+        list.map(function(i){return '<a class="hv" href="#'+i.slug+'" data-slug="'+i.slug+'">'+esc(bare(i.title))+'</a>'}).join('<span class="sep"> / </span>')+'</div>';
+    }else{
+      h+='<div class="grp"><a class="hv" style="color:'+s.color+';font-weight:500" href="#'+s.slug+'" data-slug="'+s.slug+'">'+esc(s.label)+'</a></div>';
+    }
+  });
+  return h;
+}
+function navList(cur){
+  var rows=[];
+  ITEMS.forEach(function(i){ if(i.section!=='prints') rows.push({slug:i.slug,title:bare(i.title),date:i.date,section:i.section}); });
+  var pr=by('prints'); if(pr.length) rows.push({slug:'prints',title:'Prints',date:pr[0].date,section:'prints'});
+  rows.sort(function(a,b){return a.date<b.date?1:-1});
+  var h='',yr='';
+  rows.forEach(function(r){
+    var y=r.date.slice(0,4);
+    if(y!==yr){h+='<h4>'+y+'</h4>';yr=y}
+    var s=SECTIONS.filter(function(x){return x.key===r.section})[0];
+    h+='<a class="it'+(cur===r.slug?' cur':'')+'" href="#'+r.slug+'"><i class="dot" style="background:'+s.color+'"></i>'+esc(r.title)+'</a>';
+  });
+  h+='<div class="legend">'+SECTIONS.map(function(s){return '<span><i class="dot" style="background:'+s.color+'"></i>'+s.label+'</span>'}).join('')+'</div>';
+  return h;
+}
+function stageHtml(){return '<div class="stage"><div class="stg" id="stg"></div><p class="cap" id="stgcap"></p></div>'}
+function stageShow(slug){
+  var it=bySlug(slug)||by('prints')[0], g=document.getElementById('stg'), c=document.getElementById('stgcap');
+  if(slug==='prints'){stageClear();return}
+  if(!it||!g) return;
+  var im=it.images[0];
+  g.innerHTML=im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
+  var el=g.querySelector('img');if(el){var go=function(){requestAnimationFrame(function(){el.classList.add('on')})};if(el.complete)go();else el.onload=go}
+  c.classList.add('on');
+  c.textContent=(slug==='prints'?'Prints':bare(it.title))+(slug==='prints'?'':', '+(it.season||it.date.slice(0,4)));
+}
+function stageClear(){var g=document.getElementById('stg'),c=document.getElementById('stgcap');if(g){var i=g.querySelector('img');if(i)i.classList.remove('on')}if(c)c.classList.remove('on')}
+
+function figure(im,title){return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'">'+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
+function placeholders(it){
+  var h='';
+  for(var k=0;k<(it.placeholders||0);k++){
+    var c=(it.caps&&it.caps[it.images.length+k+1])||'';
+    h+='<figure><div class="ph" style="aspect-ratio:'+(k%2?'4/5':'3/2')+'">photo</div>'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'</figure>';
+  }
+  return h;
+}
+
+function projectTxt(it){
+  var sec=SECTIONS.filter(function(s){return s.key===it.section})[0]||SECTIONS[0];
+  var specs=it.specs.length?'<dl class="specs">'+it.specs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
+  var text=it.text.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
+  var list=by(it.section), idx=list.indexOf(it), prev=list[idx+1], next=list[idx-1];
+  return '<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p>'+
+    '<h1 class="t">'+esc(it.title)+(it.subtitle?'<span class="sub">'+esc(it.subtitle)+'</span>':'')+'</h1>'+
+    (it.season?'<p class="season">'+esc(it.season)+'</p>':'<p class="season"></p>')+
+    '<div class="body">'+text+specs+'</div>'+
+    '<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
+}
+function projectImgs(it){
+  return '<div class="stk">'+it.images.map(function(im){return figure(im,it.title)}).join('')+placeholders(it)+'</div>';
+}
+
+function printsImgs(){
+  return '<div class="pgrid">'+by('prints').map(function(it){
+    var meta=it.specs.map(function(s){return esc(s[1])}).join(', '), im=it.images[0];
+    return '<figure>'+(im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/5">photo</div>')+'<figcaption>'+esc(it.title)+(meta?', '+meta:'')+'</figcaption></figure>';
+  }).join('')+'</div>';
+}
+
+function aboutTxt(){
+  var ex=SITE.exhibitions&&SITE.exhibitions.length?'<dl class="specs"><dt style="grid-column:1/-1;margin-top:.8em">Exhibited</dt>'+SITE.exhibitions.map(function(e){return '<dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd>'}).join('')+'</dl>':'';
+  return '<div class="page"><h1>About</h1><p>'+esc(SITE.about)+' It is currently <span id="clock"></span>.</p>'+ex+
+    '<div class="links">'+(SITE.cv?'<a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">CV</a>':'')+'<a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">Instagram @ericmosh</a><a href="mailto:'+esc(SITE.email)+'">'+esc(SITE.email)+'</a></div></div>';
+}
+function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+
+var $app=document.getElementById('app');
+$app.innerHTML='<div class="top"><a href="#">'+esc(SITE.name)+'</a><a href="#about" id="aboutLink">About</a></div>'+
+  '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
+var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs'),$about=document.getElementById('aboutLink');
+
+function show(mode,cur,txt,imgs,title){
+  $grid.className=mode==='home'?'':'compact';
+  $about.className=cur==='about'?'cur':'';
+  $nav.className='nav'+(mode==='home'?' home':'');
+  $nav.innerHTML=mode==='home'?navHome():navList(cur);
+  $txt.innerHTML=txt;$imgs.innerHTML=imgs;
+  if(mode==='home'){
+    $nav.querySelectorAll('a.hv').forEach(function(a){
+      a.addEventListener('mouseenter',function(){stageShow(a.dataset.slug)});
+      a.addEventListener('focus',function(){stageShow(a.dataset.slug)});
+    });
+    $nav.onmouseleave=stageClear;
+  }else{$nav.onmouseleave=null}
+  document.title=title;window.scrollTo(0,0);tick();
+}
+function route(){
+  var h=(location.hash||'').replace('#',''), it=bySlug(h);
+  if(h==='about') show('compact','about',aboutTxt(),(SITE.portrait?'<img src="'+esc(SITE.portrait)+'" alt="Eric Mosheim" style="display:block;max-width:520px;width:100%">':'<div class="ph" style="aspect-ratio:4/5;max-width:520px">portrait</div>'),'About | '+SITE.name);
+  else if(h==='prints') show('compact','prints','<div class="page"><h1>Prints</h1></div>',printsImgs(),'Prints | '+SITE.name);
+  else if(it&&it.section!=='prints') show('compact',it.slug,projectTxt(it),projectImgs(it),bare(it.title)+' | '+SITE.name);
+  else show('home','','',stageHtml(),SITE.name);
+}
+setInterval(tick,15000);
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
