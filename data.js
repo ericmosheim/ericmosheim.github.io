@@ -169,7 +169,7 @@ window.SITE_DATA = {
         {"type": "img", "src": "img/exquisite-corpse-2.jpg"},
         {"type": "specs"},
         {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
-        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg", "cap": "Lights up when sat"}], "zoom": false, "vcenter": true}, "head": "My leg", "rows": [["Materials", "Dust hose, acrylic, silicone, LEDs"]]}
+        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg", "cap": "Lights up when sat"}], "zoom": false, "vcenter": true}, "rows": [["Materials", "Dust hose, acrylic, silicone, LEDs"]]}
       ]
     },
     {
