@@ -213,14 +213,15 @@ window.SITE_DATA = {
       "specs": [],
       "text": ["Poetics of Design was a class about crafting and understanding, taking “poetics” from its Greek root poiein, to make. We were given three prompts, each initially with only a one-week deadline: a thinking cap, a talisman, and a vestment, with an ark to hold them all. Each prompt came with its own readings and discussions, but mostly I made what I intuitively gathered from those simple terms. The result is a highly individual set of artifacts for retrospection. For the final paper, I used what I discovered in the process to write a manifesto, “[Design as Unspoken Dialogue](design-as-unspoken-dialogue.pdf),” outlining my poetics of design."],
       "images": [
-        {"src": "img/ark-1.jpg", "cap": ""},
+        {"src": "img/ark-1.jpg", "cap": "Ark"},
         {"src": "img/ark-2.jpg", "cap": ""},
         {"src": "img/ark-3.jpg", "cap": ""},
-        {"src": "img/ark-4.jpg", "cap": ""},
-        {"src": "img/ark-5.jpg", "cap": ""}
+        {"src": "img/ark-4.jpg", "cap": "Talisman"},
+        {"src": "img/ark-5.jpg", "cap": "Vestment"}
       ],
       "placeholders": 0,
-      "caps": {}
+      "caps": {},
+      "hover": "img/ark-pdf.jpg"
     },
     {
       "slug": "ad-hoc",

@@ -91,6 +91,10 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .scene.on{opacity:1}
 .scene.col{flex-direction:column;align-items:center}
+.scene figure{margin:0;min-width:0;max-width:100%}
+.scene figcaption{margin-top:.6em}
+.scene.hc.one img{max-height:calc(100vh - 185px)}
+.scene.hc.row img{max-height:calc(100vh - 185px)}
 .scene img,.scene video{display:block;max-width:100%;width:auto;height:auto;min-height:0}
 .scene.one img,.scene.one video{max-height:calc(100vh - 150px)}
 .scene.col img{max-height:calc((100vh - 150px - 12px*(var(--n) - 1))/var(--n))}
@@ -99,6 +103,7 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
 .mscene{display:none}
 .blk{margin:0 0 3.4vw}
 .blk.bi img,.blk.bi video{display:block;width:100%;height:auto}
+.blk.bi figcaption{margin-top:.6em}
 .blk.bi.crop img{object-fit:cover}
 .blk .brk{margin:0 0 1.4vw}
 .blk.rw{display:flex;gap:1.4vw}
@@ -134,9 +139,9 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:#444;li
   #grid.proj .imgs{display:none}
   #grid.proj .txt{padding-right:0 !important}
   .mscene{display:block;margin:0 0 4vw}
-  .mscene img,.mscene video{display:block;width:100%;height:auto;margin:0 0 2vw}
+  .mscene img,.mscene video{display:block;width:100%;height:auto}
+  .mscene figure{margin:0 0 2vw;flex:1;min-width:0}
   .mscene.row{display:flex;gap:2vw}
-  .mscene.row img{margin:0;flex:1;min-width:0;width:50%}
   .flow.multi{padding-bottom:0}
   .blk{margin-bottom:6vw}
   .txt{position:static;padding:0 !important;margin-bottom:4vh}
@@ -196,7 +201,7 @@ function stageShow(slug){
   var it=bySlug(slug)||by('prints')[0], g=document.getElementById('stg');
   if(slug==='prints'){stageClear();return}
   if(!it||!g) return;
-  var im=it.images[0];
+  var im=it.hover?{src:it.hover}:it.images[0];
   g.innerHTML=im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/3">photo</div>';
   var el=g.querySelector('img');if(el){var go=function(){requestAnimationFrame(function(){el.classList.add('on')})};if(el.complete)go();else el.onload=go}
 }
@@ -216,6 +221,7 @@ function media(im,alt){
   if(/\.mp4$/.test(im.src)) return '<video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video>';
   return '<img src="'+im.src+'" alt="'+esc(alt)+'">';
 }
+function fig(im,alt){return '<figure>'+media(im,alt)+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
 function sceneOf(st){
   if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images};
   return {layout:'one',images:[st]};
@@ -223,13 +229,13 @@ function sceneOf(st){
 function defaultFlow(it){
   var im=it.images, f=[], hero=im[0], k=1;
   f.push({type:'title',stage:hero&&hero.src?hero:null});
-  if(im[1]&&im[1].src){f.push({type:'img',src:im[1].src});k=2}
+  if(im[1]&&im[1].src){f.push({type:'img',src:im[1].src,cap:im[1].cap});k=2}
   f.push({type:'text'});f.push({type:'specs'});
   for(;k<im.length;k++){
     var x=im[k];
     if('title' in x) f.push({type:'rule',label:x.title.trim()});
     else if(x.row) f.push({type:'row',row:x.row,cap:x.cap});
-    else f.push({type:'img',src:x.src});
+    else f.push({type:'img',src:x.src,cap:x.cap});
   }
   return f;
 }
@@ -241,14 +247,14 @@ function projectFlow(it){
   f.forEach(function(b){
     var inner='', cls='blk', lab=('label' in b||b.type==='rule')?'<div class="brk">'+esc((b.label||'').trim())+'</div>':'';
     if(b.type==='title'){cls+=' tt';inner='<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p><h1 class="t">'+esc(it.title)+'</h1><p class="season">'+esc(it.season||'')+'</p>'}
-    else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+'</figure>'}
+    else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>'}
     else if(b.type==='row'){cls+=' rw';inner=b.row.map(function(r){return '<figure>'+media(r,it.title)+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')}
     else if(b.type==='text'){inner='<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+'</div>'}
     else if(b.type==='specs'){inner='<div class="body">'+specs+longs+'</div>'}
     var attr='', m='';
     if(b.stage){
       var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
-      m='<div class="mscene '+(sc.layout==='row'?'row':'')+'">'+sc.images.map(function(x){return media(x,it.title)}).join('')+'</div>';
+      m='<div class="mscene '+(sc.layout==='row'?'row':'')+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
   });
@@ -256,7 +262,7 @@ function projectFlow(it){
   h+='<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
   var hero;
   if(scenes.length){
-    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(i===0?' on':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return media(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
+    hero='<div class="hero">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(i===0?' on':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
 }
