@@ -79,7 +79,7 @@ window.SITE_DATA = {
       "date": "2026-05",
       "season": "2026",
       "specs": [
-        ["Materials", "Fossil, [confirm]"],
+        ["Materials", "Coral Fossil, Aluminum, Diffusion paper, Hardware"],
         ["Dimensions", "[confirm]"]
       ],
       "text": ["A light built around a fossil I found on a beach in North Jersey."],
