@@ -283,7 +283,7 @@ function thumbOf(r){var it=bySlug(r.slug);return it&&it.images[0]&&it.images[0].
 function plateHtml(){
   var R=rows();
   var heroes=R.map(function(r){var it=bySlug(r.slug),s=heroOf(r);
-    return s?'<div class="hero-i" data-slug="'+r.slug+'"><div class="cm"><img'+(it.hover?' class="sh"':'')+' src="'+esc(s)+'" alt=""></div></div>':''}).join('');
+    return s?'<div class="hero-i" data-slug="'+r.slug+'"><div class="cm"><img'+(it.hover?' class="sh"':'')+(it.heroPos?' style="object-position:'+esc(it.heroPos)+'"':'')+' src="'+esc(s)+'" alt=""></div></div>':''}).join('');
   var aboutHero=SITE.portrait?'<div class="hero-i" data-slug="about"><div class="cm"><img src="'+esc(SITE.portrait)+'" alt=""></div></div>':'';
   return '<div class="plate" id="plate"><div class="colo"><p class="note">'+esc(SITE.about||'')+'</p></div>'+heroes+aboutHero+'</div>';
 }
@@ -346,12 +346,13 @@ function media(im,alt){
   if(/\.mp4$/.test(im.src)) return '<video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video>';
   return '<img src="'+im.src+'" alt="'+esc(alt)+'">';
 }
+var curPos='';
 function bookHtml(e){
   var n=e.pages.length;
   return '<figure><div class="mt" style="padding-bottom:calc(var(--m) * .45)"><div class="book cm" data-n="'+n+'">'+e.pages.map(function(s,k){return '<img class="pg" src="'+esc(s)+'" alt="Page '+(k+1)+' of '+esc(e.label)+'" style="z-index:'+(n-k)+'"'+(k>1?' loading="lazy"':'')+'>'}).join('')+'</div>'+
     '<div class="bc"><span class="bn"><button type="button" class="bb bp" aria-label="Previous page" disabled>&#8249;</button><span class="ct">1 / '+n+'</span><button type="button" class="bb bx" aria-label="Next page">&#8250;</button></span><a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(e.label)+'</a></div></div></figure>';
 }
-function fig(im,alt,stage){return '<figure>'+(stage?'<span class="mt"><span class="fr cm">'+media(im,alt)+'</span></span>':media(im,alt))+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
+function fig(im,alt,stage){return '<figure>'+(stage?'<span class="mt"><span class="fr cm">'+(curPos?media(im,alt).replace('<img ','<img style="object-position:'+esc(curPos)+'" '):media(im,alt))+'</span></span>':media(im,alt))+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
 function sceneOf(st){
   if(st&&st.embed) return {layout:'one',images:st.images,embed:st.embed};
   if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images,zoom:st.zoom,vc:st.vcenter};
@@ -372,6 +373,7 @@ function defaultFlow(it){
   return f;
 }
 function projectFlow(it){
+  curPos=it.heroPos||'';
   var sec=secOf(it.section), f=it.flow||defaultFlow(it), scenes=[], h='';
   var shortSpecs=it.specs.filter(function(s){return String(s[1]).length<=200});
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');

@@ -132,6 +132,7 @@ window.SITE_DATA = {
         {"src": "img/ash-light-3.jpg", "cap": ""},
         {"src": "img/ash-light-4.jpg", "cap": ""}
       ],
+      "heroPos": "50% 0%",
       "placeholders": 0,
       "caps": {},
       "flow": [
