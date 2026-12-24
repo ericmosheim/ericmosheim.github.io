@@ -63,13 +63,6 @@ a{color:inherit;text-decoration:none}
 .nav.home a.hv:focus-visible{outline:none}
 .plate{position:relative;height:100%;transition:background-color .4s ease}
 .plate.hero{background:color-mix(in srgb,var(--dc) 9%,var(--bg))}
-.sheet{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));--g:clamp(8px,.8vw,12px);gap:var(--g);align-content:start;width:min(100%,calc((100vh - 150px - 2*var(--g))*4/3 + 3*var(--g)));transition:opacity .3s ease}
-.plate.hero .sheet{opacity:0;pointer-events:none}
-.tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--soft);transition:opacity .3s ease}
-.tile img{display:block;width:100%;height:100%;object-fit:cover}
-.hc .ph2 b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.6em;font-weight:400;font-size:10px;line-height:1;text-transform:uppercase;letter-spacing:.09em;margin:0;padding:6px 8px 5px 7px;background:var(--bg);color:var(--ink)}
-.hc .ph2 b i{display:block;width:.62em;height:.62em;border-radius:50%;background:var(--dc);margin:0}
-.sheet.tf .tile:not(.act){opacity:.25}
 .colo{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:2em;transition:opacity .3s ease}
 .plate.hero .colo{opacity:0;pointer-events:none}
 .colo .note{margin:0;max-width:15em;font-size:clamp(12px,.95vw,14px);line-height:1.3;color:var(--ink);letter-spacing:-.005em}
@@ -262,11 +255,9 @@ function labelOf(it){
 }
 function plateHtml(){
   var R=rows();
-  var tiles=R.map(function(r,i){var s=thumbOf(r),sc=secOf(r.section);
-    return '<a class="tile" href="#'+r.slug+'" data-slug="'+r.slug+'" style="--dc:'+sc.color+'">'+(s?'<img src="'+esc(s)+'" alt="'+esc(r.title)+'">':'')+'</a>'}).join('');
   var heroes=R.map(function(r){var it=bySlug(r.slug),s=heroOf(r);
     return s?'<img class="hero-i'+(it.hover?' sh':'')+'" src="'+esc(s)+'" alt="" data-slug="'+r.slug+'">':''}).join('');
-  return '<div class="plate" id="plate"><div class="sheet" id="sheet">'+tiles+'</div><div class="colo"><p class="note">'+esc(SITE.about||'')+'</p></div>'+heroes+'<div class="wl" id="wl"></div></div>';
+  return '<div class="plate" id="plate"><div class="colo"><p class="note">'+esc(SITE.about||'')+'</p></div>'+heroes+'<div class="wl" id="wl"></div></div>';
 }
 function cardsHtml(){
   return '<div class="hcards">'+rows().map(function(r,i){var it=bySlug(r.slug),sc=secOf(r.section),cs=thumbOf(r);
@@ -274,12 +265,11 @@ function cardsHtml(){
 }
 var homeOff=null;
 function homeInit(){
-  var nav=document.getElementById('nav'),plate=document.getElementById('plate'),sheet=document.getElementById('sheet'),wl=document.getElementById('wl');if(!nav||!plate)return;
-  var R=rows(),links=[].slice.call(nav.querySelectorAll('a.hv')),tiles=[].slice.call(plate.querySelectorAll('.tile')),heroes={};
+  var nav=document.getElementById('nav'),plate=document.getElementById('plate'),wl=document.getElementById('wl');if(!nav||!plate)return;
+  var R=rows(),links=[].slice.call(nav.querySelectorAll('a.hv')),heroes={};
   [].slice.call(plate.querySelectorAll('.hero-i')).forEach(function(m){heroes[m.dataset.slug]=m});
   function clear(){
     nav.classList.remove('hov');links.forEach(function(a){a.classList.remove('act')});
-    tiles.forEach(function(t){t.classList.remove('act')});sheet.classList.remove('tf');
     plate.classList.remove('hero');for(var s in heroes)heroes[s].classList.remove('on');
   }
   function mark(k){nav.classList.add('hov');links.forEach(function(a,j){a.classList.toggle('act',j===k)})}
@@ -291,11 +281,6 @@ function homeInit(){
     }
     a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
     a.addEventListener('mouseleave',clear);a.addEventListener('blur',clear);
-  });
-  tiles.forEach(function(t,k){
-    function on(){clear();mark(k);sheet.classList.add('tf');t.classList.add('act')}
-    t.addEventListener('mouseenter',on);t.addEventListener('focus',on);
-    t.addEventListener('mouseleave',clear);t.addEventListener('blur',clear);
   });
   homeOff=function(){};
 }
@@ -389,7 +374,7 @@ function printsImgs(){
 
 function aboutTxt(){
   var ex=SITE.exhibitions&&SITE.exhibitions.length?'<dl class="specs"><dt style="grid-column:1/-1;margin-top:.8em">Exhibited</dt>'+SITE.exhibitions.map(function(e){return '<dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd>'}).join('')+'</dl>':'';
-  return '<div class="page"><p>'+esc(SITE.about)+'</p>'+ex+
+  return '<div class="page"><h1>'+esc(SITE.name)+'</h1>'+ex+
     '<div class="links">'+(SITE.cv?'<a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">CV</a>':'')+'<a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">Instagram</a><a href="mailto:'+esc(SITE.email)+'">Email</a></div></div>';
 }
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
