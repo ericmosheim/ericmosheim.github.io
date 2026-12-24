@@ -361,6 +361,8 @@ window.SITE_DATA = {
     },
     {
       "slug": "burst",
+      "layout": "gallery",
+      "galleryN": 2,
       "section": "lighting",
       "title": "Burst",
       "subtitle": "",

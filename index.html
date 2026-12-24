@@ -375,7 +375,7 @@ function media(im,alt){
 }
 var curPos='';
 function galleryHtml(it,sec){
-  var im=it.images;
+  var im=it.images.slice(0,it.galleryN||it.images.length);
   return '<div class="hero"><div class="galx" style="--dc:var(--ink)"><div class="gs">'+im.map(function(x,k){
     var m=media(x,it.title);
     if(k===0&&it.heroPos)m=m.replace('<img ','<img style="object-position:'+esc(it.heroPos)+'" ');
@@ -424,9 +424,17 @@ function defaultFlow(it){
   }
   return f;
 }
+function galFlow(it){
+  var f=[{type:'title'},{type:'text'},{type:'specs'}],im=it.images;
+  for(var k=it.galleryN||im.length;k<im.length;k++){var x=im[k];
+    if('title' in x) f.push({type:'rule',label:x.title.trim()});
+    else if(x.row) f.push({type:'row',row:x.row,cap:x.cap,zoom:x.zoom});
+    else f.push({type:'img',src:x.src,cap:x.cap,zoom:x.zoom})}
+  return f;
+}
 function projectFlow(it){
   curPos=it.heroPos||'';
-  var sec=secOf(it.section), gal=it.layout==='gallery', f=gal?[{type:'title'},{type:'text'},{type:'specs'}]:(it.flow||defaultFlow(it)), scenes=[], h='';
+  var sec=secOf(it.section), gal=it.layout==='gallery', f=gal?galFlow(it):(it.flow||defaultFlow(it)), scenes=[], h='';
   var shortSpecs=it.specs.filter(function(s){return String(s[1]).length<=200});
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
