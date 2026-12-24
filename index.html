@@ -368,7 +368,7 @@ function media(im,alt){
 }
 var curPos='';
 function galleryHtml(it,sec){
-  return '<div class="galx" style="--dc:'+sec.color+'">'+it.images.map(function(im,k){
+  return '<div class="galx" style="--dc:var(--ink)">'+it.images.map(function(im,k){
     var m=media({src:im.src},it.title);
     if(k===0){ if(it.heroPos)m=m.replace('<img ','<img style="object-position:'+esc(it.heroPos)+'" ');
       return '<figure class="g0"><span class="mt"><span class="fr cm">'+m+'</span></span>'+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
@@ -425,7 +425,7 @@ function projectFlow(it){
   var hero;
   if(gal){return {txt:'<div class="flow">'+h+'</div>',imgs:galleryHtml(it,sec),cls:'galp'}}
   if(scenes.length){
-    hero='<div class="hero" style="--dc:'+sec.color+'">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+'</div>'}).join('')+'</div>';
+    hero='<div class="hero" style="--dc:var(--ink)">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
 }
