@@ -410,12 +410,13 @@ function aboutTxt(){
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
 var $app=document.getElementById('app');
-$app.innerHTML='<div class="top"><a href="#" class="mk" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M12 12l-7.07 7.07M12 12l7.07 7.07"/></svg></a><a href="#" id="brand">'+esc(SITE.name)+'</a><span></span></div>'+
+$app.innerHTML='<div class="top"><a href="#" class="mk" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M12 12l-7.07 7.07M12 12l7.07 7.07"/></svg></a><a href="#about" id="brand">'+esc(SITE.name)+'</a><span></span></div>'+
   '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
-var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs');
+var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs'),$brand=document.getElementById('brand');
 
 function show(mode,cur,txt,imgs,title,cls){
   $grid.className=(mode==='home'?'homeg':'compact')+(cls?' '+cls:'');
+  $brand.className=cur==='about'?'cur':'';
   $nav.className='nav'+(mode==='home'?' home':'');
   $nav.innerHTML=mode==='home'?navHome():navList(cur);
   $txt.innerHTML=txt;$imgs.innerHTML=imgs;
