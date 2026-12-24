@@ -26,6 +26,7 @@ window.SITE_DATA = {
   "items": [
     {
       "slug": "horse-altar",
+      "layout": "gallery",
       "section": "objects",
       "title": "Horse Altar",
       "subtitle": "",
@@ -73,6 +74,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "fossil-mount",
+      "layout": "gallery",
       "section": "lighting",
       "title": "Fossil Mount",
       "subtitle": "",
@@ -116,6 +118,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "ash-light",
+      "layout": "gallery",
       "section": "lighting",
       "title": "Ash Light",
       "subtitle": "",
@@ -175,6 +178,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "birch-table",
+      "layout": "gallery",
       "section": "furniture",
       "title": "Birch Table",
       "subtitle": "",
@@ -256,6 +260,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "rocking-stool",
+      "layout": "gallery",
       "section": "furniture",
       "title": "Rocking Stool",
       "subtitle": "",
@@ -317,6 +322,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "vessel-chair",
+      "layout": "gallery",
       "section": "furniture",
       "title": "Vessel Chair",
       "subtitle": "",
