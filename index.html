@@ -142,6 +142,10 @@ figure figcaption{font-size:clamp(11px,.85vw,13px);margin-top:.5em;color:var(--c
 .scene.s0{background:color-mix(in srgb,var(--dc,transparent) 9%,var(--bg))}
 html.dark .scene.s0{background:color-mix(in srgb,var(--dc,transparent) 5%,var(--bg))}
 .scene.h1{padding-top:9px}
+.scene.emb.on iframe{pointer-events:auto}
+.scene.emb iframe{display:block;border:0;background:#fff;height:calc(100vh - 150px - 56px);width:calc((100vh - 150px - 56px)*.8)}
+.scene.emb figcaption a{text-decoration:underline;text-underline-offset:2px}
+.scene.emb figcaption a:hover{color:var(--gray)}
 .scene.h1 img{height:calc(100vh - 150px - 56px) !important;max-height:none !important;width:auto;aspect-ratio:4/5;object-fit:cover}
 .scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .scene.on{opacity:1}
@@ -339,12 +343,14 @@ function media(im,alt){
 }
 function fig(im,alt,stage){return '<figure>'+(stage?'<span class="fr cm">'+media(im,alt)+'</span>':media(im,alt))+(im.cap?'<figcaption>'+esc(im.cap)+'</figcaption>':'')+'</figure>'}
 function sceneOf(st){
+  if(st&&st.embed) return {layout:'one',images:st.images,embed:st.embed,zoom:false};
   if(st&&st.images) return {layout:st.layout||(st.images.length>1?'col':'one'),images:st.images,zoom:st.zoom,vc:st.vcenter};
   return {layout:'one',images:[st],zoom:st.zoom};
 }
 function defaultFlow(it){
   var im=it.images, f=[], hero=im[0], k=1;
-  f.push({type:'title',stage:hero&&hero.src?hero:null});
+  f.push({type:'title',stage:it.heroEmbed?{embed:it.heroEmbed,images:[{src:it.hover||(hero&&hero.src)}]}:(hero&&hero.src?hero:null)});
+  if(it.heroEmbed){var sw=im[1];f.push({type:'img',src:sw.src,cap:sw.cap,zoom:sw.zoom});f.push({type:'text'});f.push({type:'specs'});f.push({type:'img',src:hero.src,cap:hero.cap,zoom:true});k=2;for(k=2;k<im.length;k++){var y=im[k];f.push({type:'img',src:y.src,cap:y.cap,zoom:y.zoom})}return f}
   if(im[1]&&im[1].src){f.push({type:'img',src:im[1].src,cap:im[1].cap,zoom:im[1].zoom});k=2}
   f.push({type:'text'});f.push({type:'specs'});
   for(;k<im.length;k++){
@@ -370,7 +376,7 @@ function projectFlow(it){
     var attr='', m='';
     if(b.stage){
       var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
-      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+sc.images.map(function(x){return fig(x,it.title)}).join('')+'</div>';
+      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.images.map(function(x){return fig(x,it.title)}).join(''))+'</div>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
   });
@@ -378,7 +384,7 @@ function projectFlow(it){
   h+='<div class="pn">'+(next?'<a href="#'+next.slug+'">← '+esc(bare(next.title))+'</a>':'')+(prev?'<a href="#'+prev.slug+'">'+esc(bare(prev.title))+' →</a>':'')+'</div>';
   var hero;
   if(scenes.length){
-    hero='<div class="hero" style="--dc:'+sec.color+'">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join('')+'</div>'}).join('')+'</div>';
+    hero='<div class="hero" style="--dc:'+sec.color+'">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?'<figure><span class="fr cm"><iframe class="pdfv" src="'+esc(sc.embed.src)+'#toolbar=0&navpanes=0&view=FitH" title="'+esc(sc.embed.label)+'"></iframe></span><figcaption><a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener">'+esc(sc.embed.label)+'</a></figcaption></figure>':sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
 }
