@@ -95,7 +95,6 @@ html.dark .cm::after{color:#ece8df}
 .nav .dot.o{}
 .nav .lbl{display:block;font-weight:500}
 .nav a.it{display:block}
-.nav a.it.ab{margin-top:1.3em}
 .nav a:hover{color:var(--gray)}
 .nav a.cur{color:var(--gray);font-style:italic}
 
@@ -328,7 +327,6 @@ function navList(cur){
     if(y!==yr){h+='<h4>'+y+'</h4>';yr=y}
     h+='<a class="it'+(cur===r.slug?' cur':'')+'" href="#'+r.slug+'"><i class="dot" style="background:'+secOf(r.section).color+'"></i>'+esc(r.title)+'</a>';
   });
-  h+='<a class="it ab'+(cur==='about'?' cur':'')+'" href="#about">About</a>';
   h+='<div class="legend">'+SECTIONS.filter(function(s){return s.mode==='list'}).map(function(s){return '<span><i class="dot" style="background:'+s.color+'"></i>'+s.label+'</span>'}).join('')+'</div>';
   return h;
 }
