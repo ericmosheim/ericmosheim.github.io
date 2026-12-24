@@ -233,7 +233,7 @@ window.SITE_DATA = {
       "placeholders": 0,
       "caps": {},
       "hover": "img/ark-pdf.jpg",
-      "heroEmbed": {"src": "design-as-unspoken-dialogue.pdf", "label": "Design as Unspoken Dialogue (PDF)"}
+      "heroEmbed": {"src": "design-as-unspoken-dialogue.pdf", "label": "Design as Unspoken Dialogue (PDF)", "pages": ["img/ark-book-1.jpg","img/ark-book-2.jpg","img/ark-book-3.jpg","img/ark-book-4.jpg","img/ark-book-5.jpg","img/ark-book-6.jpg","img/ark-book-7.jpg","img/ark-book-8.jpg"]}
     },
     {
       "slug": "ad-hoc",
