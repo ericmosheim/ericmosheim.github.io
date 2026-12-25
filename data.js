@@ -261,6 +261,7 @@ window.SITE_DATA = {
     {
       "slug": "rocking-stool",
       "layout": "gallery",
+      "galleryN": 4,
       "section": "furniture",
       "title": "Rocking Stool",
       "subtitle": "",
