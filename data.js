@@ -197,12 +197,11 @@ window.SITE_DATA = {
       "season": "Winter 2026",
       "specs": [
         ["Materials", "Iroko, Walnut, Brass, Hardware, Found Objects"],
-        ["Exhibited", "Horse show, Joint NYC"],
+        ["Exhibited", "Horse show, Joint NYC, December 12, 2026"],
         ["Dimensions", "[confirm]"]
       ],
       "text": [
-        "A wall cabinet with a horse portrait carved into the door as a halftone. Inside is a small altar of horse things: a horseshoe I found hiking with my family, and a stack of CDs by bands and albums with horses in their names or titles.",
-        "Exhibited at Joint NYC on December 12, 2026."
+        "A wall cabinet with a horse portrait carved into the door as a halftone. Inside is a small altar of horse things: a horseshoe I found hiking with my family, and a stack of CDs by bands and albums with horses in their names or titles."
       ],
       "images": [
         {"src": "img/horse-altar-1.jpg", "cap": ""},
