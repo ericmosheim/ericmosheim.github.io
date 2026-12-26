@@ -163,7 +163,7 @@ window.SITE_DATA = {
         ]
       ],
       "text": [
-        "The Tool Shelf was the first product of running my thesis method, [History as Mentor](#history-as-mentor). Books hang the way tools do, and tools sit on the shelf the way books do.",
+        "The Tool Shelf was the product of exploration through my thesis method, [History as Mentor](#history-as-mentor). Books hang the way tools do, and tools sit on the shelf the way books do.",
         "The flip reflects what the process taught me: to learn through experimenting and play with my hands the way literature teaches, and to use reading as a method of making. A book is a tool just as much as a tool is a method of learning."
       ],
       "images": [
