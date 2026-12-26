@@ -159,7 +159,7 @@ window.SITE_DATA = {
       "specs": [
         [
           "Materials",
-          "[confirm]"
+          "Pine, Walnut, Steel"
         ]
       ],
       "text": [
