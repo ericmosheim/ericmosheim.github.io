@@ -334,7 +334,7 @@ function homeInit(){
   links.forEach(function(a,k){
     function on(){
       clear();mark(k);var s=a.dataset.slug,it=bySlug(s);if(!it){clear();mark(k);return}
-      plate.style.setProperty('--dc',a.style.getPropertyValue('--dc'));
+      plate.style.setProperty('--dc','var(--ink)');
       plate.classList.add('hero');if(heroes[s])heroes[s].classList.add('on');
     }
     a.addEventListener('click',function(){
