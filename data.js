@@ -25,6 +25,169 @@ window.SITE_DATA = {
   },
   "items": [
     {
+      "slug": "history-as-mentor",
+      "section": "objects",
+      "title": "History as Mentor",
+      "subtitle": "",
+      "date": "2024-05",
+      "season": "Spring 2024",
+      "specs": [
+        [
+          "Influences",
+          "The Shakers, Charles Rohlfs, Gerrit Rietveld, Alvar and Aino Aalto, Isamu Noguchi"
+        ],
+        [
+          "Mentors",
+          "Zoë Mowat, Scott Peltzer, Gregory Beson"
+        ]
+      ],
+      "text": [
+        "For my thesis I explored how historical influence shapes the design process. Every idea grows from seeds planted by experience, all part of one long human dialogue. I define a mentor as someone who teaches what can only be discovered. I built a method for using history as a mentor, through individual people, to make personal discoveries."
+      ],
+      "images": [
+        {
+          "src": "img/thesis-universal-1.jpg",
+          "cap": ""
+        }
+      ],
+      "placeholders": 0,
+      "caps": {},
+      "flow": [
+        {
+          "type": "title",
+          "stage": {
+            "src": "img/thesis-universal-1.jpg",
+            "zoom": true
+          }
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "specs"
+        },
+        {
+          "type": "text",
+          "head": "Method",
+          "paras": [
+            "The method is a loop. I collected influences from my time at Parsons and narrowed them to individuals, because mentorship needs a human connection. I read about each person until one idea stood out, then made a study object to test it.",
+            "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), and then reread everything to start again. The method is free, and anyone can use it, whatever their technical ability or background."
+          ]
+        },
+        {
+          "type": "text",
+          "head": "Simple",
+          "label": " ",
+          "paras": [
+            "From Mother Ann Lee and the Shakers. Their gratitude and value of material matched what I think is needed today, and their emphasis on making led me to joinery. The study asks how wood and metal can be joined without adhesives or fasteners."
+          ],
+          "stage": {
+            "layout": "row",
+            "images": [
+              {
+                "src": "img/thesis-simple-1.jpg"
+              },
+              {
+                "src": "img/thesis-simple-2.jpg"
+              }
+            ],
+            "zoom": true
+          }
+        },
+        {
+          "type": "text",
+          "head": "Individual",
+          "paras": [
+            "From Charles Rohlfs and the Arts and Crafts movement. His work was handmade, and he wanted that to show. I hardened steel by hand to communicate through the object."
+          ],
+          "stage": {
+            "src": "img/thesis-individual-1.jpg",
+            "zoom": true
+          }
+        },
+        {
+          "type": "text",
+          "head": "Universal",
+          "paras": [
+            "From Gerrit Rietveld and De Stijl, who reduced the superfluous to make “the” object. I don’t think a one size fits all object exists today. To be truly universal, something has to be adaptable and adjustable."
+          ],
+          "stage": {
+            "src": "img/thesis-universal-2.jpg",
+          "zoom": true
+          }
+        },
+        {
+          "type": "text",
+          "head": "Organic",
+          "paras": [
+            "From Alvar and Aino Aalto. I knew Alvar’s work from learning to steam bend wood, then learned why he bent it, how much Aino shaped their work, and their pull toward the organic. The study was intuitive making, guided by them."
+          ],
+          "stage": {
+            "layout": "row",
+            "images": [
+              {
+                "src": "img/thesis-organic-1.jpg"
+              },
+              {
+                "src": "img/thesis-organic-2.jpg"
+              }
+            ],
+            "zoom": true
+          }
+        },
+        {
+          "type": "text",
+          "head": "Harmony",
+          "paras": [
+            "From Isamu Noguchi. I had written him off as the lamps and rocks guy until I read about his upbringing and his parents. His life moved between cultures, environments and mediums, and found beauty where they meet. This study was guided by personal connection."
+          ],
+          "stage": {
+            "src": "img/thesis-harmony-1.jpg",
+            "zoom": true
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tool-shelf",
+      "layout": "gallery",
+      "section": "furniture",
+      "title": "Tool Shelf",
+      "subtitle": "",
+      "date": "2024-05",
+      "season": "Spring 2024",
+      "specs": [
+        [
+          "Materials",
+          "[confirm]"
+        ]
+      ],
+      "text": [
+        "The Tool Shelf was the first product of running my thesis method, [History as Mentor](#history-as-mentor). Books hang the way tools do, and tools sit on the shelf the way books do.",
+        "The flip reflects what the process taught me: to learn through experimenting and play with my hands the way literature teaches, and to use reading as a method of making. A book is a tool just as much as a tool is a method of learning."
+      ],
+      "images": [
+        {
+          "src": "img/tool-shelf-1.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/tool-shelf-2.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/tool-shelf-3.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/tool-shelf-4.jpg",
+          "cap": ""
+        }
+      ],
+      "placeholders": 0,
+      "caps": {}
+    },
+    {
       "slug": "horse-altar",
       "layout": "gallery",
       "section": "objects",

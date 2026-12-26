@@ -362,7 +362,7 @@ function navList(cur){
   return h;
 }
 function figure(im,title){if(/\.mp4$/.test(im.src))return '<figure><video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video></figure>';return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'"></figure>'}
-function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf|#[\w-]+)\)/g,function(m,t,u){return u.charAt(0)==='#'?'<a href="'+u+'">'+t+'</a>':'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'})}
 function placeholders(it){
   var h='';
   for(var k=0;k<(it.placeholders||0);k++){
