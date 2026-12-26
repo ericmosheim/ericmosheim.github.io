@@ -224,6 +224,7 @@ html.dark .ht{opacity:.14}
 .blk.rw img{display:block;width:100%;height:auto}
 .blk.rw .rowcap{margin:.7vw 0 0}
 .flow.multi{padding-bottom:45vh}
+.blk .cut{display:block;width:auto;height:auto;max-width:62%;max-height:36vh;margin:5vh 0 0}
 .flow.roomy .blk[data-scene]:not(.tt){min-height:78vh}
 @media (min-width:861px){.flow.roomy .blk[data-scene]:has(> .brk){margin-top:32vh}}
 .flow.roomy .blk[data-scene]:has(+ .mscene + .pn){min-height:0}
@@ -455,7 +456,7 @@ function projectFlow(it){
     if(b.type==='title'){cls+=' tt';inner='<p class="kind" style="color:'+sec.color+'">'+sec.label+'</p><h1 class="t">'+esc(it.title)+'</h1><p class="season">'+esc(it.season||'')+'</p>'}
     else if(b.type==='img'){cls+=' bi'+(b.ratio?' crop':'');inner='<figure>'+(b.ratio?'<div style="aspect-ratio:'+b.ratio+';overflow:hidden">'+media({src:b.src},it.title).replace('<img ','<img style="height:100%;object-fit:cover" ')+'</div>':media({src:b.src},it.title))+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>'}
     else if(b.type==='row'){cls+=' rw';inner=b.row.map(function(r){return '<figure>'+media(r,it.title)+(r.cap?'<p class="rowcap">'+esc(r.cap)+'</p>':'')+'</figure>'}).join('')}
-    else if(b.type==='text'){inner=(b.head?'<h2 class="hd">'+esc(b.head)+'</h2>':'')+'<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+(b.rows?'<dl class="specs">'+b.rows.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'')+'</div>'}
+    else if(b.type==='text'){inner=(b.head?'<h2 class="hd">'+esc(b.head)+'</h2>':'')+'<div class="body">'+(b.paras||it.text).map(function(p){return '<p>'+rich(p)+'</p>'}).join('')+(b.rows?'<dl class="specs">'+b.rows.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'')+'</div>'+(b.cut?'<img class="cut" src="'+esc(b.cut)+'" alt="">':'')}
     else if(b.type==='specs'){inner='<div class="body">'+specs+longs+'</div>'}
     var attr='', m='';
     if(b.stage){

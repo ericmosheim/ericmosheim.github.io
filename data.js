@@ -38,7 +38,7 @@ window.SITE_DATA = {
       ],
       "images": [
         {
-          "src": "img/thesis-universal-1.jpg",
+          "src": "img/thesis-acetate.jpg",
           "cap": ""
         }
       ],
@@ -48,7 +48,7 @@ window.SITE_DATA = {
         {
           "type": "title",
           "stage": {
-            "src": "img/thesis-universal-1.jpg",
+            "src": "img/thesis-acetate.jpg",
             "zoom": true
           }
         },
@@ -66,6 +66,7 @@ window.SITE_DATA = {
         {
           "type": "text",
           "head": "Simple",
+          "cut": "img/thesis-cut-simple.webp",
           "label": " ",
           "paras": [
             "The Shakers treated material with gratitude and made things without excess. Reading Mother Ann Lee, I was surprised by how closely that matched what I think is needed now. This study joins wood and metal without adhesives or fasteners."
@@ -86,6 +87,7 @@ window.SITE_DATA = {
         {
           "type": "text",
           "head": "Individual",
+          "cut": "img/thesis-cut-individual.webp",
           "paras": [
             "Charles Rohlfs made his furniture by hand and wanted that to show. In reading about him, I found the work was really about the individual behind it. This piece of steel is hammered by hand, then polished so that each strike stands out."
           ],
@@ -97,17 +99,16 @@ window.SITE_DATA = {
         {
           "type": "text",
           "head": "Universal",
+          "cut": "img/thesis-cut-universal.webp",
           "paras": [
             "Gerrit Rietveld and De Stijl reduced design to its essentials in search of an object for everyone. I think that for something to be universal today, it has to adapt. This study pairs raw wood with a steel clamp that adjusts to fit it."
           ],
-          "stage": {
-            "src": "img/thesis-universal-2.jpg",
-          "zoom": true
-          }
+          "stage": {"layout": "row", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
         },
         {
           "type": "text",
           "head": "Organic",
+          "cut": "img/thesis-cut-organic.webp",
           "paras": [
             "I knew Alvar Aalto’s work from learning to steam bend wood. Reading about him and Aino Aalto, I came to understand their pull toward the organic. This study plays with organic form and movement."
           ],
@@ -127,6 +128,7 @@ window.SITE_DATA = {
         {
           "type": "text",
           "head": "Harmony",
+          "cut": "img/thesis-cut-harmony.webp",
           "paras": [
             "Isamu Noguchi lived between cultures, and his work moves the same way between art, design and landscape. Reading about his upbringing and his parents helped me understand where that came from. This study joins separate parts into one instrument, played with a pair of mallets."
           ],
