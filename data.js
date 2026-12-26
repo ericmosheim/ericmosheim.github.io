@@ -72,7 +72,7 @@ window.SITE_DATA = {
             "The Shakers treated material with gratitude and made things without excess. Reading Mother Ann Lee, I was surprised by how closely that matched what I think is needed now. This study joins wood and metal without adhesives or fasteners."
           ],
           "stage": {
-            "layout": "seq",
+            "layout": "car",
             "images": [
               {
                 "src": "img/thesis-simple-1.jpg"
@@ -91,10 +91,7 @@ window.SITE_DATA = {
           "paras": [
             "Charles Rohlfs made his furniture by hand and wanted that to show. In reading about him, I found the work was really about the individual behind it. This piece of steel is hammered by hand, then polished so that each strike stands out."
           ],
-          "stage": {
-            "src": "img/thesis-individual-1.jpg",
-            "zoom": true
-          }
+          "stage": {"layout": "car", "images": [{"src": "img/thesis-individual-1.jpg"}], "zoom": true}
         },
         {
           "type": "text",
@@ -103,7 +100,7 @@ window.SITE_DATA = {
           "paras": [
             "Gerrit Rietveld and De Stijl reduced design to its essentials in search of an object for everyone. I think that for something to be universal today, it has to adapt. This study pairs raw wood with a steel clamp that adjusts to fit it."
           ],
-          "stage": {"layout": "seq", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
+          "stage": {"layout": "car", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
         },
         {
           "type": "text",
@@ -113,7 +110,7 @@ window.SITE_DATA = {
             "I knew Alvar Aalto’s work from learning to steam bend wood. Reading about him and Aino Aalto, I came to understand their pull toward the organic. This study plays with organic form and movement."
           ],
           "stage": {
-            "layout": "seq",
+            "layout": "car",
             "images": [
               {
                 "src": "img/thesis-organic-1.jpg"
@@ -132,10 +129,7 @@ window.SITE_DATA = {
           "paras": [
             "Isamu Noguchi lived between cultures, and his work moves the same way between art, design and landscape. Reading about his upbringing and his parents helped me understand where that came from. This study joins separate parts into one instrument, played with a pair of mallets."
           ],
-          "stage": {
-            "src": "img/thesis-harmony-1.jpg",
-            "zoom": true
-          }
+          "stage": {"layout": "car", "images": [{"src": "img/thesis-harmony-1.jpg"}], "zoom": true}
         }
       ]
     },
