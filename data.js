@@ -70,7 +70,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Method",
           "paras": [
-            "I began with objects that had influenced me during my time at Parsons. I see an object as the tip of an iceberg, with the making, the concept, and the person’s life beneath it. For each one, I traced the work back to the person who made it and read about their life. From that reading I chose one idea that stood out, and made a study object to explore it.",
+            "I began with objects that had influenced me during my time at Parsons. I see an object as the tip of an iceberg, with the making, the concept, and the person’s life beneath it. For each one, I traced the work back to the person who made it and read about their life. From that reading I chose one idea that stood out, and made a study object to explore it. Together the studies are a kind of cabinet of curiosities, ideas to be turned into something useful later.",
             "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), then reread everything to begin again. The method is free, and anyone can use it, whatever their technical ability or background."
           ]
         },
@@ -98,7 +98,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Individual",
           "paras": [
-            "From Charles Rohlfs and the Arts and Crafts movement. His work was handmade, and he wanted that to show. I hardened steel by hand to communicate through the object."
+            "Charles Rohlfs made his furniture by hand and wanted that to show. In reading about him, I found the work was really about the individual behind it. This piece of steel is hammered by hand, then polished so that each strike stands out."
           ],
           "stage": {
             "src": "img/thesis-individual-1.jpg",
@@ -109,7 +109,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Universal",
           "paras": [
-            "From Gerrit Rietveld and De Stijl, who reduced the superfluous to make “the” object. I don’t think a one size fits all object exists today. To be truly universal, something has to be adaptable and adjustable."
+            "Gerrit Rietveld and De Stijl reduced design to its essentials in search of an object for everyone. I think that for something to be universal today, it has to adapt. This study pairs raw wood with a steel clamp that adjusts to fit it."
           ],
           "stage": {
             "src": "img/thesis-universal-2.jpg",
@@ -120,7 +120,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Organic",
           "paras": [
-            "From Alvar and Aino Aalto. I knew Alvar’s work from learning to steam bend wood, then learned why he bent it, how much Aino shaped their work, and their pull toward the organic. The study was intuitive making, guided by them."
+            "I knew Alvar Aalto’s work from learning to steam bend wood. Reading about him and Aino Aalto, I came to understand their pull toward the organic. This study plays with organic form and movement."
           ],
           "stage": {
             "layout": "row",
