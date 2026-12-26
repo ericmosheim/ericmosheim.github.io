@@ -538,7 +538,7 @@ window.SITE_DATA = {
       ],
       "text": [
         "Burst started with a film. Gakuryū Ishii’s 1982 Burst City is a punk dystopia of smoke, dust, and shafts of hard light cutting through industrial space. I collected stills and reference images from it, along with dust storms, steam, and rock formations, and tried to name what made that light feel the way it does.",
-        "I then moved from images to physical experiments. Paper models and cardboard prototypes let me test how slatted forms throw light, which cuts and curves made the strongest rays, and how a bulb behaves inside each shape. I kept the experiments that worked and pushed them further, scaling the form up until the light washed the whole room. The final lamp is built in poplar, and it brings the film’s atmosphere into a space that feels calm and relaxed."
+        "I then moved from images to physical experiments. Paper models and cardboard prototypes let me test how slatted forms throw light, which cuts and curves made the strongest rays, and how a bulb behaves inside each shape. I kept the experiments that worked and pushed them further, scaling the form up until the light washed the whole room. The final lamp is built in poplar and fills a room with hard light."
       ],
       "images": [
         {"src": "img/burst-2.jpg", "cap": ""},
