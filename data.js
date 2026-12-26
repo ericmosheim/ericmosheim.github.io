@@ -201,7 +201,7 @@ window.SITE_DATA = {
         ["Dimensions", "[confirm]"]
       ],
       "text": [
-        "A wall cabinet with a horse portrait carved into the door as a halftone. Inside is a small altar of horse things: a horseshoe I found hiking with my family, and a stack of CDs by bands and albums with horses in their names or titles."
+        "A small altar to horses, kept inside a wall cabinet. The portrait carved into the door is the introduction. Open it and there’s a horseshoe I found hiking with my family, some hay, a knight from a chess set, a wind-up toy horse, and a stack of CDs by bands and albums with horses in their names or titles."
       ],
       "images": [
         {"src": "img/horse-altar-1.jpg", "cap": ""},
