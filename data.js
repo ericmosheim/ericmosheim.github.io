@@ -350,7 +350,10 @@ window.SITE_DATA = {
       "specs": [
         ["Materials", "Maple, Steel Rod, Birch Logs from Minnesota"]
       ],
-      "text": ["I aimed to capture the essence of woodworking: the mastery of shaping and controlling raw timber into enduring structures. With that as the central idea, I used steel rods, similar to a truss rod in a guitar neck, to make “wooden” legs resistant to warping. Taking inspiration from Shaker furniture, I blended future-proofing industrialization with timeless tradition."],
+      "text": [
+        "The idea for this table came from hardware like the truss rod in a guitar neck, a length of steel set inside the wood to add rigidity to a material that is always moving. Working with birch logs as they were, I used a steel rod through each leg to give the table its structure and let the legs remain logs.",
+        "The logs were a gift from my friend Emma, who brought them from her home in Minnesota. The form comes from Shaker furniture."
+      ],
       "images": [
         {"src": "img/birch-table-1.jpg", "cap": ""},
         {"src": "img/birch-table-3.jpg", "cap": ""},
