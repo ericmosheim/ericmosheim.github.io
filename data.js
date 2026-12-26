@@ -247,7 +247,9 @@ window.SITE_DATA = {
         ["Materials", "Coral Fossil, Aluminum, Diffusion Paper, Hardware"],
         ["Dimensions", "[confirm]"]
       ],
-      "text": ["A light built around a fossil I found on a beach in North Jersey."],
+      "text": [
+        "I found this piece of fossil coral on a beach in North Jersey. Inspired by museum mount making techniques, I held the coral with two small arms that touch it as little as possible, and put a light behind it. Turned off, the coral is on display, but when turned on, the holes light up."
+      ],
       "images": [
         {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
         {"src": "img/coral-fossil-light-2.jpg", "cap": ""},
@@ -348,7 +350,7 @@ window.SITE_DATA = {
       "date": "2023-03",
       "season": "Spring 2023",
       "specs": [
-        ["Materials", "Maple, Steel Rod, Birch Logs from Minnesota"]
+        ["Materials", "Maple, Steel Rod, Birch Logs"]
       ],
       "text": [
         "The idea for this table came from hardware like the truss rod in a guitar neck, a length of steel set inside the wood to add rigidity to a material that is always moving. Working with birch logs as they were, I used a steel rod through each leg to give the table its structure and let the legs remain logs.",
