@@ -199,7 +199,7 @@ window.SITE_DATA = {
       "specs": [
         ["Materials", "Iroko, Walnut, Brass, Hardware, Found Objects"],
         ["Exhibited", "Horse show, Joint NYC, December 12, 2026"],
-        ["Dimensions", "[confirm]"]
+        ["Dimensions", "20 x 17 x 9 in"]
       ],
       "text": [
         "A small altar to horses, kept inside a wall cabinet. Behind the portrait carved into the door are a horseshoe found on a family hike, some hay, a knight from a chess set, a wind-up toy horse, and a stack of CDs by bands and albums with horses in their names or titles."
