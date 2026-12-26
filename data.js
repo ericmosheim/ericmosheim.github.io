@@ -70,8 +70,8 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Method",
           "paras": [
-            "The method is a loop. I collected influences from my time at Parsons and narrowed them to individuals, because mentorship grows out of human connection. I read about each person until one idea stood out, then made a study object to test it.",
-            "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), and then reread everything to start again. The method is free, and anyone can use it, whatever their technical ability or background."
+            "I began with objects that had influenced me during my time at Parsons. I see an object as the tip of an iceberg, with the making, the concept, and the person’s life beneath it. For each one, I traced the work back to the person who made it and read about their life. From that reading I chose one idea that stood out, and made a study object to explore it.",
+            "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), then reread everything to begin again. The method is free, and anyone can use it, whatever their technical ability or background."
           ]
         },
         {
