@@ -139,7 +139,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Harmony",
           "paras": [
-            "From Isamu Noguchi. I had written him off as the lamps and rocks guy until I read about his upbringing and his parents. His life moved between cultures, environments and mediums, and found beauty where they meet. This study was guided by personal connection."
+            "Isamu Noguchi lived between cultures, and his work moves the same way between art, design and landscape. Reading about his upbringing and his parents helped me understand where that came from. This study joins separate parts into one instrument, played with a pair of mallets."
           ],
           "stage": {
             "src": "img/thesis-harmony-1.jpg",
