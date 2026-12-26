@@ -79,7 +79,7 @@ window.SITE_DATA = {
           "head": "Simple",
           "label": " ",
           "paras": [
-            "From Mother Ann Lee and the Shakers. Their gratitude and value of material matched what I think is needed today, and their emphasis on making led me to joinery. The study asks how wood and metal can be joined without adhesives or fasteners."
+            "The Shakers treated material with gratitude and made things without excess. Reading Mother Ann Lee, I was surprised by how closely that matched what I think is needed now. This study joins wood and metal without adhesives or fasteners."
           ],
           "stage": {
             "layout": "row",
