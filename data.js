@@ -248,7 +248,7 @@ window.SITE_DATA = {
         ["Dimensions", "[confirm]"]
       ],
       "text": [
-        "I found this piece of fossil coral on a beach in North Jersey. Inspired by museum mount making techniques, I held the coral with two small arms that touch it as little as possible, and put a light behind it. Turned off, the coral is on display, but when turned on, the holes light up."
+        "I found this piece of fossil coral on a beach in North Jersey. Inspired by museum mount making techniques, the coral is held by two small arms with a light behind it. Turned off, the coral is on display, but when turned on, its natural degradation is highlighted."
       ],
       "images": [
         {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
