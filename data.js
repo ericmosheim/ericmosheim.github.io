@@ -31,16 +31,8 @@ window.SITE_DATA = {
       "subtitle": "",
       "date": "2024-05",
       "season": "Spring 2024",
-      "specs": [
-        [
-          "Influences",
-          "The Shakers, Charles Rohlfs, Gerrit Rietveld, Alvar and Aino Aalto, Isamu Noguchi"
-        ],
-        [
-          "Mentors",
-          "Zoë Mowat, Scott Peltzer, Gregory Beson"
-        ]
-      ],
+      "roomy": true,
+      "specs": [],
       "text": [
         "For my thesis I explored how historical influence shapes the design process. Every idea grows from seeds planted by experience, all part of one long human dialogue. I define a mentor as someone who teaches what can only be discovered. I built a method for using history as a mentor, through individual people, to make personal discoveries."
       ],
@@ -62,9 +54,6 @@ window.SITE_DATA = {
         },
         {
           "type": "text"
-        },
-        {
-          "type": "specs"
         },
         {
           "type": "text",

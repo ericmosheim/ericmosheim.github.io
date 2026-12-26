@@ -224,6 +224,9 @@ html.dark .ht{opacity:.14}
 .blk.rw img{display:block;width:100%;height:auto}
 .blk.rw .rowcap{margin:.7vw 0 0}
 .flow.multi{padding-bottom:45vh}
+.flow.roomy .blk[data-scene]:not(.tt){min-height:78vh}
+@media (min-width:861px){.flow.roomy .blk[data-scene]:has(> .brk){margin-top:32vh}}
+.flow.roomy .blk[data-scene]:has(+ .mscene + .pn){min-height:0}
 .blk.tt{margin-bottom:2.4vw}
 .blk.tt .season{margin-bottom:0}
 .stk .brk{width:100%;margin:2vw 0 1.6vw;padding-top:.9vw;border-top:1px solid var(--rule);color:var(--gray);font-size:clamp(12px,.95vw,14px)}
@@ -269,6 +272,7 @@ html.dark .ht{opacity:.14}
   .mscene figure{margin:0 0 2vw;flex:1;min-width:0}
   .mscene.row{display:flex;gap:2vw}
   .flow.multi{padding-bottom:0}
+  .flow.roomy .blk[data-scene]:not(.tt){min-height:0;margin-top:0}
   .blk{margin-bottom:6vw}
   .txt{position:static;padding:0 !important;margin-bottom:4vh}
   .gal{column-count:2}
@@ -467,7 +471,7 @@ function projectFlow(it){
   if(scenes.length){
     hero='<div class="hero" style="--dc:var(--ink)">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
-  return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+'">'+h+'</div>',imgs:hero};
+  return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+(it.roomy?' roomy':'')+'">'+h+'</div>',imgs:hero};
 }
 var bookOff=null;
 function bookInit(){
@@ -486,8 +490,8 @@ function flowInit(){
   if(flowOff){flowOff();flowOff=null}
   var bl=[].slice.call(document.querySelectorAll('.blk[data-scene]')), sc=[].slice.call(document.querySelectorAll('.scene'));
   if(sc.length<2) return;
-  var pend=false;
-  function upd(){pend=false;var line=window.innerHeight*.55,act=0;bl.forEach(function(b){if(b.getBoundingClientRect().top<=line)act=+b.dataset.scene});sc.forEach(function(s,i){s.classList.toggle('on',i===act)})}
+  var pend=false, at=document.querySelector('.flow.roomy')?.8:.55;
+  function upd(){pend=false;var line=window.innerHeight*at,act=0;bl.forEach(function(b){if(b.getBoundingClientRect().top<=line)act=+b.dataset.scene});sc.forEach(function(s,i){s.classList.toggle('on',i===act)})}
   function req(){if(!pend){pend=true;requestAnimationFrame(upd)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
   flowOff=function(){window.removeEventListener('scroll',req);window.removeEventListener('resize',req)};
