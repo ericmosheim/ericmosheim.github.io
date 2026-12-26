@@ -72,7 +72,7 @@ window.SITE_DATA = {
             "The Shakers treated material with gratitude and made things without excess. Reading Mother Ann Lee, I was surprised by how closely that matched what I think is needed now. This study joins wood and metal without adhesives or fasteners."
           ],
           "stage": {
-            "layout": "row",
+            "layout": "seq",
             "images": [
               {
                 "src": "img/thesis-simple-1.jpg"
@@ -103,7 +103,7 @@ window.SITE_DATA = {
           "paras": [
             "Gerrit Rietveld and De Stijl reduced design to its essentials in search of an object for everyone. I think that for something to be universal today, it has to adapt. This study pairs raw wood with a steel clamp that adjusts to fit it."
           ],
-          "stage": {"layout": "row", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
+          "stage": {"layout": "seq", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
         },
         {
           "type": "text",
@@ -113,7 +113,7 @@ window.SITE_DATA = {
             "I knew Alvar Aalto’s work from learning to steam bend wood. Reading about him and Aino Aalto, I came to understand their pull toward the organic. This study plays with organic form and movement."
           ],
           "stage": {
-            "layout": "row",
+            "layout": "seq",
             "images": [
               {
                 "src": "img/thesis-organic-1.jpg"

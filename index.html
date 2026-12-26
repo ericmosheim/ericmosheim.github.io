@@ -226,6 +226,9 @@ html.dark .ht{opacity:.14}
 .flow.multi{padding-bottom:45vh}
 .blk .cut{display:block;width:auto;height:auto;max-width:62%;max-height:36vh;margin:5vh 0 0}
 .flow.roomy .blk[data-scene]:not(.tt){min-height:78vh}
+.blk.sq{position:relative}
+.flow.roomy .blk.sq[data-scene]:not(.tt){min-height:96vh}
+.mkr{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 @media (min-width:861px){.flow.roomy .blk[data-scene]:has(> .brk){margin-top:32vh}}
 .flow.roomy .blk[data-scene]:has(+ .mscene + .pn){min-height:0}
 .blk.tt{margin-bottom:2.4vw}
@@ -273,7 +276,7 @@ html.dark .ht{opacity:.14}
   .mscene figure{margin:0 0 2vw;flex:1;min-width:0}
   .mscene.row{display:flex;gap:2vw}
   .flow.multi{padding-bottom:0}
-  .flow.roomy .blk[data-scene]:not(.tt){min-height:0;margin-top:0}
+  .flow.roomy .blk[data-scene]:not(.tt),.flow.roomy .blk.sq[data-scene]:not(.tt){min-height:0;margin-top:0}
   .blk{margin-bottom:6vw}
   .txt{position:static;padding:0 !important;margin-bottom:4vh}
   .gal{column-count:2}
@@ -460,7 +463,9 @@ function projectFlow(it){
     else if(b.type==='specs'){inner='<div class="body">'+specs+longs+'</div>'}
     var attr='', m='';
     if(b.stage){
-      var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
+      var sc=sceneOf(b.stage); attr=' data-scene="'+scenes.length+'"';
+      if(sc.layout==='seq'){cls+=' sq';sc.images.forEach(function(x,k){if(k)inner+='<i class="mkr" data-scene="'+scenes.length+'" style="top:'+(k*45)+'vh"></i>';scenes.push({layout:'one',images:[x],zoom:sc.zoom})})}
+      else scenes.push(sc);
       m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.images.map(function(x){return fig(x,it.title)}).join(''))+'</div>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
@@ -489,7 +494,7 @@ function bookInit(){
 var flowOff=null;
 function flowInit(){
   if(flowOff){flowOff();flowOff=null}
-  var bl=[].slice.call(document.querySelectorAll('.blk[data-scene]')), sc=[].slice.call(document.querySelectorAll('.scene'));
+  var bl=[].slice.call(document.querySelectorAll('.flow [data-scene]')), sc=[].slice.call(document.querySelectorAll('.scene'));
   if(sc.length<2) return;
   var pend=false, at=document.querySelector('.flow.roomy')?.8:.55;
   function upd(){pend=false;var line=window.innerHeight*at,act=0;bl.forEach(function(b){if(b.getBoundingClientRect().top<=line)act=+b.dataset.scene});sc.forEach(function(s,i){s.classList.toggle('on',i===act)})}
