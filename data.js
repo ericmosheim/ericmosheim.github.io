@@ -361,6 +361,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "from-scratch",
+      "hidden": true,
       "section": "furniture",
       "title": "From Scratch",
       "subtitle": "",
