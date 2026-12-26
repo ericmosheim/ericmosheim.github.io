@@ -245,7 +245,7 @@ window.SITE_DATA = {
       "season": "2026",
       "specs": [
         ["Materials", "Coral Fossil, Aluminum, Diffusion Paper, Hardware"],
-        ["Dimensions", "[confirm]"]
+        ["Dimensions", "5 x 5 x 4 in"]
       ],
       "text": [
         "Fossil coral piece found on a beach in North Jersey. Inspired by museum artifact mounting techniques, the coral is held by two small arms with a light behind it. Turned off, the coral is on display, but when turned on, its crazy internal structure is highlighted."
