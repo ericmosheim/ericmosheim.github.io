@@ -70,7 +70,7 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Method",
           "paras": [
-            "The method is a loop. I collected influences from my time at Parsons and narrowed them to individuals, because mentorship needs a human connection. I read about each person until one idea stood out, then made a study object to test it.",
+            "The method is a loop. I collected influences from my time at Parsons and narrowed them to individuals, because mentorship grows out of human connection. I read about each person until one idea stood out, then made a study object to test it.",
             "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), and then reread everything to start again. The method is free, and anyone can use it, whatever their technical ability or background."
           ]
         },
