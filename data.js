@@ -354,7 +354,7 @@ window.SITE_DATA = {
       ],
       "text": [
         "The idea for this table came from hardware like the truss rod in a guitar neck, a length of steel set inside the wood to add rigidity to a material that is always moving. Working with birch logs as they were, I used a steel rod through each leg to give the table its structure and let the legs remain logs.",
-        "The logs were a gift from my friend Emma, who brought them from her home in Minnesota. The form comes from Shaker furniture."
+        "The logs were a gift from Emma-Cecelia Moran, who brought them from her home in Minnesota. The form comes from Shaker furniture."
       ],
       "images": [
         {"src": "img/birch-table-1.jpg", "cap": ""},
