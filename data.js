@@ -236,9 +236,9 @@ window.SITE_DATA = {
         "Fossil coral piece found on a beach in North Jersey. Inspired by museum artifact mounting techniques, the coral is held by two small arms with a light behind it. Turned off, the coral is on display, but when turned on, its crazy internal structure is highlighted."
       ],
       "images": [
-        {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-2.jpg", "cap": ""},
         {"src": "img/coral-fossil-light-1.jpg", "cap": ""},
+        {"src": "img/coral-fossil-light-2.jpg", "cap": ""},
+        {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
         {"src": "img/coral-fossil-light-3.jpg", "cap": ""}
       ],
       "placeholders": 0,
