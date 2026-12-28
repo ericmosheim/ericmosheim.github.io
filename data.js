@@ -16,7 +16,7 @@ window.SITE_DATA = {
     "name": "Eric Mosheim",
     "portrait": "img/eric-portrait.jpg",
     "cv": "",
-    "about": "Eric Mosheim is a designer and maker in Brooklyn.",
+    "about": "Eric Mosheim's work explores the relationships between people, objects, and the worlds they inhabit.",
     "email": "ericmosheim@gmail.com",
     "instagram": "https://instagram.com/ericmosh",
     "exhibitions": [
@@ -182,18 +182,41 @@ window.SITE_DATA = {
       "date": "2026-12",
       "season": "Winter 2026",
       "specs": [
-        ["Materials", "Iroko, Walnut, Brass, Hardware, Found Objects"],
-        ["Exhibited", "Horse show, Joint NYC, December 12, 2026"],
-        ["Dimensions", "20 x 17 x 9 in"]
+        [
+          "Materials",
+          "Iroko, Walnut, Brass, Hardware, Found Objects"
+        ],
+        [
+          "Exhibited",
+          "Horse show, Joint NYC, December 12, 2026"
+        ],
+        [
+          "Dimensions",
+          "20 x 17 x 9 in"
+        ]
       ],
       "text": [
-        "A small altar to horses, kept inside a wall cabinet. Behind the portrait carved into the door are a horseshoe found on a family hike, some hay, a knight from a chess set, a wind-up toy horse, and a stack of CDs by bands and albums with horses in their names or titles."
+        "An altar defined as an index.",
+        "Conversations about how many bands have “horse” in their name led me to make a small index of the horse’s presence in culture. The hand-carved frame and hammered brass knob borrow from a rustic aesthetic I associate with horses. Behind the door’s carved halftone portrait are CDs referencing horses in their band names or album titles, a horseshoe found on a hike with my family, a knight from a chess set, a wind-up toy horse, and hay."
       ],
       "images": [
-        {"src": "img/horse-altar-1.jpg", "cap": ""},
-        {"src": "img/horse-altar-2.jpg", "cap": ""},
-        {"src": "img/horse-altar-3.jpg", "cap": "", "zoom": true},
-        {"src": "img/horse-altar-4.jpg", "cap": "The altar in Joint NYC."}
+        {
+          "src": "img/horse-altar-1.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/horse-altar-2.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/horse-altar-3.jpg",
+          "cap": "",
+          "zoom": true
+        },
+        {
+          "src": "img/horse-altar-4.jpg",
+          "cap": "The altar in Joint NYC."
+        }
       ],
       "placeholders": 0,
       "caps": {}
@@ -229,17 +252,35 @@ window.SITE_DATA = {
       "date": "2026-05",
       "season": "2026",
       "specs": [
-        ["Materials", "Coral Fossil, Aluminum, Diffusion Paper, Hardware"],
-        ["Dimensions", "5 x 5 x 4 in"]
+        [
+          "Materials",
+          "Coral Fossil, Aluminum, Diffusion Paper, Hardware"
+        ],
+        [
+          "Dimensions",
+          "5 x 5 x 4 in"
+        ]
       ],
       "text": [
-        "Fossil coral piece found on a beach in North Jersey. Inspired by museum artifact mounting techniques, the coral is held by two small arms with a light behind it. Turned off, the coral is on display, but when turned on, its crazy internal structure is highlighted."
+        "A mounted piece of fossilized coral found while walking along the beach at Sandy Hook in northern New Jersey. Drawing from museum artifact mounting techniques, I shaped two arms to hold the coral in front of an aluminum plate with a diffusion shade. With the light off, the fossil is on display. With the light on, its internal structure is revealed."
       ],
       "images": [
-        {"src": "img/coral-fossil-light-1.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-2.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-4.jpg", "cap": ""},
-        {"src": "img/coral-fossil-light-3.jpg", "cap": ""}
+        {
+          "src": "img/coral-fossil-light-1.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/coral-fossil-light-2.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/coral-fossil-light-4.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/coral-fossil-light-3.jpg",
+          "cap": ""
+        }
       ],
       "placeholders": 0,
       "caps": {}
@@ -275,26 +316,64 @@ window.SITE_DATA = {
       "date": "2025-09",
       "season": "2025",
       "specs": [
-        ["Materials", "Ash, Paper, Hardware"],
-        ["Dimensions", "14 x 4 x 4 in"]
+        [
+          "Materials",
+          "Ash, Paper, Hardware"
+        ],
+        [
+          "Dimensions",
+          "14 x 4 x 4 in"
+        ]
       ],
-      "text": ["Insects had riddled this ash with small holes. The tree fell on a friend’s property in West Virginia and was milled by a local Amish man. Instead of cutting the holes out, I kept the panels thin enough for light to pass through, so the lamp shows what lived in the tree. I see the holes as evidence of life, not damage, and the light as a way of celebrating them."],
+      "text": [
+        "Tyler Kelley, who I often worked alongside in the woodshop, takes fallen trees from his property in West Virginia to a local Amish mill and brings the lumber back to New York. Much of the ash is too riddled with insect holes for his liking. I took a particular liking to a discarded block of it. The shade is made of strips planed thin enough to diffuse light through the wood, while hard light passes through the insect holes."
+      ],
       "images": [
-        {"src": "img/ash-light-1.jpg", "cap": ""},
-        {"src": "img/ash-light-2.jpg", "cap": ""},
-        {"src": "img/ash-light-3.jpg", "cap": ""},
-        {"src": "img/ash-light-4.jpg", "cap": ""}
+        {
+          "src": "img/ash-light-1.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/ash-light-2.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/ash-light-3.jpg",
+          "cap": ""
+        },
+        {
+          "src": "img/ash-light-4.jpg",
+          "cap": ""
+        }
       ],
       "heroPos": "50% 0%",
       "placeholders": 0,
       "caps": {},
       "flow": [
-        {"type": "title", "stage": {"src": "img/ash-light-1.jpg"}},
-        {"type": "text"},
-        {"type": "specs"},
-        {"type": "img", "src": "img/ash-light-2.jpg"},
-        {"type": "img", "src": "img/ash-light-3.jpg"},
-        {"type": "img", "src": "img/ash-light-4.jpg"}
+        {
+          "type": "title",
+          "stage": {
+            "src": "img/ash-light-1.jpg"
+          }
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "specs"
+        },
+        {
+          "type": "img",
+          "src": "img/ash-light-2.jpg"
+        },
+        {
+          "type": "img",
+          "src": "img/ash-light-3.jpg"
+        },
+        {
+          "type": "img",
+          "src": "img/ash-light-4.jpg"
+        }
       ]
     },
     {
@@ -305,26 +384,434 @@ window.SITE_DATA = {
       "date": "2025-06",
       "season": "Summer 2025",
       "specs": [
-        ["Designers", "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"]
+        [
+          "Designers",
+          "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"
+        ]
       ],
       "text": [
-        "A furniture experiment I curated with Max Hurley, based on the surrealist game of the same name, in which each player adds to a figure without seeing the rest. We invited 39 designers, from established names to emerging makers, to each design and build a single stool leg. The only rule was that it be 15 inches tall.",
-        "We made the seats. The legs were grouped in threes in the order they arrived, making 13 stools, and no one knew what their leg would stand beside. The show is a record of the voices in New York’s art and design scene, and of what happens when unlikely pieces come together."
+        "Exquisite Corpse was a furniture experiment I curated with Max Hurley, adapting the Surrealist drawing game of the same name to the three-legged stool. We invited 39 designers working in New York City, at different stages of their careers, to each design and make a single stool leg without seeing the others. The only requirement was that it be 15 inches tall.",
+        "We made the seats. To keep the combinations a surprise even to us, we grouped the legs in threes in the order they arrived. Together, the 13 stools form a collective portrait of a small part of New York’s design community."
       ],
       "images": [
-        {"src": "img/exquisite-corpse-1.jpg", "cap": ""}
+        {
+          "src": "img/exquisite-corpse-1.jpg",
+          "cap": ""
+        }
       ],
       "placeholders": 0,
       "caps": {},
       "flow": [
-        {"type": "title", "stage": {"src": "img/exquisite-corpse-1.jpg", "zoom": false}},
-        {"type": "text"},
-        {"type": "text", "paras": [], "rows": [["Exhibited at", "Fredericks and Mae, 6 Allen St, from June 14 to July 12, 2025"]]},
-        {"type": "img", "src": "img/exquisite-corpse-2.jpg"},
-        {"type": "specs"},
-        {"type": "img", "src": "img/exquisite-corpse-vinyl.jpg", "label": "Opening, June 14", "stage": {"layout": "col", "images": [{"src": "img/exquisite-corpse-opening-1.jpg"}, {"src": "img/exquisite-corpse-opening-2.jpg"}, {"src": "img/exquisite-corpse-opening-4.jpg"}]}},
-        {"type": "text", "label": " ", "paras": ["My leg was inspired by the way sunshine can illuminate a dust collector’s hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."], "stage": {"layout": "row", "images": [{"src": "img/exquisite-corpse-4.jpg"}, {"src": "img/exquisite-corpse-5.jpg", "cap": "Lights up when sat"}], "zoom": false, "vcenter": true}, "rows": [["Materials", "Dust Hose, Acrylic, Silicone, LEDs"]]}
-      ]
+        {
+          "type": "title",
+          "stage": {
+            "layout": "car",
+            "images": [
+              {
+                "src": "img/ec/h00.webp"
+              },
+              {
+                "src": "img/ec/h01.webp"
+              },
+              {
+                "src": "img/ec/h02.webp"
+              },
+              {
+                "src": "img/ec/h03.webp"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "doc": "invitation"
+        },
+        {
+          "type": "text",
+          "label": "Opening, June 14",
+          "paras": [],
+          "rows": [
+            [
+              "Curated by",
+              "Eric Mosheim and Max Hurley"
+            ],
+            [
+              "Venue",
+              "Fredericks & Mae"
+            ],
+            [
+              "Address",
+              "6 Allen Street, New York"
+            ],
+            [
+              "Exhibition",
+              "June 14 – July 12, 2025"
+            ],
+            [
+              "Participants",
+              "39 designers"
+            ]
+          ],
+          "doc": "flyer",
+          "stage": {
+            "layout": "car",
+            "images": [
+              {
+                "src": "img/ec/O04.webp"
+              },
+              {
+                "src": "img/ec/O01.webp"
+              },
+              {
+                "src": "img/ec/O02.webp"
+              },
+              {
+                "src": "img/ec/O00.webp"
+              },
+              {
+                "src": "img/ec/O03.webp"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "label": "Individual legs",
+          "paras": [
+            "My leg was inspired by the way sun shines through a dust collector's hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."
+          ],
+          "rows": [
+            [
+              "Materials",
+              "Dust Hose, Acrylic, Silicone, LEDs"
+            ]
+          ],
+          "stage": {
+            "layout": "car",
+            "images": [
+              {
+                "src": "img/ec/l27.webp",
+                "name": "Eric Mosheim"
+              },
+              {
+                "src": "img/ec/l28.webp",
+                "name": "Alexis and Ginger"
+              },
+              {
+                "src": "img/ec/l29.webp",
+                "name": "Zane Keating-Bell"
+              },
+              {
+                "src": "img/ec/l00.webp",
+                "name": "Sophie Colle"
+              },
+              {
+                "src": "img/ec/l01.webp",
+                "name": "Brian Welch"
+              },
+              {
+                "src": "img/ec/l02.webp",
+                "name": "Elise Malterre"
+              },
+              {
+                "src": "img/ec/l03.webp",
+                "name": "Sam Stewart"
+              },
+              {
+                "src": "img/ec/l04.webp",
+                "name": "Andres Tawil"
+              },
+              {
+                "src": "img/ec/l05.webp",
+                "name": "Gregory Beson"
+              },
+              {
+                "src": "img/ec/l06.webp",
+                "name": "Liam Mahoney"
+              },
+              {
+                "src": "img/ec/l07.webp",
+                "name": "Matt Riley"
+              },
+              {
+                "src": "img/ec/l08.webp",
+                "name": "John Grund"
+              },
+              {
+                "src": "img/ec/l09.webp",
+                "name": "Elana Kates"
+              },
+              {
+                "src": "img/ec/l10.webp",
+                "name": "Hannah Bigeleisen"
+              },
+              {
+                "src": "img/ec/l11.webp",
+                "name": "Madeleine Young"
+              },
+              {
+                "src": "img/ec/l12.webp",
+                "name": "Christian Borger"
+              },
+              {
+                "src": "img/ec/l13.webp",
+                "name": "Kira Wilson"
+              },
+              {
+                "src": "img/ec/l14.webp",
+                "name": "Luke Malaney"
+              },
+              {
+                "src": "img/ec/l15.webp",
+                "name": "Max Hurley"
+              },
+              {
+                "src": "img/ec/l16.webp",
+                "name": "Nifemi Ogunro"
+              },
+              {
+                "src": "img/ec/l17.webp",
+                "name": "Cultivation Objects"
+              },
+              {
+                "src": "img/ec/l18.webp",
+                "name": "Thomas Yang"
+              },
+              {
+                "src": "img/ec/l19.webp",
+                "name": "Mitchell Hiers"
+              },
+              {
+                "src": "img/ec/l20.webp",
+                "name": "Steven Bukowski"
+              },
+              {
+                "src": "img/ec/l21.webp",
+                "name": "Jessica Song"
+              },
+              {
+                "src": "img/ec/l22.webp",
+                "name": "Jisu Jung"
+              },
+              {
+                "src": "img/ec/l23.webp",
+                "name": "James Bouche"
+              },
+              {
+                "src": "img/ec/l24.webp",
+                "name": "Michael Leach"
+              },
+              {
+                "src": "img/ec/l25.webp",
+                "name": "Basia Pruszyńska"
+              },
+              {
+                "src": "img/ec/l26.webp",
+                "name": "Max Giesecke"
+              },
+              {
+                "src": "img/ec/l30.webp",
+                "name": "Brian Broker"
+              },
+              {
+                "src": "img/ec/l31.webp",
+                "name": "Nat Hilton"
+              },
+              {
+                "src": "img/ec/l32.webp",
+                "name": "Jade Freed"
+              },
+              {
+                "src": "img/ec/l33.webp",
+                "name": "Weston Rivell"
+              },
+              {
+                "src": "img/ec/l34.webp",
+                "name": "Webb Hunt"
+              },
+              {
+                "src": "img/ec/l35.webp",
+                "name": "Outgoing HQ"
+              },
+              {
+                "src": "img/ec/l36.webp",
+                "name": "Molly Martin"
+              },
+              {
+                "src": "img/ec/l37.webp",
+                "name": "Christie Keshet"
+              },
+              {
+                "src": "img/ec/l38.webp",
+                "name": "Kylie Mitchell"
+              }
+            ]
+          }
+        },
+        {
+          "type": "legIndex"
+        }
+      ],
+      "roomy": true,
+      "legs": [
+        {
+          "src": "img/ec/l27.webp",
+          "name": "Eric Mosheim"
+        },
+        {
+          "src": "img/ec/l28.webp",
+          "name": "Alexis and Ginger"
+        },
+        {
+          "src": "img/ec/l29.webp",
+          "name": "Zane Keating-Bell"
+        },
+        {
+          "src": "img/ec/l00.webp",
+          "name": "Sophie Colle"
+        },
+        {
+          "src": "img/ec/l01.webp",
+          "name": "Brian Welch"
+        },
+        {
+          "src": "img/ec/l02.webp",
+          "name": "Elise Malterre"
+        },
+        {
+          "src": "img/ec/l03.webp",
+          "name": "Sam Stewart"
+        },
+        {
+          "src": "img/ec/l04.webp",
+          "name": "Andres Tawil"
+        },
+        {
+          "src": "img/ec/l05.webp",
+          "name": "Gregory Beson"
+        },
+        {
+          "src": "img/ec/l06.webp",
+          "name": "Liam Mahoney"
+        },
+        {
+          "src": "img/ec/l07.webp",
+          "name": "Matt Riley"
+        },
+        {
+          "src": "img/ec/l08.webp",
+          "name": "John Grund"
+        },
+        {
+          "src": "img/ec/l09.webp",
+          "name": "Elana Kates"
+        },
+        {
+          "src": "img/ec/l10.webp",
+          "name": "Hannah Bigeleisen"
+        },
+        {
+          "src": "img/ec/l11.webp",
+          "name": "Madeleine Young"
+        },
+        {
+          "src": "img/ec/l12.webp",
+          "name": "Christian Borger"
+        },
+        {
+          "src": "img/ec/l13.webp",
+          "name": "Kira Wilson"
+        },
+        {
+          "src": "img/ec/l14.webp",
+          "name": "Luke Malaney"
+        },
+        {
+          "src": "img/ec/l15.webp",
+          "name": "Max Hurley"
+        },
+        {
+          "src": "img/ec/l16.webp",
+          "name": "Nifemi Ogunro"
+        },
+        {
+          "src": "img/ec/l17.webp",
+          "name": "Cultivation Objects"
+        },
+        {
+          "src": "img/ec/l18.webp",
+          "name": "Thomas Yang"
+        },
+        {
+          "src": "img/ec/l19.webp",
+          "name": "Mitchell Hiers"
+        },
+        {
+          "src": "img/ec/l20.webp",
+          "name": "Steven Bukowski"
+        },
+        {
+          "src": "img/ec/l21.webp",
+          "name": "Jessica Song"
+        },
+        {
+          "src": "img/ec/l22.webp",
+          "name": "Jisu Jung"
+        },
+        {
+          "src": "img/ec/l23.webp",
+          "name": "James Bouche"
+        },
+        {
+          "src": "img/ec/l24.webp",
+          "name": "Michael Leach"
+        },
+        {
+          "src": "img/ec/l25.webp",
+          "name": "Basia Pruszyńska"
+        },
+        {
+          "src": "img/ec/l26.webp",
+          "name": "Max Giesecke"
+        },
+        {
+          "src": "img/ec/l30.webp",
+          "name": "Brian Broker"
+        },
+        {
+          "src": "img/ec/l31.webp",
+          "name": "Nat Hilton"
+        },
+        {
+          "src": "img/ec/l32.webp",
+          "name": "Jade Freed"
+        },
+        {
+          "src": "img/ec/l33.webp",
+          "name": "Weston Rivell"
+        },
+        {
+          "src": "img/ec/l34.webp",
+          "name": "Webb Hunt"
+        },
+        {
+          "src": "img/ec/l35.webp",
+          "name": "Outgoing HQ"
+        },
+        {
+          "src": "img/ec/l36.webp",
+          "name": "Molly Martin"
+        },
+        {
+          "src": "img/ec/l37.webp",
+          "name": "Christie Keshet"
+        },
+        {
+          "src": "img/ec/l38.webp",
+          "name": "Kylie Mitchell"
+        }
+      ],
+      "lit": "img/exquisite-corpse-5.jpg"
     },
     {
       "slug": "birch-table",
@@ -615,3 +1102,4 @@ window.SITE_DATA = {
     }
   ]
 };
+
