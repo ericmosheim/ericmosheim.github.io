@@ -322,6 +322,18 @@ body:has(#ecDoc[open]){overflow:hidden}
  .legs .gs:has(img+img){height:min(114vw,63svh)}
  .longspec .maker{font-size:14px;line-height:1.8}
 }
+/* Continuation cue for the Exquisite Corpse hero. */
+.ec-more{font:inherit;font-size:clamp(12px,.95vw,14px);line-height:1.2;color:var(--cap);background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:.65em;min-height:44px;padding:0 12px;white-space:nowrap;cursor:pointer}
+.ec-more span{font-size:1.35em;line-height:1}
+.ec-more:hover,.ec-more:focus-visible{color:var(--ink)}
+.ec-more:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.scene .ec-more{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);pointer-events:none;visibility:hidden}
+.scene.on .ec-more{pointer-events:auto;visibility:visible}
+.ec-opening{scroll-margin-top:calc(88px + var(--dt) + var(--gg))}
+@media(max-width:860px){
+  .mscene .ec-more{display:flex;margin:-2vw auto 1vw}
+  .ec-opening{scroll-margin-top:76px}
+}
 </style>
 <script>document.write('<script src="data.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 </head>
@@ -539,6 +551,7 @@ function galFlow(it){
 function projectFlow(it){
   curPos=it.heroPos||'';
   var sec=secOf(it.section), gal=it.layout==='gallery', f=gal?galFlow(it):(it.flow||defaultFlow(it)), scenes=[], h='';
+  var more=it.slug==='exquisite-corpse'?'<button type="button" class="ec-more" aria-label="Scroll to the opening photographs and individual legs">Scroll for more <span aria-hidden="true">↓</span></button>':'';
   var shortSpecs=it.specs.filter(function(s){return String(s[1]).length<=200});
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
@@ -554,7 +567,8 @@ function projectFlow(it){
     var attr='', m='';
     if(b.stage){
       var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
-      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title)}).join(''))+'</div>';
+      if(more&&scenes.length===2){cls+=' ec-opening';attr+=' tabindex="-1"';}
+      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title)}).join(''))+(more&&scenes.length===1?more:'')+'</div>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
   });
@@ -563,7 +577,7 @@ function projectFlow(it){
   var hero;
   if(gal){return {txt:'<div class="flow">'+h+'</div>',imgs:galleryHtml(it,sec),cls:'galp'}}
   if(scenes.length){
-    hero='<div class="hero" style="--dc:var(--ink)">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+'</div>'}).join('')+'</div>';
+    hero='<div class="hero" style="--dc:var(--ink)">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+(i===0?more:'')+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
   return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+(it.roomy?' roomy':'')+'">'+h+'</div>',imgs:hero};
 }
@@ -737,10 +751,19 @@ d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pic.hidden&&pic.alt!=='Ex
 window.addEventListener('hashchange',()=>{if(d.open)d.close()});
 })();
 
+document.addEventListener('click',function(e){
+  var button=e.target.closest('.ec-more');
+  if(!button)return;
+  var target=document.querySelector('.ec-opening');
+  if(!target)return;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
 setInterval(tick,15000);
 window.addEventListener('hashchange',route);
 route();
 </script>
 </body>
 </html>
+
 
