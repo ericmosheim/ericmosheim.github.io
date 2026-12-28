@@ -334,6 +334,42 @@ body:has(#ecDoc[open]){overflow:hidden}
   .mscene .ec-more{display:flex;margin:-2vw auto 1vw}
   .ec-opening{scroll-margin-top:76px}
 }
+/* History as Mentor */
+.thesis .body p{line-height:1.55}
+.thesis .hm-study,.thesis .hm-method{scroll-margin-top:calc(84px + var(--dt) + var(--gg))}
+.thesis .hm-study{border-top:1px solid var(--rule);padding-top:clamp(18px,2vw,32px)}
+.thesis .hm-study .cut{margin-top:clamp(28px,5vh,68px);max-width:60%;max-height:32vh}
+.thesis .hm-method{margin-top:clamp(48px,8vh,120px);margin-bottom:clamp(80px,15vh,200px)}
+.hm-index{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.15em;margin-top:1.25em}
+.hm-index button{background:none;color:var(--cap);border:0;cursor:pointer;padding:0;font:inherit;font-size:clamp(13px,1vw,16px);min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.hm-index button:hover,.hm-index button:focus-visible{color:var(--ink)}
+.hm-project .galx .gs{grid-template-columns:minmax(0,1fr)}
+.hm-project .galx .sl,.hm-project .galx .mt{min-width:0;max-width:100%}
+.hm-project .scene .gt img{height:42px;width:auto}
+.hm-project .scene{transition:opacity .32s ease,visibility 0s .32s;visibility:hidden}
+.hm-project .scene.on{visibility:visible;transition-delay:0s}
+.hm-project .scene:not(.on) .galx{visibility:inherit}
+.hm-project .scene:not(.on) .galx .sl.on{visibility:inherit}
+.hm-project .scene:not(.on) .galx{pointer-events:none}
+@media(min-width:861px){
+  .flow.thesis.multi{padding-bottom:10vh}
+  .flow.roomy.thesis .blk.hm-study[data-scene]{min-height:88vh;margin:0;padding-bottom:12vh}
+  .flow.roomy.thesis .blk.hm-study[data-scene]:has(+.mscene+.pn){min-height:66vh;padding-bottom:0}
+  .hm-project .hero .ec-more[hidden]{display:none}
+}
+@media(max-width:860px){
+  .thesis .hm-method{margin:48px 0 60px}
+  .thesis .hm-study{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin:0 0 20px;padding-top:22px}
+  .thesis .hm-study .cut{grid-area:1/2;margin:0;max-height:68px;max-width:20vw}
+  .thesis .hm-study .hd{grid-area:1/1;margin:0}
+  .thesis .hm-study .body{grid-column:1/-1}
+  .thesis .body p:last-child{margin-bottom:0}
+  .thesis .hm-study+.mscene{margin-bottom:64px}
+  .thesis .galx .gc{margin:14px 0 0}
+  .thesis .galx .sl{margin:0}
+  .thesis .hm-study+.mscene .galx .gt img{height:42px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){.hm-project .scene,.hm-project .galx .sl{transition:none}}
 </style>
 <script>document.write('<script src="data.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 </head>
@@ -552,6 +588,8 @@ function projectFlow(it){
   curPos=it.heroPos||'';
   var sec=secOf(it.section), gal=it.layout==='gallery', f=gal?galFlow(it):(it.flow||defaultFlow(it)), scenes=[], h='';
   var more=it.slug==='exquisite-corpse'?'<button type="button" class="ec-more" aria-label="Scroll to the opening photographs and individual legs">Scroll for more <span aria-hidden="true">↓</span></button>':'';
+  var thesis=it.slug==='history-as-mentor';
+  if(thesis)more='<button type="button" class="ec-more hm-more" aria-label="Scroll to Method">Scroll for more <span aria-hidden="true">↓</span></button>';
   var shortSpecs=it.specs.filter(function(s){return String(s[1]).length<=200});
   var longs=it.specs.filter(function(s){return String(s[1]).length>200}).map(function(s){return '<div class="longspec"><span>'+esc(s[0])+'</span><p>'+esc(s[1])+'</p></div>'}).join('');
   var specs=shortSpecs.length?'<dl class="specs">'+shortSpecs.map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>'}).join('')+'</dl>':'';
@@ -567,8 +605,17 @@ function projectFlow(it){
     var attr='', m='';
     if(b.stage){
       var sc=sceneOf(b.stage); scenes.push(sc); attr=' data-scene="'+(scenes.length-1)+'"';
-      if(more&&scenes.length===2){cls+=' ec-opening';attr+=' tabindex="-1"';}
-      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title)}).join(''))+(more&&scenes.length===1?more:'')+'</div>';
+      if(!thesis&&more&&scenes.length===2){cls+=' ec-opening';attr+=' tabindex="-1"';}
+      m='<div class="mscene '+(sc.layout==='row'?'row':'')+(sc.zoom===false?' nz':'')+'">'+(sc.embed?'<a href="'+esc(sc.embed.src)+'" target="_blank" rel="noopener" style="display:block">'+sc.images.map(function(x){return fig({src:x.src,cap:sc.embed.label},it.title)}).join('')+'</a>':sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title)}).join(''))+(!thesis&&more&&scenes.length===1?more:'')+'</div>';
+    }
+    if(thesis&&b.head){
+      var study=!!b.stage;
+      cls+=study?' hm-study':' hm-method';
+      attr+=' tabindex="-1" role="region" aria-label="'+esc(b.head)+'"';
+      if(study)lab='';
+      else inner+='<nav class="hm-index" aria-label="Jump to a study">'+f.filter(function(x){return x.head&&x.stage}).map(function(x,k){
+        return '<button type="button" data-study="'+k+'">'+esc(x.head)+'</button>';
+      }).join('')+'</nav>';
     }
     h+='<div class="'+cls+'"'+attr+'>'+lab+inner+'</div>'+m;
   });
@@ -579,7 +626,7 @@ function projectFlow(it){
   if(scenes.length){
     hero='<div class="hero" style="--dc:var(--ink)">'+scenes.map(function(sc,i){return '<div class="scene '+sc.layout+(sc.zoom===false?' nz':'')+(sc.vc?' vc':'')+(i===0?' on s0'+(sc.layout==='one'?' h1':''):'')+(sc.embed?' emb':'')+(sc.images.some(function(x){return x.cap})?' hc':'')+'" style="--n:'+sc.images.length+'">'+(sc.embed?bookHtml(sc.embed):sc.layout==='car'?galx(sc.images,it.title):sc.images.map(function(x){return fig(x,it.title,i===0&&sc.layout==='one')}).join(''))+(i===0?more:'')+'</div>'}).join('')+'</div>';
   }else hero='<div class="hero"><div class="ph" style="aspect-ratio:4/3">photo</div></div>';
-  return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+(it.roomy?' roomy':'')+'">'+h+'</div>',imgs:hero};
+  return {txt:'<div class="flow'+(scenes.length>1?' multi':'')+(it.roomy?' roomy':'')+(thesis?' thesis':'')+'">'+h+'</div>',imgs:hero,cls:thesis?'hm-project':''};
 }
 var bookOff=null;
 function bookInit(){
@@ -598,8 +645,9 @@ function flowInit(){
   if(flowOff){flowOff();flowOff=null}
   var bl=[].slice.call(document.querySelectorAll('.blk[data-scene]')), sc=[].slice.call(document.querySelectorAll('.scene'));
   if(sc.length<2) return;
-  var pend=false, at=document.querySelector('.flow.roomy')?.8:.55;
-  function upd(){pend=false;var line=window.innerHeight*at,act=0;bl.forEach(function(b){if(b.getBoundingClientRect().top<=line)act=+b.dataset.scene});sc.forEach(function(s,i){s.classList.toggle('on',i===act)})}
+  var thesis=document.querySelector('.flow.thesis'), cue=document.querySelector('.scene .hm-more');
+  var pend=false, at=thesis ? .48:(document.querySelector('.flow.roomy')?.8:.55);
+  function upd(){pend=false;if(cue)cue.hidden=window.scrollY>64;var line=window.innerHeight*at,act=0;bl.forEach(function(b){if(b.getBoundingClientRect().top<=line)act=+b.dataset.scene});sc.forEach(function(s,i){s.classList.toggle('on',i===act)})}
   function req(){if(!pend){pend=true;requestAnimationFrame(upd)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
   flowOff=function(){window.removeEventListener('scroll',req);window.removeEventListener('resize',req)};
@@ -752,9 +800,10 @@ window.addEventListener('hashchange',()=>{if(d.open)d.close()});
 })();
 
 document.addEventListener('click',function(e){
-  var button=e.target.closest('.ec-more');
+  var button=e.target.closest('.ec-more,.hm-index button');
   if(!button)return;
-  var target=document.querySelector('.ec-opening');
+  var target=button.matches('[data-study]')?document.querySelectorAll('.thesis .hm-study')[Number(button.dataset.study)]:
+    document.querySelector(button.matches('.hm-more')?'.thesis .hm-method':'.ec-opening');
   if(!target)return;
   target.focus({preventScroll:true});
   target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
