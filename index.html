@@ -327,7 +327,7 @@ body:has(#ecDoc[open]){overflow:hidden}
 .ec-more span{font-size:1.35em;line-height:1}
 .ec-more:hover,.ec-more:focus-visible{color:var(--ink)}
 .ec-more:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-.scene .ec-more{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);pointer-events:none;visibility:hidden}
+.scene .ec-more{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;visibility:hidden}
 .scene.on .ec-more{pointer-events:auto;visibility:visible}
 .ec-opening{scroll-margin-top:calc(88px + var(--dt) + var(--gg))}
 @media(max-width:860px){
