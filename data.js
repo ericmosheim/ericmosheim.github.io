@@ -313,8 +313,8 @@ window.SITE_DATA = {
       "section": "lighting",
       "title": "Ash Light",
       "subtitle": "",
-      "date": "2025-09",
-      "season": "2025",
+      "date": "2024-03",
+      "season": "Spring 2024",
       "specs": [
         [
           "Materials",
