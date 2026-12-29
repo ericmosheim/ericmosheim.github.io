@@ -34,7 +34,7 @@ window.SITE_DATA = {
       "roomy": true,
       "specs": [],
       "text": [
-        "For my thesis I explored how historical influence shapes the design process. Every idea grows from seeds planted by experience, all part of one long human dialogue. I define a mentor as someone who teaches what can only be discovered. I built a method for using history as a mentor, through individual people, to make personal discoveries."
+        "I understand a mentor to be someone who teaches that which can only be discovered. For my thesis at Parsons, I developed a curriculum through which historical figures could act as mentors in the design process."
       ],
       "images": [
         {
@@ -59,8 +59,8 @@ window.SITE_DATA = {
           "type": "text",
           "head": "Method",
           "paras": [
-            "I began with objects that had influenced me during my time at Parsons. I see an object as the tip of an iceberg, with the making, the concept, and the person’s life beneath it. For each one, I traced the work back to the person who made it and read about their life. From that reading I chose one idea that stood out, and made a study object to explore it. Together the studies are a kind of cabinet of curiosities, ideas to be turned into something useful later.",
-            "I combined what I learned into a finished piece, the [Tool Shelf](#tool-shelf), then reread everything to begin again. The method is free, and anyone can use it, whatever their technical ability or background."
+            "I began by collecting objects that had influenced me throughout my time at Parsons. I thought of each as the tip of an iceberg, beneath which lay its making, its conception, and the life of its maker. I read about each person’s life, taking from it an idea that resonated with me, and made a study object through which to explore that idea. Together, these studies formed a kind of cabinet of curiosities, a collection of thoughts from which I designed the [Tool Shelf](#tool-shelf).",
+            "In formalizing this largely intuitive process, I hoped to offer others a sense of direction while leaving the discoveries to them. The curriculum begins with an object you intend to make and ends with one informed by your discoveries."
           ]
         },
         {
@@ -69,7 +69,8 @@ window.SITE_DATA = {
           "cut": "img/thesis-cut-simple.webp",
           "label": " ",
           "paras": [
-            "The Shakers treated material with gratitude and made things without excess. Reading Mother Ann Lee, I was surprised by how closely that matched what I think is needed now. This study joins wood and metal without adhesives or fasteners."
+            "“Do all your work as though you had a thousand years to live, and as you would if you knew you must die tomorrow.” — Mother Ann Lee",
+            "I was drawn to the Shakers’ spiritual devotion to making. Thinking about what simplicity might mean in my own practice, I began to question my dependence on manufactured fasteners and adhesives. I adapted a traditional woodworking joint, the tusk tenon, to join wood and steel."
           ],
           "stage": {
             "layout": "car",
@@ -89,7 +90,7 @@ window.SITE_DATA = {
           "head": "Individual",
           "cut": "img/thesis-cut-individual.webp",
           "paras": [
-            "Charles Rohlfs made his furniture by hand and wanted that to show. In reading about him, I found the work was really about the individual behind it. This piece of steel is hammered by hand, then polished so that each strike stands out."
+            "I was drawn to the individuality of Charles Rohlfs’ furniture, both in its form and in the presence of its maker. Interested in how I might physically imbue an object with something of myself, I hammered a piece of steel by hand. I then polished it, giving each hammer mark a place in the finished surface."
           ],
           "stage": {"layout": "car", "images": [{"src": "img/thesis-individual-1.jpg"}], "zoom": true}
         },
@@ -98,7 +99,7 @@ window.SITE_DATA = {
           "head": "Universal",
           "cut": "img/thesis-cut-universal.webp",
           "paras": [
-            "Gerrit Rietveld and De Stijl reduced design to its essentials in search of an object for everyone. I think that for something to be universal today, it has to adapt. This study pairs raw wood with a steel clamp that adjusts to fit it."
+            "I was first drawn to Gerrit Rietveld’s Crate Chair and the instructions he provided for making it yourself. In reading about Rietveld and De Stijl, I became interested in the pursuit of a universal truth, the idea of designing ‘the’ chair. I came to understand universality as the ability to accommodate individuality. This study pairs readily available pine with a steel clamp that allows its height to be adjusted."
           ],
           "stage": {"layout": "car", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
         },
@@ -107,7 +108,7 @@ window.SITE_DATA = {
           "head": "Organic",
           "cut": "img/thesis-cut-organic.webp",
           "paras": [
-            "I knew Alvar Aalto’s work from learning to steam bend wood. Reading about him and Aino Aalto, I came to understand their pull toward the organic. This study plays with organic form and movement."
+            "I was introduced to Alvar Aalto’s work after making my [Burst Lamp](#burst), through a shared interest in bent lamination. In reading about Alvar and his wife and collaborator, Aino Aalto, I became interested in the organic qualities of their work. I explored the organic through both form and process, allowing the dish to take shape intuitively as I hammered it. To give movement to an already undulating surface, I mounted it on a ball joint of my own making."
           ],
           "stage": {
             "layout": "car",
@@ -127,7 +128,7 @@ window.SITE_DATA = {
           "head": "Harmony",
           "cut": "img/thesis-cut-harmony.webp",
           "paras": [
-            "Isamu Noguchi lived between cultures, and his work moves the same way between art, design and landscape. Reading about his upbringing and his parents helped me understand where that came from. This study joins separate parts into one instrument, played with a pair of mallets."
+            "Reading about Isamu Noguchi’s life and his friendship with Buckminster Fuller, I became interested in Noguchi’s ability to find harmony in his surroundings, wherever he found himself. I made a percussion instrument pairing a hammered dish with a geometric counterpart, a nod to Fuller’s geodesic domes. The walnut I found on my way to school happened to have a knot whose opening accommodated the brass rod."
           ],
           "stage": {"layout": "car", "images": [{"src": "img/thesis-harmony-1.jpg"}], "zoom": true}
         }
@@ -148,9 +149,8 @@ window.SITE_DATA = {
         ]
       ],
       "text": [
-        "The Tool Shelf was the product of exploration through my thesis method, [History as Mentor](#history-as-mentor). Books hang the way tools do, and tools sit on the shelf the way books do.",
-        "The flip reflects what the process taught me: to learn through experimenting and play with my hands the way literature teaches, and to use reading as a method of making. A book is a tool just as much as a tool is a method of learning.",
-        "The shelves are buggy walnut from a tree that fell on Tyler Kelley’s property in West Virginia."
+        "Coming to the end of my time at Parsons, I wanted to make myself a place to continue making and learning. A portable woodshop and library. Throughout my thesis, [History as Mentor](#history-as-mentor), I had come to understand reading as a means of making, and making as a means of learning. Books hang the way tools do, and tools sit on the shelf the way books do.",
+        "sort of encapsulates who I am and what I plan to do"
       ],
       "images": [
         {
@@ -825,8 +825,7 @@ window.SITE_DATA = {
         ["Materials", "Maple, Steel Rod, Birch Logs"]
       ],
       "text": [
-        "The idea for this table came from hardware like the truss rod in a guitar neck, a length of steel set inside the wood to add rigidity to a material that is always moving. Working with birch logs as they were, I used a steel rod through each leg to give the table its structure and let the legs remain logs.",
-        "The logs were a gift from Emma-Cecelia Moran, who brought them from her home in Minnesota. The form comes from Shaker furniture."
+        "Growing up on the West Coast, I rarely encountered birch trees. I was particularly taken with a set of birch logs Emma-Cecelia Moran brought me from her home in Minnesota. Familiar with the use of steel to lend rigidity to wood, as in the truss rod of a guitar neck, I ran a steel rod the length of each log, giving the table its structure and letting the legs remain logs."
       ],
       "images": [
         {"src": "img/birch-table-1.jpg", "cap": ""},
@@ -868,7 +867,9 @@ window.SITE_DATA = {
       "date": "2023-10",
       "season": "Fall 2023",
       "specs": [],
-      "text": ["Poetics of Design was a class about crafting and understanding, taking “poetics” from its Greek root poiein, to make. We were given three prompts, each initially with only a one-week deadline: a thinking cap, a talisman, and a vestment, with an ark to hold them all. Each prompt came with its own readings and discussions, but mostly I made what I intuitively gathered from those simple terms. The result is a highly individual set of artifacts for retrospection. For the final paper, I used what I discovered in the process to write a manifesto, “[Design as Unspoken Dialogue](design-as-unspoken-dialogue.pdf),” outlining my poetics of design."],
+      "text": [
+        "A dream cap, a talisman, a vestment, and an ark to carry them. Made for Robert Kirkbride’s Poetics of Design course at Parsons, each object was an opportunity to explore my understanding of design as an unspoken dialogue between the maker, the user, and the object itself. The dream cap allows me to alternate between looking closely and seeing the bigger picture. The talisman, carved from a pear tree branch and inlaid with brass, is an object for thinking through touch. The vestment is a screen-printed translation of William Wordsworth’s “My Heart Leaps Up,” made to aid in its recitation. In the ark, the metal cap rests in wood, the wooden talisman rests in metal, and the vestment serves as a veil for both. The process informed my manifesto, [Design as Unspoken Dialogue](design-as-unspoken-dialogue.pdf)."
+      ],
       "images": [
         {"src": "img/ark-1.jpg", "cap": "Ark"},
         {"src": "img/ark-2.jpg", "cap": ""},
@@ -911,7 +912,9 @@ window.SITE_DATA = {
       "specs": [
         ["Materials", "Red Oak, Walnut"]
       ],
-      "text": ["This project began with a curiosity about steam bending. I focused on what makes steam bending unique and the constraints it imposes. That focus on process turned into an exploration of animacy: steaming frees movement in wood, and I wanted to know what that freedom could mean for people and the spaces they live in. This stool is a prototype of freeing your sitting environment."],
+      "text": [
+        "I wanted to see how much of a stool’s structure I could make from steam-bent wood. The curves lent themselves to a rocking stool, its geometry largely determined by the need for rigidity. I became interested in the idea that, in temporarily reanimating the wood, I had given movement to the otherwise fairly static act of sitting."
+      ],
       "images": [
         {"src": "img/rocking-stool-1.jpg", "cap": ""},
         {"src": "img/rocking-stool-2.jpg", "cap": ""},
@@ -973,7 +976,9 @@ window.SITE_DATA = {
       "specs": [
         ["Materials", "PVC, Walnut, Internal Straw Apparatus"]
       ],
-      "text": ["The vessel chair started from a simple idea: a mechanism for carrying water from its source to your mouth. I thought about hydration as essential nourishment, integration, and a sense of home, and the design of the chair came out of that. It holds the recommended amount of water one should drink in a day."],
+      "text": [
+        "In response to a prompt by Allan Wexler to design a vessel to transport water from one point to another, I chose the second point to be my mouth. I became interested in what other purposes the structure of a chair might serve. The hollow space within its structure becomes useful, and the act of sitting becomes connected to another everyday bodily need. Made of food-safe PVC, the chair holds a day’s worth of drinking water. An internal straw reaches the bottom of each of its four legs, and walnut is used wherever the body meets the chair."
+      ],
       "images": [
         {"src": "img/vessel-chair-1.jpg", "cap": ""},
         {"src": "img/vessel-chair-2.jpg", "cap": ""},
@@ -1014,8 +1019,7 @@ window.SITE_DATA = {
         ["Materials", "Poplar, Hardware"]
       ],
       "text": [
-        "Burst started with a film. Gakuryū Ishii’s 1982 Burst City is a punk dystopia of smoke, dust, and shafts of hard light cutting through industrial space. I collected stills and reference images from it, along with dust storms, steam, and rock formations, and tried to name what made that light feel the way it does.",
-        "I then moved from images to physical experiments. Paper models and cardboard prototypes let me test how slatted forms throw light, which cuts and curves made the strongest rays, and how a bulb behaves inside each shape. I kept the experiments that worked and pushed them further, scaling the form up until the light washed the whole room. The final lamp is built in poplar and fills a room with hard light."
+        "I was drawn to the atmosphere of Gakuryū Ishii’s 1982 film Burst City, particularly the way hard light appeared through dust and steam. Through a series of cardboard models, I explored how I might achieve a sense of diffusion while retaining the qualities of hard light. Using just two bending molds, I laminated strips of poplar into curves that obscure the bulb from view while allowing uninterrupted shafts of light to escape."
       ],
       "images": [
         {"src": "img/burst-2.jpg", "cap": ""},
