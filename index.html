@@ -442,9 +442,10 @@ var SECTIONS = [
 function secOf(k){return SECTIONS.filter(function(x){return x.key===k})[0]||SECTIONS[2]}
 function rows(){
   var r=[];
-  ITEMS.forEach(function(i){ if(i.section!=='prints') r.push({slug:i.slug,title:bare(i.title),date:i.date,section:i.section}); });
-  var pr=by('prints'); if(pr.length) r.push({slug:'prints',title:'Prints',date:pr[0].date,section:'prints'});
-  r.sort(function(a,b){return a.date<b.date?1:-1});
+  ITEMS.forEach(function(i){
+    if(i.section!=='prints') r.push({slug:i.slug,title:bare(i.title),date:i.date,section:i.section});
+    else if(!r.some(function(row){return row.slug==='prints'})) r.push({slug:'prints',title:'Prints',date:i.date,section:'prints'});
+  });
   return r;
 }
 var ITEMS = DATA.items.filter(function(i){return !i.hidden}), SITE = DATA.site;
@@ -452,7 +453,12 @@ ITEMS.forEach(function(i){
   i.slug=i.slug||String(i.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   i.specs=i.specs||[];i.text=i.text||[];i.images=i.images||[];i.subtitle=i.subtitle||'';i.date=i.date||'2000-01';
 });
-ITEMS.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+// Use the same order for the index, sidebar and previous/next links.
+ITEMS.sort(function(a,b){
+  if(a.date!==b.date) return a.date<b.date?1:-1;
+  // Both were completed in May 2024. Show the finished piece before the thesis.
+  return Number(b.slug==='tool-shelf')-Number(a.slug==='tool-shelf');
+});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function by(section){return ITEMS.filter(function(i){return i.section===section})}
 function bySlug(s){return ITEMS.filter(function(i){return i.slug===s})[0]}
