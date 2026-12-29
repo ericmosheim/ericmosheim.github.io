@@ -827,7 +827,7 @@ window.SITE_DATA = {
       "date": "2023-03",
       "season": "Spring 2023",
       "text": [
-        "Growing up on the West Coast, I rarely encountered birch trees. I was particularly taken with a set of birch logs Emma-Cecelia Moran brought me from her home in Minnesota. Familiar with the use of steel to lend rigidity to wood, as in the truss rod of a guitar neck, I ran a steel rod the length of each log, giving the table its structure and letting the legs remain logs."
+        "Growing up on the West Coast, I rarely encountered birch trees. I was particularly interested in a set of birch logs Emma-Cecelia Moran brought me from her home in Minnesota. Familiar with the use of steel to lend rigidity to wood, as in the truss rod of a guitar neck, I ran a steel rod the length of each log, giving the table its structure and letting the legs remain logs."
       ],
       "specs": [
         [
