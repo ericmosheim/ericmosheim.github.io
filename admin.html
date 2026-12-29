@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site editor</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' blob:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="icon.png?v=3">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-site="./">
+<header>
+<nav aria-label="Editor"><button type="button" data-open="projects">Projects</button><button type="button" data-open="home">Home</button><button type="button" data-open="about">About</button><button type="button" data-open="look">Colors and fonts</button></nav>
+<div class="end"><span id="status" role="status"></span><button type="button" data-open="more" class="quiet">More</button><button type="button" id="publish" class="go">Publish</button></div>
+</header>
+<main>
+<section id="panel" aria-label="Edit"><p class="wait">Opening your site…</p></section>
+<section id="stage" aria-label="Preview"><div class="size" role="group" aria-label="Preview size"><button type="button" data-size="computer" aria-pressed="true">Computer</button><button type="button" data-size="phone" aria-pressed="false">Phone</button></div><div id="frame"><iframe id="see" title="Preview of the site"></iframe></div></section>
+</main>
+<button type="button" id="flip" class="go">See preview</button>
+<dialog id="ask"></dialog>
+<script src="sizes.js"></script>
+<script src="render.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

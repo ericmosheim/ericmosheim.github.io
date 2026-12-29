@@ -7,7 +7,7 @@ function use(data){
   ALT={[SITE.about.portrait]:SITE.about.portraitAlt};CAPTION={};
   for(const i of WORK)for(const p of [...i.images,...(i.event?i.event.images:[]),...(i.lit?[i.lit]:[])]){ALT[p.src]=p.alt||'';if(p.caption)CAPTION[p.src]=p.caption}
 }
-use(window.SITE_DATA);
+if(window.SITE_DATA)use(window.SITE_DATA);
 const find=s=>WORK.find(i=>i.slug===s);
 const still=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 /* On ericmosheim.com every project has its own address, like /ark.
@@ -130,7 +130,7 @@ function home(){
 /* the light switch: knob up and filled in for on, knob down and outlined for off */
 const TOGGLE='<button type="button" class="switch" role="switch" aria-checked="true" aria-label="Light"><i aria-hidden="true"><b></b></i></button>';
 function first(i,{lead,flip,say=''}){
-  const specs=(i.specs||[]).filter(s=>s[0]||s[1]);
+  const specs=(i.specs||[]).filter(s=>s[1]);
   return `<section class="first${flip?' flip':''}"><div class="head"><h1 tabindex="-1">${esc(i.title)}</h1><p>${esc(i.season||i.date.slice(0,4))}</p></div>
   ${lead?`<div class="lead" style="--r:${ratio(norm(lead))}">${lead.html||ph(lead,'',1)}</div>`:''}
   <div class="say${i.text.join('').length>800?' long':''}">${paras(i.text).replace('<p>',i.opening?'<p class="big">':'<p>')}${facts(specs)}${say}</div></section>`;
