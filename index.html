@@ -113,9 +113,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .facts dt{color:var(--blue);font-weight:500}
 .aside{margin-top:34px;max-width:440px}
 .ph .switch{position:absolute;left:0;bottom:0;width:auto;cursor:pointer;background:var(--paper);padding:12px 16px 0 0}
-.switch i{display:block;width:30px;height:58px;border:2.5px solid #d6322a;border-radius:15px;background:#d6322a;transition:background .14s}
-.switch i::after{content:'';display:block;width:19px;height:19px;margin:3px;border-radius:50%;background:var(--paper);transition:transform .14s cubic-bezier(.4,0,.3,1),background .14s}
-.switch[aria-checked=false] i{background:transparent}.switch[aria-checked=false] i::after{background:#d6322a;transform:translateY(28px)}
+.switch{--sw:var(--ink)}
+.switch i{display:block;width:32px;height:58px;border:2.5px solid var(--sw);border-radius:5px;background:var(--sw);transition:background .14s}
+.switch i::after{content:'';display:block;width:21px;height:22px;margin:3px;border-radius:2px;background:var(--paper);transition:transform .14s cubic-bezier(.4,0,.3,1),background .14s}
+.switch[aria-checked=false] i{background:transparent}.switch[aria-checked=false] i::after{background:var(--sw);transform:translateY(25px)}
 .lamp{overflow:hidden}
 .lamp .glow{position:absolute;inset:0;transform-origin:0 0;transform:translate(-9.86%,-11.2%) scale(1.195);transition:opacity .16s ease .07s}
 .lamp.off .glow{opacity:0}
