@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;700&family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-italic.woff2) format('woff2')}
@@ -593,17 +593,454 @@ body:has(#zoom.on){overflow:hidden}
 }
 @media(min-width:861px){.mobile-note{display:none}}
 @media(prefers-reduced-motion:reduce){.galx .sl,.scene,.plate .hero-i,.book .pg{transition:none}}
-</style>
-<script src="mark.js?v=5" defer></script>
-<script>document.write('<script src="data.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
-</head>
-<body>
-<div class="wrap" id="app"></div>
-<dialog id="ecDoc" aria-label="Exquisite Corpse"><div id="stage" hidden></div><div id="hint" aria-live="polite" hidden></div><img id="sheet" hidden alt=""><button id="dismiss" type="button">Close ×</button></dialog>
-<div id="zoom" role="dialog" aria-label="Enlarged image" aria-modal="true"><img alt=""><button type="button" class="close-zoom">Close ×</button><button class="zn zp" aria-label="Previous image">&#8592;</button><button class="zn zx" aria-label="Next image">&#8594;</button><div class="zc"></div></div>
 
-<script>
-var DATA = window.SITE_DATA;
+:root{--paper:#f4f2e9;--blue:#263ea1;--black:#23231f;--muted:#65655e;--line:#cac9bd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--black);font-family:"Space Grotesk",Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}main{width:min(100% - 72px,1500px);margin:0 auto}
+.masthead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:28px;align-items:center;padding:26px 0 28px;border-bottom:1.5px solid var(--blue);position:relative}
+.brand{display:flex;gap:15px;align-items:center;color:var(--blue);width:max-content;max-width:100%}
+.logo{display:block;width:clamp(46px,5vw,78px);flex-shrink:0}.logo svg,.footer-mark svg,.ink svg,.arrow svg{display:block;width:100%;height:auto;fill:currentColor}
+h1{font-size:clamp(36px,5.75vw,88px);line-height:.92;letter-spacing:-.075em;margin:0;font-weight:700;white-space:nowrap}
+.statement{font:italic 400 clamp(17px,1.63vw,24px)/1.25 Fraunces,Georgia,serif;max-width:430px;margin:18px 0 0 auto;letter-spacing:-.025em;padding-right:2px}
+.about{position:absolute;right:0;top:10px;font-size:15px}
+.filters{display:flex;gap:24px;align-items:center;min-height:60px;overflow-x:auto;padding:7px 2px 13px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filter{border:0;background:none;padding:7px 0;white-space:nowrap;cursor:pointer;position:relative;font-size:16px}
+.filter[aria-pressed=true]{color:var(--blue);font-weight:700}
+.ink-label{display:inline-block;position:relative}.ink{position:absolute;display:block;width:100%;height:6px;bottom:-5px;left:0;color:var(--blue);pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .325s steps(5,end)}
+.ink svg{height:100%;width:100%}
+.about:hover .ink,.about:focus-visible .ink{clip-path:inset(0)}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:47px 20px;align-items:end;padding:26px 0 63px}
+.project[hidden]{display:none}.project{min-width:0}.photo{height:clamp(200px,28.3vw,430px);position:relative;background:none;isolation:isolate;overflow:hidden}.photo img{display:block;height:100%;width:100%;object-fit:cover}
+.photo .alternate-photo{position:absolute;inset:0;opacity:0;transition:opacity .195s steps(3,end) .13s}
+.caption{display:flex;justify-content:space-between;align-items:start;gap:12px;padding-top:12px}
+.caption h2{font-size:clamp(18px,1.7vw,26px);line-height:1.13;font-weight:700;letter-spacing:-.04em;margin:0}.caption p{font-family:DM Sans,Arial,sans-serif;color:var(--muted);font-size:14px;margin:7px 0 0}
+.caption .arrow{color:var(--blue);width:34px;flex:0 0 34px;margin-top:3px;clip-path:inset(0 100% 0 0);transform:translateX(-4px);transition:clip-path .325s steps(5,end),transform .325s steps(5,end)}
+.project a:focus-visible .ink,.project a:focus-visible .arrow{clip-path:inset(0);transform:none}
+.project a:focus-visible .alternate-photo{opacity:1}
+@media(hover:hover) and (pointer:fine){.project a:hover .ink,.project a:hover .arrow{clip-path:inset(0);transform:none}.project a:hover .alternate-photo{opacity:1}}
+.paired .photo{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:end;overflow:visible}
+.paired .photo img{height:84%}
+.paired .photo .primary-alternate{inset:auto auto 0 0;width:40%;height:84%}
+.paired .photo .secondary-alternate{inset:auto 0 0 auto;width:calc(60% - 12px);height:84%}
+
+.gallery.filtered .project{grid-column:span 4!important}
+.gallery.filtered .paired .photo{display:block;overflow:hidden}.gallery.filtered .paired .photo img{height:100%;width:100%}.gallery.filtered .study-photo,.gallery.filtered .secondary-alternate{display:none!important}
+.gallery.filtered .paired .photo .primary-alternate{inset:0;width:100%;height:100%}
+
+footer{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1.5px solid var(--blue);padding:26px 0 34px;font-size:16px}
+.footer-brand{display:flex;align-items:center;gap:12px;color:var(--blue);font-weight:bold}.footer-mark{width:48px}
+@media(max-width:900px){main{width:calc(100% - 48px)}.masthead{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}.brand{gap:10px}h1{font-size:clamp(38px,5.3vw,60px)}.gallery{gap:38px 14px}.photo{height:32vw}.caption h2{font-size:20px}}
+@media(max-width:650px){main{width:calc(100% - 30px)}.masthead{display:block;padding:22px 0 20px}.brand{gap:8px}h1{font-size:clamp(36px,8vw,52px)}.logo{width:39px}.about{font-size:13px;top:15px}.statement{font-size:19px;max-width:310px;margin:15px 0 0 0}.filters{gap:18px;min-height:56px}.filter{font-size:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:25px;padding-top:18px;padding-bottom:30px;align-items:start}.gallery .project,.gallery.filtered .project{grid-column:span 1!important}.photo{height:auto;aspect-ratio:4/5}.paired .photo{display:block;overflow:hidden}.paired .photo img{height:100%;width:100%}.paired .study-photo,.paired .secondary-alternate{display:none!important}.paired .photo .primary-alternate{inset:0;width:100%;height:100%}.caption{padding-top:7px}.caption h2{font-size:17px}.caption p{font-size:12px;margin-top:4px}.caption .year,.caption .arrow{display:none}footer{padding:20px 0;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body.is-project .masthead{padding:21px 0 19px;grid-template-columns:1fr auto;min-height:0}
+body.is-project .masthead h1{font-size:clamp(32px,3.05vw,45px);letter-spacing:-.06em}
+body.is-project .masthead .logo{width:50px}
+body.is-project .masthead .statement{display:none}
+body.is-project .masthead .about{position:static;align-self:center}
+body.is-project .gallery{display:none}
+.project-view{padding-top:31px;padding-bottom:18px}
+.project-spread{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,80px);align-items:start;min-height:65vh}
+.project-copy{padding:22px 0 0;max-width:490px}
+#project-heading{font:700 clamp(42px,4.9vw,74px)/.95 "Space Grotesk",Arial,sans-serif;letter-spacing:-.06em;margin:0 0 14px;color:var(--black);outline:none}
+.project-meta{font-family:DM Sans,Arial,sans-serif;color:var(--blue);font-size:15px;letter-spacing:.01em;margin:0 0 29px}
+.project-text{font:400 clamp(16px,1.28vw,19px)/1.58 DM Sans,Arial,sans-serif;letter-spacing:-.012em}
+.project-text p{margin:0 0 1em}
+.project-text a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.project-text .opening{font:italic 400 24px/1.25 Fraunces,Georgia,serif;margin-bottom:.8em}
+.project-specs{display:grid;grid-template-columns:max-content 1fr;gap:9px 18px;font:400 13px/1.35 DM Sans,Arial,sans-serif;margin:27px 0 0;max-width:100%}
+.project-specs dt{color:var(--muted)}.project-specs dd{margin:0}
+.full-project{color:var(--blue);display:inline-block;font-size:13px;margin-top:20px}
+.full-project:hover{text-decoration:underline;text-underline-offset:3px}
+.project-figure{margin:0;min-width:0}
+.project-stage{display:flex;justify-content:center;align-items:center;height:clamp(350px,64vh,720px);position:relative}
+.project-hero{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.project-controls{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;display:flex;gap:18px;justify-content:space-between;align-items:center;font:400 13px/1.3 DM Sans,Arial,sans-serif;color:var(--muted);min-height:47px}
+.slide-navigation{display:flex;gap:16px;align-items:center;white-space:nowrap}
+.slide-navigation button{background:transparent;border:none;padding:8px;cursor:pointer;color:var(--blue)}
+.photo-arrow{display:inline-block;color:var(--blue);width:25px;flex-shrink:0;vertical-align:middle}
+.photo-arrow svg{display:block;width:100%;height:auto;fill:currentColor}
+.photo-arrow.backward{transform:rotate(180deg)}
+.slide-count{color:var(--black);font-variant-numeric:tabular-nums}
+.project-pagination{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:25px 0 18px;margin-top:24px;border-top:1px solid var(--line)}
+.project-pagination a{display:flex;align-items:center;gap:12px;font:400 clamp(16px,1.7vw,23px)/1.15 "Space Grotesk",Arial,sans-serif;color:var(--blue)}
+.project-pagination a:hover span:not(.photo-arrow){text-decoration:underline;text-underline-offset:4px}
+.flight{position:fixed;display:block;max-width:none!important;max-height:none!important;z-index:10000;pointer-events:none;object-fit:cover;margin:0!important}
+.entering .project-copy,.entering .project-controls,.entering .project-pagination{animation:project-enter .42s .12s both}
+@keyframes project-enter{0%{opacity:0}100%{opacity:1}}
+@media(max-width:900px){.project-spread{gap:28px;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr)}.project-copy{padding-top:14px}.project-stage{height:clamp(290px,57vh,560px)}}
+@media(max-width:650px){body.is-project .masthead{padding:18px 0 17px}body.is-project .masthead .logo{width:39px}body.is-project .masthead .about{margin:0;position:static;align-self:center}body.is-project .masthead h1{font-size:clamp(31px,7.6vw,42px)}.project-view{padding-top:20px}.project-spread{display:flex;flex-direction:column;gap:20px;min-height:0}.project-figure{order:-1;width:100%}.project-stage{height:auto;min-height:0;max-height:68vh}.project-hero{max-height:68vh;max-width:100%}.project-copy{max-width:100%;padding-top:0}.project-meta{margin-bottom:19px}.project-text{font-size:16px}.project-specs{font-size:12px;gap:7px 14px}.project-controls{font-size:12px}.slide-navigation{gap:8px}.slide-navigation button{padding:8px 4px}.project-pagination{margin-top:23px}.project-pagination a{max-width:47%;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.flight{display:none!important}.entering .project-copy,.entering .project-controls,.entering .project-pagination{animation:none!important}}
+
+/* Working Index: a single chronological index and a shared photographic plate, never two competing galleries. */
+.masthead{grid-template-columns:minmax(0,1fr) auto;padding:24px 0 22px;align-items:center}
+.masthead h1{font-size:clamp(36px,3.25vw,50px);letter-spacing:-.064em}
+.masthead .logo{width:clamp(45px,4.2vw,61px)}
+.masthead .brand{gap:13px}
+.masthead .statement{display:none}
+.masthead .about{position:static;align-self:center;font-size:16px}
+.working-index{display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:clamp(25px,3.2vw,54px);min-height:calc(100dvh - 148px);padding:27px 0 35px;align-items:start}
+.desktop-index{min-width:0;padding:0 4px 15px 0}
+.index-heading{font:400 12px/1.3 DM Sans,Arial,sans-serif;color:var(--blue);margin:0 0 19px;letter-spacing:.035em;text-transform:uppercase}
+.index-rows{display:flex;flex-direction:column}
+.index-row{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,102px) 25px;gap:9px;align-items:center;padding:8px 0;min-height:39px;min-width:0;color:var(--black)}
+.index-row.year-start:not(:first-child){margin-top:12px}
+.row-year{font:400 12px/1 DM Sans,Arial,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.row-name{font:400 clamp(20px,2.25vw,34px)/1.03 Fraunces,Georgia,serif;letter-spacing:-.045em;min-width:0}
+.row-descriptor{font:400 11px/1.15 DM Sans,Arial,sans-serif;color:var(--muted);text-align:right;white-space:normal}
+.row-arrow{width:23px;color:var(--blue);clip-path:inset(0 100% 0 0);transition:clip-path .325s steps(5,end)}
+.row-arrow svg,.plate-arrow svg{width:100%;height:auto;fill:currentColor;display:block}
+.index-row.selected .row-name,.index-row:focus-visible .row-name{color:var(--blue)}
+.index-row.selected .ink,.index-row.selected .row-arrow,.index-row:focus-visible .ink,.index-row:focus-visible .row-arrow{clip-path:inset(0)}
+.index-row .ink{height:5px;bottom:-4px}
+.index-plate{position:sticky;top:24px;min-width:0;padding:0 0 36px 29px;border-left:1px solid var(--line)}
+.plate-statement{font:italic 400 clamp(23px,2.4vw,36px)/1.17 Fraunces,Georgia,serif;letter-spacing:-.032em;margin:0 0 28px;max-width:820px}
+.plate-images{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:center}
+.plate-images figure{margin:0;min-width:0}
+.preview-link{display:block}
+.preview-frame{display:flex;align-items:center;justify-content:center;height:clamp(290px,51vh,560px);min-width:0}
+.preview-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.secondary-preview{align-self:center;padding-top:13px}
+.secondary-preview .preview-frame{height:auto;min-height:100px;max-height:38vh;align-items:center}
+.secondary-preview .preview-image{max-height:38vh}
+.plate-images figcaption{margin-top:10px;font:400 13px/1.35 DM Sans,Arial,sans-serif;color:var(--muted)}
+#preview-title{color:var(--black);font:700 17px/1.2 "Space Grotesk",Arial,sans-serif}
+#preview-title span{font:400 12px DM Sans,Arial,sans-serif;color:var(--muted)}
+.preview-change{animation:preview-reveal .26s steps(4,end)}
+@keyframes preview-reveal{0%{opacity:.15}100%{opacity:1}}
+.plate-enter{display:block;width:37px;margin:23px 0 0 auto;padding:5px 0;color:var(--blue)}
+.plate-enter .plate-arrow{display:block;width:100%}
+.plate-enter:hover .plate-arrow,.plate-enter:focus-visible .plate-arrow{transform:translateX(3px);transition:transform .2s steps(3,end)}
+/* Mobile remains photographic and does not depend on hovering. */
+#home-gallery{display:none}
+body.is-project .project-view:not([hidden]){display:grid;grid-template-columns:minmax(176px,.43fr) minmax(0,1.97fr);gap:26px}
+.compact-index{position:sticky;top:24px;border-right:1px solid var(--line);padding-right:18px;min-width:0;align-self:start}
+.compact-index .index-heading{margin-bottom:16px;font-size:11px}
+.compact-index .index-row{grid-template-columns:29px minmax(0,1fr) 14px;gap:6px;padding:7px 0;min-height:30px}
+.compact-index .index-row.year-start:not(:first-child){margin-top:11px}
+.compact-index .row-name{font-size:clamp(14px,1.38vw,20px);line-height:1.05}
+.compact-index .row-year{font-size:10px}
+.compact-index .row-descriptor{display:none}
+.compact-index .row-arrow{width:14px}
+.compact-index .index-row .ink{height:4px;bottom:-3px}
+.project-content{min-width:0}
+.project-spread{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px)}
+.project-copy{padding-top:3px}
+#project-heading{font-size:clamp(38px,4.2vw,64px)}
+.project-stage{height:clamp(330px,60vh,670px)}
+/* A little more vertical rhythm before the first chronological group on shorter desktop layouts. */
+@media(max-height:780px) and (min-width:981px){.index-row{padding:6px 0;min-height:33px}.index-row.year-start:not(:first-child){margin-top:10px}.working-index{padding-top:21px}.index-heading{margin-bottom:12px}.plate-statement{margin-bottom:22px}}
+@media(max-width:1250px) and (min-width:981px){.working-index{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:24px}.index-plate{padding-left:22px}.index-row{grid-template-columns:33px minmax(0,1fr) 83px 20px;gap:7px}.row-name{font-size:clamp(20px,2.18vw,27px)}.row-descriptor{font-size:10px}.row-arrow{width:19px}.plate-images{gap:15px}.project-view{gap:22px}.compact-index{padding-right:12px}.compact-index .row-name{font-size:15px}}
+@media(max-width:980px) and (min-width:801px) and (hover:hover){.working-index{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px}.index-plate{padding-left:18px}.index-row{grid-template-columns:30px minmax(0,1fr) 17px;gap:6px}.row-descriptor{display:none}.row-name{font-size:24px}.row-arrow{width:16px}.plate-images{grid-template-columns:1fr;gap:13px}.main-preview .preview-frame{height:51vh}.secondary-preview{display:none}.plate-statement{font-size:24px}.plate-enter{margin-top:10px}}
+@media(max-width:1100px){body.is-project .project-view:not([hidden]){display:block}.compact-index{display:none}.project-spread{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+@media(max-width:800px),(hover:none){.working-index{display:none!important}#home-gallery:not([hidden]){display:grid}.masthead{display:block;padding:21px 0 19px}.masthead .about{position:absolute;right:0;top:15px;font-size:14px}.masthead h1{font-size:clamp(36px,8vw,52px)}.masthead .logo{width:39px}.masthead .brand{gap:8px}.masthead .statement{display:block;margin:14px 0 0;font-size:20px;max-width:340px}.compact-index{display:none}body.is-project .masthead{display:grid;grid-template-columns:1fr auto}body.is-project .masthead .statement{display:none}body.is-project .masthead .about{position:static}body.is-project .project-view:not([hidden]){display:block}}
+@media(max-width:650px){.project-spread{display:flex;flex-direction:column}.project-content{width:100%}.project-stage{height:auto;min-height:0}}
+@media(prefers-reduced-motion:reduce){.preview-change{animation:none!important}}
+
+@media(min-width:651px) and (max-width:800px),(min-width:651px) and (hover:none){#home-gallery:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-top:22px}#home-gallery .project{grid-column:span 1!important}#home-gallery .photo{height:auto;aspect-ratio:4/5}#home-gallery .photo img{width:100%;height:100%;object-fit:cover}#home-gallery .paired .photo{display:block}#home-gallery .paired .study-photo,#home-gallery .paired .secondary-alternate{display:none}#home-gallery .paired .photo .primary-alternate{inset:0;width:100%;height:100%}#home-gallery .caption .year{display:none}}
+
+/* The introductory composition gives way to a single project only when the index is engaged. */
+.resting-plate,.focused-plate{min-width:0}
+.rest-collage{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,.83fr) minmax(0,1.39fr);gap:clamp(12px,1.4vw,20px);align-items:start}
+.rest-photo{display:block;min-width:0}
+.rest-frame{overflow:hidden;position:relative}
+.rest-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.rest-horse .rest-frame{aspect-ratio:4/5}
+.rest-ec .rest-frame{aspect-ratio:1.12;}.rest-ec .rest-frame img{object-position:50% 82%}
+.rest-middle{padding-top:clamp(14px,3.3vw,48px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(15px,2.1vw,31px);min-width:0}
+.rest-fossil .rest-frame{aspect-ratio:3/2}
+.rest-ash{width:57%;align-self:flex-end;margin-right:6%}.rest-ash .rest-frame{aspect-ratio:4/5}
+.rest-caption{display:block;margin-top:7px;font:700 clamp(12px,1.08vw,16px)/1.2 "Space Grotesk",Arial,sans-serif;color:var(--black)}
+.rest-photo:hover .rest-caption,.rest-photo:focus-visible .rest-caption{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.focused-plate{padding-top:5px}
+.focused-plate .main-preview .preview-frame{height:clamp(320px,60vh,630px)}
+.focused-plate .secondary-preview{padding-top:0}
+.focused-plate .plate-enter{margin-top:25px}
+.resting-plate.reenter{animation:preview-reveal .26s steps(4,end)}
+@media(max-width:980px) and (min-width:801px) and (hover:hover){.rest-collage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}.rest-ec{grid-column:1/-1;width:80%;margin-left:auto}.rest-middle{padding-top:14px;gap:12px}.rest-ash{width:43%;margin:0}.rest-caption{font-size:12px}.focused-plate .main-preview .preview-frame{height:57vh}}
+@media(prefers-reduced-motion:reduce){.resting-plate.reenter{animation:none!important}}
+
+/* Open Studio masthead: mark sits above the name; the positioning of the statement is stable. */
+body:not(.is-project) .masthead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.72fr);grid-template-rows:auto 1fr;gap:0 28px;padding:20px 0 22px;align-items:end;position:relative}
+body:not(.is-project) .masthead .brand{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+body:not(.is-project) .masthead .brand .logo{width:clamp(46px,4.3vw,61px)}
+body:not(.is-project) .masthead h1{font-size:clamp(55px,6.6vw,101px);line-height:.92;letter-spacing:-.071em}
+body:not(.is-project) .masthead .about{grid-column:2;grid-row:1;justify-self:end;align-self:start;position:static;font-size:15px}
+body:not(.is-project) .masthead .statement{display:block;grid-row:2;grid-column:2;align-self:end;justify-self:end;font:italic 400 clamp(18px,1.64vw,24px)/1.24 Fraunces,Georgia,serif;max-width:400px;margin:0 0 3px;padding:0;letter-spacing:-.026em}
+.working-index{min-height:calc(100dvh - 212px);padding-top:23px}
+.index-row{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:39px;padding:7px 0}
+.row-name{font-size:clamp(24px,2.5vw,37px)}
+.row-year{font-size:12px;align-self:center}
+.desktop-index{padding-top:3px}
+.index-plate{padding-top:0}
+.rest-collage{padding-top:8px}
+.focused-plate{padding-top:0}
+#home-gallery .caption p{display:none}
+/* Open Studio project page: a wide editorial spread with simultaneous photographs. */
+body.is-project .masthead{display:flex;justify-content:space-between;align-items:center;padding:16px 0 17px;gap:20px}
+body.is-project .masthead .brand{flex-direction:row;gap:12px;align-items:center}
+body.is-project .masthead .brand h1{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.04em;line-height:1}
+body.is-project .masthead .brand .logo{width:43px}
+body.is-project .masthead .statement{display:none}
+body.is-project .project-view:not([hidden]){display:block;padding:0 0 38px}
+.project-titlebar{display:flex;justify-content:space-between;align-items:baseline;gap:18px;border-bottom:1.5px solid var(--blue);padding:18px 0 19px}
+#project-heading{font:700 clamp(49px,5.7vw,88px)/.98 "Space Grotesk",Arial,sans-serif;letter-spacing:-.052em;color:var(--blue);margin:0}
+.project-titlebar .project-meta{color:var(--black);font:400 14px/1.2 DM Sans,Arial,sans-serif;margin:0;white-space:nowrap}
+.editorial-spread{display:grid;grid-template-columns:minmax(0,2.36fr) minmax(0,1fr);column-gap:clamp(20px,2.3vw,37px);align-items:start;padding-top:18px}
+.project-photos{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:17px;align-items:start;min-width:0}
+.spread-figure{margin:0;min-width:0}.spread-frame{display:block;padding:0;border:0;background:none;width:100%;cursor:zoom-in;text-align:left}
+.spread-image{display:block;width:100%;height:auto;object-fit:contain}
+.spread-caption{margin-top:7px;color:var(--muted);font:400 13px/1.3 DM Sans,Arial,sans-serif}
+.project-photos:not(.landscape):not(.series) .spread-figure:first-child{grid-column:1;grid-row:1/span 3}
+.project-photos:not(.landscape):not(.series) .spread-figure:nth-child(2){grid-column:2;grid-row:1}
+.project-photos:not(.landscape):not(.series) .spread-figure:nth-child(n+3){grid-column:2;width:64%}
+.project-photos.landscape .spread-figure:first-child{grid-column:1/-1}
+.project-photos.landscape .spread-figure:first-child .spread-image{width:auto;max-width:100%;max-height:57vh}
+.project-photos.series .spread-figure:nth-child(2n){padding-top:35px}
+.project-copy{padding:0;max-width:none;min-width:0}
+.project-copy .project-text{font:400 clamp(15px,1.23vw,18px)/1.47 DM Sans,Arial,sans-serif;letter-spacing:-.008em}
+.project-copy .project-text .opening{font:italic 400 clamp(24px,2.45vw,36px)/1.12 Fraunces,Georgia,serif;color:var(--blue);letter-spacing:-.03em;margin:0 0 17px}
+.project-specs{border-top:1px solid var(--blue);padding-top:13px;gap:8px 13px;margin-top:22px;font-size:13px}
+.project-specs dt{color:var(--blue);font-weight:700}
+.project-specs dd{overflow-wrap:anywhere}
+.project-copy .project-pagination{margin-top:24px;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px 12px;align-items:flex-start}
+.project-copy .project-pagination a{font:700 15px/1.3 "Space Grotesk",Arial,sans-serif}
+.project-copy .project-pagination .next-work{margin-left:auto;text-align:right}
+.project-copy .project-pagination .photo-arrow{width:21px}
+.photo-dialog{background:var(--paper);border:0;max-width:min(95vw,1200px);max-height:95vh;padding:17px 20px 19px;color:var(--black)}
+.photo-dialog::backdrop{background:rgba(35,35,31,.85)}
+.dialog-top{text-align:right;margin-bottom:10px}
+.photo-dialog button{cursor:pointer;border:0;background:transparent;color:var(--blue);font:400 15px "Space Grotesk",Arial,sans-serif;padding:8px}
+.dialog-image{display:block;max-height:77vh;max-width:100%;width:auto;height:auto;margin:auto}
+.dialog-controls{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:10px}
+.dialog-caption{font:400 14px DM Sans,Arial,sans-serif}
+@media(max-height:800px) and (min-width:981px){.index-row{min-height:32px;padding:5px 0}.row-name{font-size:clamp(24px,2.3vw,34px)}.index-row.year-start:not(:first-child){margin-top:10px}}
+@media(max-width:1100px){.editorial-spread{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:20px}.project-specs{font-size:12px}}
+@media(max-width:980px) and (min-width:801px) and (hover:hover){.index-row{grid-template-columns:30px minmax(0,1fr) 19px;gap:8px}.row-name{font-size:26px}.row-arrow{width:17px}.project-titlebar{padding:15px 0}.editorial-spread{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(max-width:800px),(hover:none){body:not(.is-project) .masthead{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:12px;padding:18px 0 20px}body:not(.is-project) .masthead .brand{grid-column:1;grid-row:1;gap:8px}body:not(.is-project) .masthead .brand .logo{width:40px}body:not(.is-project) .masthead h1{font-size:clamp(43px,9.2vw,62px)}body:not(.is-project) .masthead .statement{grid-column:1/-1;grid-row:2;justify-self:start;max-width:370px;font-size:20px;margin:0}body:not(.is-project) .masthead .about{grid-row:1;grid-column:2;align-self:start;padding-top:3px}#home-gallery .caption p{display:none}.editorial-spread{display:flex;flex-direction:column;gap:26px}.project-photos{width:100%}.project-copy{max-width:640px;width:100%}.project-titlebar h2{font-size:clamp(36px,7.5vw,62px)}.project-titlebar .project-meta{font-size:13px}.project-copy .project-text{font-size:16px}.project-copy .project-pagination{margin-top:22px}}
+@media(max-width:510px){body:not(.is-project) .masthead h1{font-size:clamp(39px,8.9vw,49px)}.project-photos{display:flex;flex-direction:column;gap:20px}.project-photos .spread-figure{width:100%!important;padding:0!important}.project-photos.landscape .spread-figure:first-child .spread-image{width:100%;max-height:none}.spread-caption{font-size:12px}.photo-dialog{padding:10px;max-width:97vw}.dialog-caption{font-size:12px}}
+
+/* One continuous gallery. The index sticks while the photographic arrangement scrolls naturally. */
+body:not(.is-project) .masthead .brand{flex-direction:row;align-items:center;gap:15px}
+body:not(.is-project) .masthead .brand .logo{width:clamp(46px,4.3vw,64px);flex:0 0 auto}
+body:not(.is-project) .masthead h1{font-size:clamp(52px,6.17vw,94px)}
+body:not(.is-project) .masthead{grid-template-rows:auto 1fr;align-items:end;min-height:108px}
+body:not(.is-project) .masthead .statement{margin-bottom:0}
+.desktop-index{position:sticky;top:24px;align-self:start;padding-bottom:22px}
+.index-plate{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr);align-self:stretch;align-items:start}
+.resting-plate,.focused-plate{grid-area:1/1;min-width:0;align-self:start}
+.focused-plate{position:sticky;top:24px;z-index:1}
+.index-plate.preview-active .resting-plate{visibility:hidden;pointer-events:none}
+.rest-continuation{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(28px,4vw,58px);align-items:start;margin-top:clamp(32px,5vw,72px);padding:0 0 12px}
+.rest-tools{grid-column:1/span 4}.rest-tools .rest-frame{aspect-ratio:4/5}
+.rest-mentor{grid-column:6/span 7;margin-top:clamp(22px,4vw,55px)}.rest-mentor .rest-frame{aspect-ratio:5/4}.rest-mentor .rest-frame img{object-position:50% 45%}
+.rest-ark{grid-column:1/span 7;margin-top:9px}.rest-ark .rest-frame{aspect-ratio:5/3}
+.rest-rocking{grid-column:8/span 5;margin-top:clamp(16px,4.4vw,62px)}.rest-rocking .rest-frame{aspect-ratio:4/5}.rest-rocking .rest-frame img{object-position:50% 65%}
+.rest-birch{grid-column:1/span 3;margin-top:clamp(10px,2.3vw,32px)}.rest-birch .rest-frame{aspect-ratio:4/5}
+.rest-vessel{grid-column:4/span 6}.rest-vessel .rest-frame{aspect-ratio:4/3}
+.rest-burst{grid-column:10/span 3;margin-top:clamp(26px,5vw,72px)}.rest-burst .rest-frame{aspect-ratio:4/5}
+.rest-continuation .rest-photo:hover .rest-caption,.rest-continuation .rest-photo:focus-visible .rest-caption{color:var(--blue)}
+/* A small photographed successor accompanies the next-project link. */
+.project-copy .project-pagination{display:flex;flex-direction:column;align-items:stretch;gap:17px;border-top:1px solid var(--blue);padding-top:17px}
+.project-copy .project-pagination .next-work{order:0;display:grid;grid-template-columns:76px minmax(0,1fr) 25px;gap:13px;align-items:center;text-align:left;margin:0;max-width:100%;width:100%}
+.next-thumbnail{display:block;width:76px;height:76px;object-fit:cover}
+.next-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.next-label{font:400 11px/1.1 DM Sans,Arial,sans-serif;color:var(--muted);letter-spacing:.03em}
+.next-copy .pagination-title{font:400 clamp(19px,1.78vw,27px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.025em;color:var(--blue)}
+.project-copy .project-pagination .previous-work{order:1;font:400 13px/1.2 DM Sans,Arial,sans-serif;max-width:100%;align-self:flex-start}
+.project-copy .project-pagination .previous-work .photo-arrow{width:17px}
+.project-copy .project-pagination .next-work:hover .next-label{text-decoration:none}.project-copy .project-pagination .next-work:hover .pagination-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media(max-width:1100px){.project-copy .project-pagination .next-work{grid-template-columns:60px minmax(0,1fr) 20px;gap:9px}.next-thumbnail{width:60px;height:60px}}
+@media(max-width:980px) and (min-width:801px) and (hover:hover){.rest-continuation{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 14px}.rest-continuation .rest-photo{grid-column:span 1!important;margin:0}.rest-continuation .rest-mentor,.rest-continuation .rest-vessel{margin-top:30px}.rest-continuation .rest-burst{width:72%;grid-column:2!important}}
+@media(max-width:800px),(hover:none){body:not(.is-project) .masthead{min-height:0}body:not(.is-project) .masthead .brand{gap:8px;align-items:center}body:not(.is-project) .masthead .brand .logo{width:37px}body:not(.is-project) .masthead .brand h1{font-size:clamp(36px,8.5vw,57px)}.desktop-index{position:static}}
+@media(max-width:510px){body:not(.is-project) .masthead .brand .logo{width:33px}body:not(.is-project) .masthead .brand h1{font-size:clamp(30px,7.65vw,43px)}.project-copy .project-pagination .next-work{grid-template-columns:70px minmax(0,1fr) 25px}.next-thumbnail{width:70px;height:70px}}
+
+body:not(.is-project) .masthead .brand{flex-direction:column;align-items:flex-start;gap:10px}
+body:not(.is-project) .masthead .brand .logo{flex:none}
+@media(max-width:800px){body:not(.is-project) .masthead .brand{gap:7px}}
+@media(min-width:801px) and (hover:hover){
+.editorial-spread{grid-template-columns:minmax(0,1fr) minmax(0,2.36fr)}
+.editorial-spread .project-copy{grid-column:1;grid-row:1}
+.editorial-spread .project-photos{grid-column:2;grid-row:1}
+}
+@media(min-width:801px) and (max-width:1100px) and (hover:hover){.editorial-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}}
+html.pointer-mode :is(a,button):focus{outline:none}
+html:not(.pointer-mode) .index-row:focus-visible{outline:none;box-shadow:inset 3px 0 var(--blue);padding-left:7px}
+@media(forced-colors:active){html:not(.pointer-mode) .index-row:focus-visible{outline:2px solid Highlight}}
+
+.jump{display:none}
+body.is-project .masthead{position:sticky;top:0;background:var(--paper);z-index:30}
+.is-project .jump{display:block;margin-left:auto}
+#jump-toggle{background:none;border:none;padding:9px 0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+#jump-toggle:hover,#jump-toggle[aria-expanded=true]{color:var(--blue)}
+#jump-toggle:is(:hover,:focus-visible,[aria-expanded=true]) .ink,.jump-panel a:hover .ink,.jump-panel a:hover .row-arrow{clip-path:inset(0)}
+.jump-panel{position:absolute;right:0;top:100%;width:min(440px,100%);background:var(--paper);border-block:1.5px solid var(--blue);padding:14px 20px 20px;box-shadow:0 14px 24px #23231f14;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;animation:unfold .26s steps(5,end)}
+@keyframes unfold{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+.jump-panel .index-row{grid-template-columns:36px 1fr 22px;min-height:41px;padding:8px 0;gap:10px}
+.jump-panel .row-name{font-size:clamp(21px,2vw,26px)}
+.jump-panel .index-row:hover .row-name{color:var(--blue)}
+@media(max-width:650px){body.is-project .masthead{gap:12px;font-size:14px}body.is-project .masthead .brand h1{font-size:clamp(17px,4.8vw,24px)}body.is-project .masthead .brand{gap:6px}body.is-project .masthead .brand .logo{width:30px}body.is-project .masthead .about{margin:0;font-size:14px}.jump-panel{padding:10px 8px 14px}.jump-panel .index-row{min-height:44px}}
+@media(max-width:360px){body.is-project .masthead .brand h1{display:none}}
+@media(prefers-reduced-motion:reduce){.jump-panel{animation:none}}
+:root{--sans:'DM Sans',Arial,sans-serif;--bg:#f4f2e9;--ink:#23231f;--gray:#65655e;--cap:#53534c;--rule:#cac9bd;--blue:#263ea1;--dt:0px;--gg:0px}
+body{line-height:normal}
+#grid.about{position:static;display:grid;grid-template-columns:1fr 1.5fr;margin:26px 0;gap:20px}
+#grid.about h2,#grid.about dt,#grid.about time,#special .hd,#special .doc,#special .hm-index button,#special .maker[aria-pressed=true]{color:var(--blue)}
+#grid.about .intro{text-align:left;margin:0}
+#grid.about footer{border:0}
+#special .tt{display:none}
+#special .body p{font-size:clamp(16px,1.24vw,19px);line-height:1.52}
+#special .hd{font:italic 400 clamp(27px,2.6vw,42px)/1.14 Fraunces,Georgia,serif}
+#special .project-pagination{margin-top:36px;display:grid;gap:20px}
+#special .next-work{display:grid;grid-template-columns:70px 1fr 24px}
+#special .next-thumbnail{width:66px;height:66px}
+#special .previous-work{font-size:15px}
+#special #grid.proj{margin-top:22px}
+@media(min-width:861px){
+#special #grid.proj{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+#special #grid.hm-project{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+#special #grid.proj .imgs{top:90px;height:calc(100dvh - 122px)}
+#special .flow.roomy .tt+.mscene+.blk{padding-top:0}
+}
+@media(max-width:860px){#special #grid.proj{display:block}#special #grid.proj .txt{padding:0}}
+@media(max-width:660px){#grid.about{display:flex;flex-direction:column;align-items:stretch;gap:0}}
+.project-photos .motion-study{grid-column:1/-1}
+.motion-study video{width:100%;max-height:75vh}
+.supplement{display:grid;grid-template-columns:1fr 1.7fr;gap:5vw;border-top:1px solid var(--blue);padding:32px 0;margin-top:36px;align-items:center}
+.supplement img{width:100%}
+.supplement .book{width:min(100%,53vh);height:auto;aspect-ratio:612/792}
+.supplement .bc{margin:20px auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.supplement .bc a{color:var(--blue)}
+@media(max-width:650px){.supplement{grid-template-columns:1fr}.supplement>div{width:42%}}
+@media(min-width:511px){
+[data-work=tool-shelf] .project-photos .spread-figure:nth-child(n+2){width:85%;grid-column:2}
+[data-work=horse-altar] .project-photos .spread-figure:nth-child(4){width:100%;grid-column:1/-1}
+[data-work=ash-light] .project-photos .spread-figure:nth-child(4){width:100%;grid-column:1/-1}
+[data-work=ark] .project-photos .spread-figure:nth-child(2){grid-column:1/-1;width:75%;justify-self:end}
+[data-work=burst] .project-photos .spread-figure:nth-child(4){width:100%;grid-column:1/-1}
+}
+#special .flow.multi{padding-bottom:6vh}
+#special .project-pagination a{color:var(--blue)}
+#special .thesis .hm-study{scroll-margin-top:100px}
+#special .scene:not(.on){visibility:hidden}
+#special .scene.on{visibility:visible}
+#special .project-pagination .next-copy{min-width:0}
+.supplement{isolation:isolate}
+#project-heading{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){#project-heading{font-size:clamp(32px,8vw,48px)}.project-titlebar{flex-wrap:wrap;gap:7px}.project-meta{font-size:12px}}
+</style>
+<script src="mark.js?v=5"></script><script src="data.js"></script></head>
+<body><main id="app">
+<header class="masthead"><a class="brand" href="#" aria-label="Return to selected work"><span class="logo"><svg aria-hidden="true" viewBox="0 0 1100 500"><path d="M1030 178l-6-8-4-2-20 0-8-8-14-6-8-8-6-14-8-10 0-16-4-6-7-6-11-6-12-10-16-6-20-15-20-4-29-10-9-7-14-5-23-4-19 3-12-6-16 2-12-4-17 2-37-4-76 2-14 5-16-1-12 4-10 2-22-3-13 0-22 9-23 0-14-2-16 8-14 2-10 3-12-3-8 1-20 7-18 4-32 18-26 4-20 10-16 2-12 5-12 9-17 6-15 10-14 3-10 11-16 8-22 15-10 11-12 1-25 21-9 10-23 40-9 9-10 23-1 10 1 14 0 20 1 22 5 14-2 14 14 24 8 9 26 21 31 18 9 2 16 0 22 6 16 6 14 4 20 10 24 5 16-1 16 6 42 2 14-4 12 0 15 1 15 5 19-3 12 5 11-2 32 1 10-3 36 2 8-2 20 2 40-7 30 2 26-3 16-5 18 2 13-5 15 0 16-4 28-2 44-16 16-2 11-8 13-2 11-8 25-6 29-14 11-8 19-8 28-32 19-16 8-22-1-8-5-8-8-7-26-7-8 0-16 4-11 1-15 8-30 12-16 15-16 12-15 4-10 7-17 2-34 18-33 5-19 7-11-1-9 7-5 1-19 0-16 4-26-4-22 6-14 0-30-5-20 3-8-4-24-1-16-4-30-16-37-14-25-28-4-10 2-13 4-6 22-3 20-7 22 0 14-3 11 1 16 0 17-6 16-2 12-8 28-4 9 0 12 4 16 0 25-6 12 0 18-9 26-2 12-4 30-1 21 0 10-3 9-6 8-2 16 2 8-3 14-1 14-3 22 0 26-2 10-2 18 0 14-8 19 0 15-6 20-1 16-5 14 0 14-7 14-1 6-4 6-9zM698 128l2 8 0 9-10 18-3 23-11 14-10 6-12 2-8-3-7 0-20 5-21 8-8-1-9-3-9 0-6 1-14 9-10 0-10-3-10 1-23 6-10 5-29-3-17 4-14 7-19-3-11 4-14 8-11 4-2 8-6 10 2 14-7 6-23 8-30-2-14 4-12 0-38 8-19 6-9-2-3-4-6-28 2-6 7-4 10-3 12 0 14 3 14-6 17 4 20-10 14-1 9 2 8-1 34-12 4-12 10-10 2-10 10-17 20-23 6-14 5-5 26-22 23-11 27-18 11-4 13-6 19-4 14-8 26-4 13-6 10 0 10 4 14 1 29 13 28 19z"/></svg></span><h1>Eric Mosheim</h1></a><div class="jump"><button type="button" id="jump-toggle" aria-expanded="false" aria-controls="jump-panel"><span class="ink-label">Work index<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></button><nav class="jump-panel" id="jump-panel" hidden aria-label="Project index">
+    
+    <div class="index-rows"><a class="index-row year-start" href="#horse-altar" data-jump="horse-altar">
+        <span class="row-year">2026</span><span class="row-name"><span class="ink-label">Horse Altar<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#fossil-mount" data-jump="fossil-mount">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Fossil Mount<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#exquisite-corpse" data-jump="exquisite-corpse">
+        <span class="row-year">2025</span><span class="row-name"><span class="ink-label">Exquisite Corpse<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#tool-shelf" data-jump="tool-shelf">
+        <span class="row-year">2024</span><span class="row-name"><span class="ink-label">Tool Shelf<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#history-as-mentor" data-jump="history-as-mentor">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">History as Mentor<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#ash-light" data-jump="ash-light">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Ash Light<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#ark" data-jump="ark">
+        <span class="row-year">2023</span><span class="row-name"><span class="ink-label">Ark<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#rocking-stool" data-jump="rocking-stool">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Rocking Stool<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#birch-table" data-jump="birch-table">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Birch Table<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#vessel-chair" data-jump="vessel-chair">
+        <span class="row-year">2022</span><span class="row-name"><span class="ink-label">Vessel Chair<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#burst" data-jump="burst">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Burst<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a></div>
+  </nav></div><a class="about" href="#about"><span class="ink-label">About<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></a><p class="statement">Eric Mosheim’s work explores the relationships between people, objects, and the worlds they inhabit.</p></header>
+
+
+<section id="working-index" class="working-index" aria-label="Selected work">
+  <nav class="desktop-index" aria-label="Project index">
+    
+    <div class="index-rows"><a class="index-row year-start" href="#horse-altar" data-preview="horse-altar">
+        <span class="row-year">2026</span><span class="row-name"><span class="ink-label">Horse Altar<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#fossil-mount" data-preview="fossil-mount">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Fossil Mount<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#exquisite-corpse" data-preview="exquisite-corpse">
+        <span class="row-year">2025</span><span class="row-name"><span class="ink-label">Exquisite Corpse<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#tool-shelf" data-preview="tool-shelf">
+        <span class="row-year">2024</span><span class="row-name"><span class="ink-label">Tool Shelf<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#history-as-mentor" data-preview="history-as-mentor">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">History as Mentor<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#ash-light" data-preview="ash-light">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Ash Light<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#ark" data-preview="ark">
+        <span class="row-year">2023</span><span class="row-name"><span class="ink-label">Ark<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#rocking-stool" data-preview="rocking-stool">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Rocking Stool<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#birch-table" data-preview="birch-table">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Birch Table<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row year-start" href="#vessel-chair" data-preview="vessel-chair">
+        <span class="row-year">2022</span><span class="row-name"><span class="ink-label">Vessel Chair<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a><a class="index-row" href="#burst" data-preview="burst">
+        <span class="row-year"></span><span class="row-name"><span class="ink-label">Burst<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></span>
+        <span class="row-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a></div>
+  </nav>
+  <div class="index-plate">
+    <div class="resting-plate">
+    
+    <div class="rest-collage">
+      <a class="rest-photo rest-horse" data-rest="horse-altar" href="#horse-altar" aria-label="View Horse Altar"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Horse Altar</span></a>
+      <div class="rest-middle"><a class="rest-photo rest-fossil" data-rest="fossil-mount" href="#fossil-mount" aria-label="View Fossil Mount"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Fossil Mount</span></a><a class="rest-photo rest-ash" data-rest="ash-light" href="#ash-light" aria-label="View Ash Light"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Ash Light</span></a></div>
+      <a class="rest-photo rest-ec" data-rest="exquisite-corpse" href="#exquisite-corpse" aria-label="View Exquisite Corpse"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Exquisite Corpse</span></a>
+    </div><div class="rest-continuation"><a class="rest-photo rest-tools" data-rest="tool-shelf" href="#tool-shelf" aria-label="View Tool Shelf"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Tool Shelf</span></a><a class="rest-photo rest-mentor" data-rest="history-as-mentor" href="#history-as-mentor" aria-label="View History as Mentor"><div class="rest-frame"><img alt=""></div><span class="rest-caption">History as Mentor</span></a><a class="rest-photo rest-ark" data-rest="ark" href="#ark" aria-label="View Ark"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Ark</span></a><a class="rest-photo rest-rocking" data-rest="rocking-stool" href="#rocking-stool" aria-label="View Rocking Stool"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Rocking Stool</span></a><a class="rest-photo rest-birch" data-rest="birch-table" href="#birch-table" aria-label="View Birch Table"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Birch Table</span></a><a class="rest-photo rest-vessel" data-rest="vessel-chair" href="#vessel-chair" aria-label="View Vessel Chair"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Vessel Chair</span></a><a class="rest-photo rest-burst" data-rest="burst" href="#burst" aria-label="View Burst"><div class="rest-frame"><img alt=""></div><span class="rest-caption">Burst</span></a></div>
+  </div>
+  <div class="focused-plate" hidden>
+    <div class="plate-images">
+      <figure class="main-preview">
+        <a class="preview-link primary-link" href="#horse-altar" aria-label="View Horse Altar"><div class="preview-frame"><img id="preview-primary" class="preview-image" alt=""></div></a>
+        <figcaption id="preview-title">Horse Altar<span> · 2026</span></figcaption>
+      </figure>
+      <figure class="secondary-preview">
+        <a class="preview-link secondary-link" href="#horse-altar" aria-label="View Horse Altar"><div class="preview-frame"><img id="preview-secondary" class="preview-image" alt=""></div></a>
+        <figcaption id="preview-detail"></figcaption>
+      </figure>
+    </div>
+    <a class="plate-enter" href="#horse-altar" aria-label="View Horse Altar"><span class="plate-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a>
+  </div>
+  </div>
+</section>
+
+<section aria-label="Selected work" id="home-gallery" class="gallery"><article class="project has-alternate" data-category="Object" data-slug="horse-altar" style="grid-column:span 3"><a href="#horse-altar" aria-label="Horse Altar – view project"><div class="photo"><img class="main-photo" src="img/horse-altar-1.jpg" alt="Closed cabinet with carved horse portrait" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/horse-altar-3.jpg" alt="Open cabinet with collected horse-related objects" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Horse Altar<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Cultural artifact<span class="year"> · 2026</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Lighting" data-slug="fossil-mount" style="grid-column:span 4"><a href="#fossil-mount" aria-label="Fossil Mount – view project"><div class="photo"><img class="main-photo" src="img/coral-fossil-light-1.jpg" alt="Illuminated fossilized coral" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/coral-fossil-light-2.jpg" alt="Unlit mounted coral" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Fossil Mount<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Lighting<span class="year"> · 2026</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Curation" data-slug="exquisite-corpse" style="grid-column:span 5"><a href="#exquisite-corpse" aria-label="Exquisite Corpse – view project"><div class="photo"><img class="main-photo" src="img/exquisite-corpse-1.jpg" alt="The assembled stools" style="object-position:50% 82%"><img class="alternate-photo primary-alternate" src="img/ec/O04.webp" alt="Exhibition opening window with vinyl lettering" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Exquisite Corpse<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Curation<span class="year"> · 2025</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Furniture" data-slug="tool-shelf" style="grid-column:span 3"><a href="#tool-shelf" aria-label="Tool Shelf – view project"><div class="photo"><img class="main-photo" src="img/tool-shelf-1.jpg" alt="Tool shelf" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/tool-shelf-2.jpg" alt="Tool shelf detail" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Tool Shelf<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Furniture<span class="year"> · 2024</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project paired has-alternate" data-category="Object" data-slug="history-as-mentor" style="grid-column:span 6"><a href="#history-as-mentor" aria-label="History as Mentor – view project"><div class="photo"><img class="main-photo" src="img/thesis-acetate.jpg" alt="Study object from History as Mentor" style="object-position:50% 45%"><img class="study-photo" src="img/thesis-harmony-1.jpg" alt="Hammered musical study object" style="object-position:39% 25%"><img class="alternate-photo primary-alternate" src="img/thesis-simple-1.jpg" alt="Simple: a wedged joint study" style="object-position:50% 50%"><img class="alternate-photo secondary-alternate" src="img/thesis-organic-1.jpg" alt="Organic: the dish and adjustable ball joint in use" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">History as Mentor<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Design research<span class="year"> · 2024</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Lighting" data-slug="ash-light" style="grid-column:span 3"><a href="#ash-light" aria-label="Ash Light – view project"><div class="photo"><img class="main-photo" src="img/ash-light-1.jpg" alt="Lamp with light passing through bored ash" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/ash-light-3.jpg" alt="Close-up of light coming through the insect holes" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Ash Light<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Lighting<span class="year"> · 2024</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Object" data-slug="ark" style="grid-column:span 5"><a href="#ark" aria-label="Ark – view project"><div class="photo"><img class="main-photo" src="img/ark-1.jpg" alt="Ark" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/ark-2.jpg" alt="Individual objects from Ark" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Ark<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Object series<span class="year"> · 2023</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Furniture" data-slug="rocking-stool" style="grid-column:span 4"><a href="#rocking-stool" aria-label="Rocking Stool – view project"><div class="photo"><img class="main-photo" src="img/rocking-stool-1.jpg" alt="Steam-bent rocking stool" style="object-position:50% 68%"><img class="alternate-photo primary-alternate" src="img/rocking-stool-3.jpg" alt="The rocking stool in use" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Rocking Stool<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Furniture<span class="year"> · 2023</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Furniture" data-slug="birch-table" style="grid-column:span 3"><a href="#birch-table" aria-label="Birch Table – view project"><div class="photo"><img class="main-photo" src="img/birch-table-1.jpg" alt="Birch table" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/birch-table-3.jpg" alt="Birch table with hands resting on its top" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Birch Table<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Furniture<span class="year"> · 2023</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Furniture" data-slug="vessel-chair" style="grid-column:3 / span 5"><a href="#vessel-chair" aria-label="Vessel Chair – view project"><div class="photo"><img class="main-photo" src="img/vessel-chair-1.jpg" alt="Vessel chair" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/vessel-chair-2.jpg" alt="The vessel chair in use" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Vessel Chair<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Furniture<span class="year"> · 2022</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article><article class="project has-alternate" data-category="Lighting" data-slug="burst" style="grid-column:span 3"><a href="#burst" aria-label="Burst – view project"><div class="photo"><img class="main-photo" src="img/burst-2.jpg" alt="Burst lamp" style="object-position:50% 50%"><img class="alternate-photo primary-alternate" src="img/burst-1.jpg" alt="Alternate view of the lamp and its projected light" style="object-position:50% 50%"></div><div class="caption"><div><h2><span class="ink-label">Burst<span class="ink"><svg aria-hidden="true" viewBox="0 0 175 13" preserveAspectRatio="none"><path d="M0 6.4L3 5.1 12 4.8 22 4.9 35 4.1 43 4.5 57 4.3 74 4.9 85 4.3 98 4.4 114 4.8 125 4.1 137 4.5 148 4.2 160 4.8 171 4.6 175 5.8 174 7.5 163 8.1 153 7.9 138 8.5 126 8.0 111 8.4 99 7.9 86 8.6 71 8.2 59 8.5 45 7.9 33 8.5 20 8.0 9 8.6 2 7.8Z"/></svg></span></span></h2><p>Lighting<span class="year"> · 2022</span></p></div><span class="arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></div></a></article></section>
+
+
+<section id="project-view" class="project-view" aria-label="Project" hidden>
+  <div class="project-titlebar"><h2 id="project-heading" tabindex="-1"></h2><p class="project-meta"></p></div>
+  <div id="special"></div><div class="editorial-spread">
+    <div class="project-photos" aria-label="Project photographs"></div>
+    <div class="project-copy">
+      <div class="project-text"></div>
+      <dl class="project-specs"></dl>
+      <a class="full-project" href="#" target="_blank" rel="noopener">Full project documentation <span aria-hidden="true">↗</span></a>
+      <nav class="project-pagination" aria-label="Adjacent projects">
+<a class="next-work" href="#"><img class="next-thumbnail" alt=""><div class="next-copy"><span class="next-label">Next project</span><span class="pagination-title"></span></div><span class="photo-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></a>
+<a class="previous-work" href="#"><span class="photo-arrow backward"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span><span class="pagination-title"></span></a>
+</nav>
+    </div>
+  </div>
+  <dialog class="photo-dialog" aria-label="Enlarged project photograph">
+    <div class="dialog-top"><button type="button" class="dialog-close" aria-label="Close enlarged photograph">Close ×</button></div>
+    <img class="dialog-image" alt="">
+    <div class="dialog-controls"><button class="dialog-prev" type="button" aria-label="Previous photograph"><span class="photo-arrow backward"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></button><span class="dialog-caption"></span><button class="dialog-next" type="button" aria-label="Next photograph"><span class="photo-arrow"><svg aria-hidden="true" viewBox="0 0 42 24"><path d="M0 11l7-1 8 1 16-1-5-5-4-3 3-2 8 5 8 7-8 7-7 5-3-2 7-7-7 1-13-1-10 1z"/></svg></span></button></div>
+  </dialog>
+</section>
+
+
+<footer><a href="#" class="footer-brand" aria-label="Return to selected work"><span class="footer-mark"><svg aria-hidden="true" viewBox="0 0 1100 500"><path d="M1030 178l-6-8-4-2-20 0-8-8-14-6-8-8-6-14-8-10 0-16-4-6-7-6-11-6-12-10-16-6-20-15-20-4-29-10-9-7-14-5-23-4-19 3-12-6-16 2-12-4-17 2-37-4-76 2-14 5-16-1-12 4-10 2-22-3-13 0-22 9-23 0-14-2-16 8-14 2-10 3-12-3-8 1-20 7-18 4-32 18-26 4-20 10-16 2-12 5-12 9-17 6-15 10-14 3-10 11-16 8-22 15-10 11-12 1-25 21-9 10-23 40-9 9-10 23-1 10 1 14 0 20 1 22 5 14-2 14 14 24 8 9 26 21 31 18 9 2 16 0 22 6 16 6 14 4 20 10 24 5 16-1 16 6 42 2 14-4 12 0 15 1 15 5 19-3 12 5 11-2 32 1 10-3 36 2 8-2 20 2 40-7 30 2 26-3 16-5 18 2 13-5 15 0 16-4 28-2 44-16 16-2 11-8 13-2 11-8 25-6 29-14 11-8 19-8 28-32 19-16 8-22-1-8-5-8-8-7-26-7-8 0-16 4-11 1-15 8-30 12-16 15-16 12-15 4-10 7-17 2-34 18-33 5-19 7-11-1-9 7-5 1-19 0-16 4-26-4-22 6-14 0-30-5-20 3-8-4-24-1-16-4-30-16-37-14-25-28-4-10 2-13 4-6 22-3 20-7 22 0 14-3 11 1 16 0 17-6 16-2 12-8 28-4 9 0 12 4 16 0 25-6 12 0 18-9 26-2 12-4 30-1 21 0 10-3 9-6 8-2 16 2 8-3 14-1 14-3 22 0 26-2 10-2 18 0 14-8 19 0 15-6 20-1 16-5 14 0 14-7 14-1 6-4 6-9zM698 128l2 8 0 9-10 18-3 23-11 14-10 6-12 2-8-3-7 0-20 5-21 8-8-1-9-3-9 0-6 1-14 9-10 0-10-3-10 1-23 6-10 5-29-3-17 4-14 7-19-3-11 4-14 8-11 4-2 8-6 10 2 14-7 6-23 8-30-2-14 4-12 0-38 8-19 6-9-2-3-4-6-28 2-6 7-4 10-3 12 0 14 3 14-6 17 4 20-10 14-1 9 2 8-1 34-12 4-12 10-10 2-10 10-17 20-23 6-14 5-5 26-22 23-11 27-18 11-4 13-6 19-4 14-8 26-4 13-6 10 0 10 4 14 1 29 13 28 19z"/></svg></span>Eric Mosheim</a><a href="#about">About &amp; contact</a></footer>
+</main><dialog id="ecDoc" aria-label="Exquisite Corpse"><div id="stage" hidden></div><div id="hint" aria-live="polite" hidden></div><img id="sheet" hidden alt=""><button id="dismiss" type="button">Close ×</button></dialog>
+<div id="zoom" role="dialog" aria-label="Enlarged image" aria-modal="true"><img alt=""><button type="button" class="close-zoom">Close ×</button><button class="zn zp" aria-label="Previous image">&#8592;</button><button class="zn zx" aria-label="Next image">&#8594;</button><div class="zc"></div></div>
+<script>var DATA = window.SITE_DATA;
 var ecItem=DATA.items.find(function(x){return x.slug==='exquisite-corpse'}),legs=ecItem&&ecItem.legs||[],lit=ecItem&&ecItem.lit||'';
 var ecLegOff=null;
 var SECTIONS = [
@@ -639,72 +1076,6 @@ function bySlug(s){return ITEMS.filter(function(i){return i.slug===s})[0]}
 function bare(s){return s.replace(/:$/,'')}
 
 function pad2(n){return (n<10?'0':'')+n}
-function navHome(){
-  return rows().map(function(r,i){var sc=secOf(r.section);
-    return '<a class="hv" href="#'+r.slug+'" data-slug="'+r.slug+'" style="--dc:'+sc.color+'"><span class="nm">'+esc(r.title)+'</span><span class="cat">'+esc(sc.label)+'</span><span class="yr">'+esc(r.date.slice(0,4))+'</span></a>'}).join('');
-}
-function heroOf(r){var it=bySlug(r.slug);return it?(it.hover||(it.images[0]&&it.images[0].src)||''):''}
-function thumbOf(r){var it=bySlug(r.slug);return it&&it.images[0]&&it.images[0].src||''}
-function plateHtml(){
-  var R=rows();
-  var heroes=R.map(function(r){var it=bySlug(r.slug),s=heroOf(r);
-    return s?'<div class="hero-i" data-slug="'+r.slug+'"><div class="cm'+(it.homeCrop?' crop':'')+'"><img'+(it.hover?' class="sh"':'')+(it.homeCrop||it.heroPos?' style="object-position:'+esc(it.homeCrop||it.heroPos)+'"':'')+' src="'+esc(s)+'" alt=""></div></div>':''}).join('');
-  var aboutHero=SITE.portrait?'<div class="hero-i" data-slug="about"><div class="cm"><img src="'+esc(SITE.portrait)+'" alt=""></div></div>':'';
-  return '<div class="plate" id="plate"><div class="colo"><p class="note">'+esc(SITE.about||'')+'</p></div>'+heroes+aboutHero+'</div>';
-}
-function cardsHtml(){
-  return '<p class="mobile-note">'+esc(SITE.about)+'</p><div class="hcards">'+rows().map(function(r){
-    var sc=secOf(r.section),cs=thumbOf(r);
-    return '<a class="hc" href="#'+r.slug+'" style="--dc:'+sc.color+'"><span class="ph2">'+
-      (cs?'<img loading="lazy" src="'+esc(cs)+'" alt="">':'')+'</span>'+
-      '<b class="t">'+esc(r.title)+'</b>'+
-      '<span class="card-meta">'+esc(sc.label)+'</span></a>';
-  }).join('')+'</div>';
-}
-var homeOff=null;
-function homeInit(){
-  var nav=document.getElementById('nav'),plate=document.getElementById('plate');if(!nav||!plate)return;
-  var R=rows(),links=[].slice.call(nav.querySelectorAll('a.hv')),heroes={};
-  [].slice.call(plate.querySelectorAll('.hero-i')).forEach(function(m){heroes[m.dataset.slug]=m});
-  function clear(){
-    nav.classList.remove('hov');links.forEach(function(a){a.classList.remove('act')});
-    plate.classList.remove('hero');for(var s in heroes)heroes[s].classList.remove('on');
-  }
-  function mark(k){nav.classList.add('hov');links.forEach(function(a,j){a.classList.toggle('act',j===k)})}
-  links.forEach(function(a,k){
-    function on(){
-      clear();mark(k);var s=a.dataset.slug,it=bySlug(s);if(!it){clear();mark(k);return}
-      plate.style.setProperty('--dc','var(--ink)');
-      plate.classList.add('hero');if(heroes[s])heroes[s].classList.add('on');
-    }
-    a.addEventListener('click',function(){
-      var w=heroes[a.dataset.slug],m=w&&w.querySelector('img');
-      if(w&&w.classList.contains('on')&&m&&m.complete){var r=m.getBoundingClientRect();window.__carry={slug:a.dataset.slug,src:m.getAttribute('src'),r:{l:r.left,t:r.top,w:r.width,h:r.height}}}
-    });
-    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
-    a.addEventListener('mouseleave',clear);a.addEventListener('blur',clear);
-  });
-  var br=document.getElementById('about-link');
-  function portrait(){clear();plate.classList.add('hero');heroes.about.classList.add('on')}
-  if(br&&heroes.about){
-    br.addEventListener('mouseenter',portrait);br.addEventListener('focus',portrait);
-    br.addEventListener('mouseleave',clear);br.addEventListener('blur',clear);
-  }
-  homeOff=function(){
-    br.removeEventListener('mouseenter',portrait);br.removeEventListener('focus',portrait);
-    br.removeEventListener('mouseleave',clear);br.removeEventListener('blur',clear);
-  };
-}
-function navList(cur){
-  var h='',yr='';
-  rows().forEach(function(r){
-    var y=r.date.slice(0,4);
-    if(y!==yr){h+='<h4>'+y+'</h4>';yr=y}
-    h+='<a class="it'+(cur===r.slug?' cur" aria-current="page':'')+'" href="#'+r.slug+'"><i class="dot" style="background:'+secOf(r.section).color+'"></i>'+esc(r.title)+'</a>';
-  });
-  h+='<div class="legend">'+SECTIONS.filter(function(s){return s.mode==='list'}).map(function(s){return '<span><i class="dot" style="background:'+s.color+'"></i>'+s.label+'</span>'}).join('')+'</div>';
-  return h;
-}
 function figure(im,title){if(/\.mp4$/.test(im.src))return '<figure><video src="'+im.src+'" autoplay muted loop playsinline preload="metadata"></video></figure>';return '<figure><img src="'+im.src+'" alt="'+esc(title)+'" width="'+im.w+'" height="'+im.h+'"></figure>'}
 function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf|#[\w-]+)\)/g,function(m,t,u){return u.charAt(0)==='#'?'<a href="'+u+'">'+t+'</a>':'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'})}
 function placeholders(it){
@@ -994,13 +1365,6 @@ function flowInit(){
   flowOff=function(){window.removeEventListener('scroll',req);window.removeEventListener('resize',req)};
   upd();
 }
-function printsImgs(){
-  return '<div class="pgrid">'+by('prints').map(function(it){
-    var meta=it.specs.map(function(s){return esc(s[1])}).join(', '), im=it.images[0];
-    return '<figure>'+(im?'<img src="'+im.src+'" alt="'+esc(it.title)+'">':'<div class="ph" style="aspect-ratio:4/5">photo</div>')+'<figcaption>'+esc(it.title)+(meta?', '+meta:'')+'</figcaption></figure>';
-  }).join('')+'</div>';
-}
-
 function aboutTxt(){
   return `<aside><img width="1400" height="1776" src="${esc(SITE.portrait)}" alt="Eric Mosheim in the workshop">
 <dl><dt>Practice</dt><dd>Designer and fabricator<br>New York City</dd>
@@ -1020,105 +1384,7 @@ function aboutTxt(){
 <span></span><p><a href="#birch-table"><i>The New Antique Sale</i></a>, Hal Bromm, New York</p>
 </section></article><footer><a href="#">← All projects</a></footer>`;
 }
-function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
-
-var $app=document.getElementById('app');
-$app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Home"><svg id="mark" viewBox="0 0 1100 500" aria-hidden="true"><path d="M1030 178l-6-8-4-2-20 0-8-8-14-6-8-8-6-14-8-10 0-16-4-6-7-6-11-6-12-10-16-6-20-15-20-4-29-10-9-7-14-5-23-4-19 3-12-6-16 2-12-4-17 2-37-4-76 2-14 5-16-1-12 4-10 2-22-3-13 0-22 9-23 0-14-2-16 8-14 2-10 3-12-3-8 1-20 7-18 4-32 18-26 4-20 10-16 2-12 5-12 9-17 6-15 10-14 3-10 11-16 8-22 15-10 11-12 1-25 21-9 10-23 40-9 9-10 23-1 10 1 14 0 20 1 22 5 14-2 14 14 24 8 9 26 21 31 18 9 2 16 0 22 6 16 6 14 4 20 10 24 5 16-1 16 6 42 2 14-4 12 0 15 1 15 5 19-3 12 5 11-2 32 1 10-3 36 2 8-2 20 2 40-7 30 2 26-3 16-5 18 2 13-5 15 0 16-4 28-2 44-16 16-2 11-8 13-2 11-8 25-6 29-14 11-8 19-8 28-32 19-16 8-22-1-8-5-8-8-7-26-7-8 0-16 4-11 1-15 8-30 12-16 15-16 12-15 4-10 7-17 2-34 18-33 5-19 7-11-1-9 7-5 1-19 0-16 4-26-4-22 6-14 0-30-5-20 3-8-4-24-1-16-4-30-16-37-14-25-28-4-10 2-13 4-6 22-3 20-7 22 0 14-3 11 1 16 0 17-6 16-2 12-8 28-4 9 0 12 4 16 0 25-6 12 0 18-9 26-2 12-4 30-1 21 0 10-3 9-6 8-2 16 2 8-3 14-1 14-3 22 0 26-2 10-2 18 0 14-8 19 0 15-6 20-1 16-5 14 0 14-7 14-1 6-4 6-9zM698 128l2 8 0 9-10 18-3 23-11 14-10 6-12 2-8-3-7 0-20 5-21 8-8-1-9-3-9 0-6 1-14 9-10 0-10-3-10 1-23 6-10 5-29-3-17 4-14 7-19-3-11 4-14 8-11 4-2 8-6 10 2 14-7 6-23 8-30-2-14 4-12 0-38 8-19 6-9-2-3-4-6-28 2-6 7-4 10-3 12 0 14 3 14-6 17 4 20-10 14-1 9 2 8-1 34-12 4-12 10-10 2-10 10-17 20-23 6-14 5-5 26-22 23-11 27-18 11-4 13-6 19-4 14-8 26-4 13-6 10 0 10 4 14 1 29 13 28 19z"/></svg></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
-  '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
-/* icon hover: the e turns into a peace sign on the home page and into a house everywhere else, where it leads home */
-var markPage=(function(){
-  var a=document.getElementById('work-link'),p=a.querySelector('#mark path'),rest=p.getAttribute('d'),k=0,goal=0,kind='peace',t=0;
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)'),hover=!window.matchMedia||matchMedia('(hover:hover)').matches,page='peace';
-  function draw(){p.setAttribute('d',k?window.MARK[kind][k-1]:rest)}
-  function step(){clearTimeout(t);if(k===goal)return;if(!window.MARK){t=setTimeout(step,120);return}k=still&&still.matches?goal:k+(goal>k?1:-1);draw();t=setTimeout(step,65)}
-  function on(){if(!k)kind=page;if(kind===page){goal=7;step()}}
-  function off(){goal=0;step()}
-  if(hover){a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off)}
-  a.addEventListener('focus',function(){if(a.matches(':focus-visible'))on()});a.addEventListener('blur',off);
-  return function(home){var was=page;page=home?'peace':'house';
-    if(!hover){kind='house';goal=home?0:7;step()}   /* phones have no hover, so away from home the icon stays a house */
-    else if(was!==page)off()};
-})();
-var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs'),$brand=document.getElementById('brand');
-
-function show(mode,cur,txt,imgs,title,cls){
-  $grid.className=(mode==='home'?'homeg':'compact')+(cls?' '+cls:'');
-  document.getElementById('work-link').setAttribute('aria-current',mode==='home'?'page':'false');
-  markPage(mode==='home');
-  document.getElementById('about-link').setAttribute('aria-current',cur==='about'?'page':'false');
-  $nav.className='nav'+(mode==='home'?' home':'');
-  $nav.innerHTML=mode==='home'?navHome():navList(cur);
-  $txt.innerHTML=txt;$imgs.innerHTML=imgs;
-  var tx=document.querySelector('.txt');tx.style.position='';if(tx.offsetHeight>window.innerHeight-24&&window.innerWidth>860)tx.style.position='static';
-  document.title=title;window.scrollTo(0,0);tick();
-}
-function carryIn(it){
-  var c=window.__carry;window.__carry=null;
-  if(!c||c.slug!==it.slug||window.innerWidth<=860||!c.r.w)return;
-  var t=document.querySelector('.scene.on img,.galx .sl.on img');
-  if(!t||t.getAttribute('src')!==c.src||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-  t.style.visibility='hidden';
-  requestAnimationFrame(function(){
-    var r=t.getBoundingClientRect();
-    if(!r.width){t.style.visibility='';return}
-    var k=document.createElement('img');k.src=c.src;k.alt='';
-    k.style.cssText='object-fit:cover;object-position:'+(it.homeCrop||'50% 50%')+';position:fixed;z-index:60;pointer-events:none;margin:0;left:'+c.r.l+'px;top:'+c.r.t+'px;width:'+c.r.w+'px;height:'+c.r.h+'px';
-    document.body.appendChild(k);
-    var done=false;function fin(){if(done)return;done=true;t.style.visibility='';k.remove()}
-    var an=k.animate([{left:c.r.l+'px',top:c.r.t+'px',width:c.r.w+'px',height:c.r.h+'px'},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}],{duration:650,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
-    an.onfinish=fin;setTimeout(fin,900);
-  });
-}
-var htRO=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){htDraw(e.target)})}):null;
-function htDraw(el){
-  var ht=el.querySelector(':scope>.ht');if(!ht)return;
-  var w=el.offsetWidth,hh=el.offsetHeight;if(!w||!hh)return;
-  var cs=getComputedStyle(el),L=parseFloat(cs.paddingLeft),T=parseFloat(cs.paddingTop),R=w-parseFloat(cs.paddingRight),B=hh-parseFloat(cs.paddingBottom);
-  var m=Math.max(L,T,w-R,hh-B),dpr=Math.min(2,window.devicePixelRatio||1),p=5.2,mr=p*.78,s0=0,s=Math.SQRT1_2;
-  var c=document.createElement('canvas');c.width=Math.round(w*dpr);c.height=Math.round(hh*dpr);
-  var g=c.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#000';g.beginPath();
-  (function(){var x0=L-s0,y0=T-s0,x1=R+s0,y1=B+s0,q=s0;g.moveTo(x0+q,y0);g.lineTo(x1-q,y0);g.arcTo(x1,y0,x1,y0+q,q);g.lineTo(x1,y1-q);g.arcTo(x1,y1,x1-q,y1,q);g.lineTo(x0+q,y1);g.arcTo(x0,y1,x0,y1-q,q);g.lineTo(x0,y0+q);g.arcTo(x0,y0,x0+q,y0,q);g.closePath();g.globalAlpha=.46;g.fill();g.globalAlpha=1;g.beginPath()})();
-  var n=Math.ceil(Math.hypot(w,hh)/p),cx=w/2,cy=hh/2,i,j,x,y,dx,dy,d,r,t,k,B6=[],K=6;
-  for(k=0;k<K;k++)B6.push(new Path2D());
-  for(i=-n;i<=n;i++)for(j=-n;j<=n;j++){
-    x=cx+(i+j)*p*s;y=cy+(i-j)*p*s;if(x<0||y<0||x>w||y>hh)continue;
-    dx=Math.max(L-x,0,x-R);dy=Math.max(T-y,0,y-B);if(!dx&&!dy)continue;
-    d=Math.hypot(dx,dy);if(d>=m||d<s0)continue;
-    t=(d-s0)/(m-s0);r=mr*Math.pow(1-t,1.25);if(r<.4)continue;
-    k=Math.min(K-1,Math.floor(Math.min(1,t/.45)*K));
-    B6[k].moveTo(x+r,y);B6[k].arc(x,y,r,0,6.2832);
-  }
-  for(k=0;k<K;k++){g.globalAlpha=.46+.54*(k/(K-1));g.fill(B6[k])}
-  g.globalAlpha=1;
-  var u='url('+c.toDataURL()+')';ht.style.webkitMaskImage=u;ht.style.maskImage=u;
-}
-function htInit(){
-  if(htRO)htRO.disconnect();
-  [].slice.call(document.querySelectorAll('.mt,.hero-i')).forEach(function(el){
-    if(el.closest('.proj,.homeg'))return;
-    if(!el.querySelector(':scope>.ht')){var d=document.createElement('div');d.className='ht';el.insertBefore(d,el.firstChild)}
-    if(htRO)htRO.observe(el);else htDraw(el);
-  });
-}
-function route(){
-  if(ecLegOff){ecLegOff();ecLegOff=null;}
-  document.documentElement.classList.remove('dark');
-  if(flowOff){flowOff();flowOff=null}
-  if(bookOff){bookOff();bookOff=null}
-  if(homeOff){homeOff();homeOff=null}
-  var h=(location.hash||'').replace('#',''), it=bySlug(h);
-  if(h==='about') show('compact','about',aboutTxt(),'','About | '+SITE.name,'about');
-  else if(h==='prints') show('compact','prints','',printsImgs(),'Prints | '+SITE.name);
-  else if(it&&it.section!=='prints'){document.documentElement.classList.toggle('dark',it.section==='lighting');var pf=projectFlow(it);show('compact',it.slug,pf.txt,pf.imgs,bare(it.title)+' | '+SITE.name,'proj '+it.slug+(pf.cls?' '+pf.cls:''));flowInit();bookInit();galInit();ecLegOff=connectLegs();carryIn(it)}
-  else{show('home','',cardsHtml(),plateHtml(),SITE.name);homeInit()}
-  document.querySelectorAll('.galx .sl img,.scene:not(.nz,.emb) .mt img,.mscene:not(.nz) figure img,.blk.zm img').forEach(function(img){
-    if(img.closest('a,button,.nz,.emb,.legs'))return;
-    img.tabIndex=0;img.setAttribute('role','button');
-    img.setAttribute('aria-label','Enlarge '+img.alt);
-    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}});
-  });
-  htInit();
-}
+var $app=document.getElementById("app");
 (function(){
   var z=document.getElementById('zoom'),zi=z.querySelector('img'),zc=z.querySelector('.zc'),grp=[],gi=0;
   var opener=null;
@@ -1187,12 +1453,302 @@ document.addEventListener('click',function(e){
   target.focus({preventScroll:true});
   target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
-setInterval(tick,15000);
-window.addEventListener('hashchange',route);
-route();
-</script>
-</body>
-</html>
 
+const entries=ITEMS.map(it=>({...it,description:it.text}));
+const special=document.getElementById('special');
+function resetSpecial(){
+ spread.replaceChildren();spreadImages=[];
+ for(const off of [flowOff,bookOff,ecLegOff])if(off)off();
+ flowOff=bookOff=ecLegOff=null;
+ const pagination=document.querySelector('.project-pagination');
+ document.querySelector('.project-copy').append(pagination);
+ special.replaceChildren();
+ document.querySelector('.editorial-spread').hidden=false;
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ document.querySelectorAll('.supplement').forEach(x=>x.remove());
+ hero=null;slide=0;
+}
+function aboutPage(){
+ heading.textContent='About';meta.textContent='';document.title='About | '+SITE.name;
+ document.querySelector('.editorial-spread').hidden=true;
+ special.innerHTML='<div id="grid" class="compact about"><div class="txt"><div id="txt">'+aboutTxt()+'</div></div></div>';
+}
+function specialFlow(it){
+ const pf=projectFlow(it);
+ document.querySelector('.editorial-spread').hidden=true;
+ special.innerHTML='<div id="grid" class="compact proj '+it.slug+' '+pf.cls+'"><div class="txt"><div id="txt">'+pf.txt+'</div></div><div class="imgs"><div class="fade" id="imgs">'+pf.imgs+'</div></div></div>';
+ special.querySelector('.pn').replaceWith(document.querySelector('.project-pagination'));
+ flowInit();galInit();ecLegOff=connectLegs();
+ hero=[...special.querySelectorAll('.mscene img,.scene.on img')].find(x=>x.getClientRects().length);
+ special.querySelectorAll('.galx .sl img,.scene:not(.nz) .mt img,.mscene:not(.nz) figure img').forEach(img=>{
+ if(img.closest('a,button,.nz,.legs'))return;
+ img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+img.alt);
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
+ });
+}
+function extras(it){
+ const video=it.images.find(x=>x.src?.endsWith('.mp4'));
+ if(video)spread.insertAdjacentHTML('beforeend','<figure class="motion-study"><video controls muted playsinline loop preload="metadata" src="'+esc(video.src)+'"></video></figure>');
+ if(it.heroEmbed){
+ const area=document.createElement('section');area.className='supplement';
+ area.innerHTML='<div><a href="'+esc(it.heroEmbed.src)+'" target="_blank" rel="noopener"><img src="'+esc(it.hover)+'" alt="Manifesto cover"></a></div>'+bookHtml(it.heroEmbed);
+ page.append(area);bookInit();
+ }
+}
 
+const gallery=document.getElementById('home-gallery'),page=document.getElementById('project-view');
+const heading=document.getElementById('project-heading'),copy=document.querySelector('.project-text'),specs=document.querySelector('.project-specs');
+const spread=document.querySelector('.project-photos'),dialog=document.querySelector('.photo-dialog'),dialogImage=document.querySelector('.dialog-image'),dialogCaption=document.querySelector('.dialog-caption');
+let hero=null,spreadImages=[];
+const full=document.querySelector('.full-project'),meta=document.querySelector('.project-meta');
+const projectCards=[...document.querySelectorAll('article.project')], order=projectCards.map(c=>c.dataset.slug);
+const records=Object.fromEntries(entries.map(x=>[x.slug,x]));
+const projects=Object.fromEntries(projectCards.map(c=>{const slug=c.dataset.slug;const imgs=[...c.querySelectorAll('.photo img')];return [slug,{slug,card:c,images:imgs.map(im=>({src:im.src,alt:im.alt,img:im})),descriptor:c.querySelector('.caption p').childNodes[0].textContent.trim(),year:records[slug].date.slice(0,4),title:records[slug].title,record:records[slug]}]}));
+for(const work of Object.values(projects)){
+ for(const im of work.record.images.flatMap(x=>x.row||[x])){
+ if(!im.src||/mp4$/.test(im.src))continue;
+ let item=work.images.find(x=>x.img?.getAttribute('src')===im.src);
+ if(!item){item={src:im.src,alt:imageDescriptions[im.src]||work.title,img:null};work.images.push(item)}
+ item.cap=im.cap||'';
+ }
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let current=null,slide=0,homeScroll=0,busy=false,navigationToken=0;
+const brand=document.querySelector('.brand'),logo=document.querySelector('.logo path'),base=logo.getAttribute('d');
+const marks={e:[base],peace:[base,...window.MARK.peace],house:[base,...window.MARK.house]};
+let markKind='e',markIndex=0,markTimer=null,desired='e';
 
+const indexSection=document.getElementById('working-index');
+const desktopRows=[...document.querySelectorAll('.desktop-index .index-row')],compactRows=[...document.querySelectorAll('.compact-index .index-row')];
+const primary=document.getElementById('preview-primary'),secondary=document.getElementById('preview-secondary');
+const previewTitle=document.getElementById('preview-title'),previewDetail=document.getElementById('preview-detail');
+const indexPlate=document.querySelector('.index-plate'),restPlate=document.querySelector('.resting-plate'),focusedPlate=document.querySelector('.focused-plate'),restPhotos=[...document.querySelectorAll('.rest-photo')];
+let restOrigin=null;
+restPhotos.forEach(a=>{const work=projects[a.dataset.rest],img=a.querySelector('img');img.src=work.images[0].src;img.alt=work.images[0].alt});
+function showRest(animate=true){
+ if(focusedPlate.hidden)return;
+ focusedPlate.hidden=true;restPlate.inert=false;restPlate.removeAttribute('aria-hidden');indexPlate.classList.remove('preview-active');
+ desktopRows.forEach(row=>{row.classList.remove('selected');row.removeAttribute('aria-current')});
+ if(animate&&!reduced.matches){restPlate.classList.remove('reenter');void restPlate.offsetWidth;restPlate.classList.add('reenter')}
+}
+
+const primaryLink=document.querySelector('.primary-link'),secondaryLink=document.querySelector('.secondary-link'),enterLink=document.querySelector('.plate-enter');
+let previewSlug=null,previewSecondary=1;
+function showPreview(slug,{returnSlide=null,animate=true}={}){
+ if(!projects[slug])return;
+ const work=projects[slug];
+ let second=work.images.findIndex(x=>x.img?.classList.contains('alternate-photo'));if(second<1)second=1;
+ // For History as Mentor the second photo is an independent study in the series.
+ if(slug==='history-as-mentor'&&work.images.length>1)second=1;
+ if(returnSlide!==null&&returnSlide>0&&returnSlide<work.images.length)second=returnSlide;
+ const changed=focusedPlate.hidden||previewSlug!==slug||previewSecondary!==second;previewSlug=slug;previewSecondary=second;restPlate.inert=true;restPlate.setAttribute('aria-hidden','true');focusedPlate.hidden=false;indexPlate.classList.add('preview-active');
+ if(primary.src!==work.images[0].src){primary.src=work.images[0].src;primary.alt=work.images[0].alt}
+ if(secondary.src!==work.images[second].src){secondary.src=work.images[second].src;secondary.alt=work.images[second].alt}
+ previewTitle.replaceChildren(document.createTextNode(work.title));const date=document.createElement('span');date.textContent=' · '+work.year;previewTitle.append(date);
+ previewDetail.textContent=work.images[second].alt;
+ [primaryLink,secondaryLink,enterLink].forEach(a=>{a.href='#'+slug;a.setAttribute('aria-label','View '+work.title)});
+ desktopRows.forEach(row=>{const selected=row.dataset.preview===slug;row.classList.toggle('selected',selected);if(selected)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current')});
+ if(changed&&animate&&!reduced.matches){
+  [primary,secondary].forEach(img=>{img.classList.remove('preview-change');void img.offsetWidth;img.classList.add('preview-change')});
+ }
+}
+function desktopVisible(){return getComputedStyle(indexSection).display!=='none'&&!indexSection.hidden}
+function markCompact(slug){compactRows.forEach(row=>{const active=row.dataset.preview===slug;row.classList.toggle('selected',active);if(active)row.setAttribute('aria-current','page');else row.removeAttribute('aria-current')})}
+desktopRows.forEach(row=>{
+ row.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&!current&&!busy)showPreview(row.dataset.preview)});
+ row.addEventListener('focus',()=>{if(!current&&!busy)showPreview(row.dataset.preview)});
+});
+
+indexSection.addEventListener('pointerleave',e=>{if(!current&&!busy&&e.pointerType!=='touch'&&!(indexSection.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')))showRest()});
+indexSection.addEventListener('focusout',e=>{if(!current&&!busy&&!indexSection.contains(e.relatedTarget)&&!indexSection.matches(':hover'))showRest()});
+
+indexSection.addEventListener('wheel',e=>{if(!current&&!busy&&!focusedPlate.hidden&&Math.abs(e.deltaY)>1)showRest(false)},{passive:true});
+window.addEventListener('scroll',()=>{if(!current&&!busy&&!focusedPlate.hidden&&!indexSection.contains(document.activeElement))showRest(false)},{passive:true});
+function markTo(kind){
+ desired=kind;
+ clearInterval(markTimer);markTimer=null;
+ if(reduced.matches){markKind=kind;markIndex=marks[kind].length-1;logo.setAttribute('d',marks[kind][markIndex]);return}
+ function step(){
+  if(markKind!==desired&&markIndex>0){markIndex--;logo.setAttribute('d',marks[markKind][markIndex]);return}
+  if(markKind!==desired){markKind=desired;markIndex=0}
+  const last=marks[markKind].length-1;
+  if(markIndex<last){markIndex++;logo.setAttribute('d',marks[markKind][markIndex]);return}
+  clearInterval(markTimer);markTimer=null;
+ }
+ if(markKind===desired&&markIndex===marks[desired].length-1)return;
+ markTimer=setInterval(step,65);
+}
+brand.addEventListener('pointerenter',()=>{if(!current)markTo('peace')});
+brand.addEventListener('pointerleave',()=>{if(!current&&!brand.matches(':focus-visible'))markTo('e')});
+brand.addEventListener('focus',()=>{if(!current)markTo('peace')});
+brand.addEventListener('blur',()=>{if(!current&&!brand.matches(':hover'))markTo('e')});
+function hashSlug(){const slug=location.hash.slice(1);return slug==='about'||Object.hasOwn(projects,slug)?slug:null}
+function addText(container,text){
+ const re=/\[([^\]]+)\]\(([^)]+)\)/g;let prev=0;let match;
+ while((match=re.exec(text))){container.append(document.createTextNode(text.slice(prev,match.index)));const a=document.createElement('a');a.textContent=match[1];const href=match[2];a.href=href.startsWith('#')&&projects[href.slice(1)]?href:href.startsWith('http')?href:'https://ericmosheim.com/'+href.replace(/^#+/,'#');if(!href.startsWith('#')){a.target='_blank';a.rel='noopener'}container.append(a);prev=re.lastIndex}
+ container.append(document.createTextNode(text.slice(prev)));
+}
+
+function shortCaption(project,index){return project.images[index].cap||({ 'horse-altar':['Closed','Interior','Carved detail'],'fossil-mount':['Illuminated','Unlit'],'ash-light':['Illuminated','Detail'],'tool-shelf':['Tool Shelf','Suspended books'],'rocking-stool':['At rest','In use'],'burst':['Burst','Projected light'],'ark':['Ark','Contents','Dream cap']})[project.slug]?.[index]||''}
+function setActivePhoto(index){
+ const project=projects[current];slide=(index+project.images.length)%project.images.length;
+ hero=spreadImages[slide];if(dialog.open){dialogImage.src=project.images[slide].src;dialogImage.alt=project.images[slide].alt;dialogCaption.textContent=shortCaption(project,slide)}
+}
+function renderSpread(index){
+ const project=projects[current];spread.replaceChildren();spreadImages=[];
+ spread.classList.toggle('landscape',['fossil-mount','ark','vessel-chair'].includes(current));
+ spread.classList.toggle('series',current==='history-as-mentor');
+ project.images.forEach((photo,i)=>{
+  const figure=document.createElement('figure');figure.className='spread-figure';
+  const button=document.createElement('button');button.type='button';button.className='spread-frame';button.setAttribute('aria-label','Enlarge '+(shortCaption(project,i)||photo.alt));
+  const image=document.createElement('img');image.className='spread-image';image.src=photo.src;image.alt=photo.alt;button.append(image);figure.append(button);spreadImages.push(image);
+  const caption=document.createElement('figcaption');caption.className='spread-caption';caption.textContent=shortCaption(project,i);if(caption.textContent)figure.append(caption);spread.append(figure);
+  button.addEventListener('click',()=>{setActivePhoto(i);dialogImage.src=photo.src;dialogImage.alt=photo.alt;dialogCaption.textContent=shortCaption(project,i);if(typeof dialog.showModal==='function')dialog.showModal()});
+ });
+ setActivePhoto(index);
+}
+function adjacent(a,slug,label){a.hidden=!slug;if(slug){a.href='#'+slug;a.querySelector('.pagination-title').textContent=projects[slug].title;const thumbnail=a.querySelector('.next-thumbnail');if(thumbnail){thumbnail.src=projects[slug].images[0].src;thumbnail.alt=''}a.setAttribute('aria-label',(a.classList.contains('next-work')?'Next project: ':'Previous project: ')+projects[slug].title)}}
+
+const jumpButton=document.getElementById('jump-toggle'), jumpPanel=document.getElementById('jump-panel');
+const jumpRows=[...jumpPanel.querySelectorAll('[data-jump]')];
+function setJump(open,restore=false){
+ jumpPanel.hidden=!open;
+ jumpButton.setAttribute('aria-expanded',String(open));
+ if(open){
+  jumpPanel.scrollTop=0;
+  const selected=jumpRows.find(a=>a.dataset.jump===current);
+  if(selected&&selected.offsetTop+selected.offsetHeight>jumpPanel.clientHeight)jumpPanel.scrollTop=selected.offsetTop-jumpPanel.clientHeight/2;
+ }
+ if(restore)jumpButton.focus({preventScroll:true});
+}
+function markJump(slug){
+ setJump(false);
+ for(const row of jumpRows){
+  const active=row.dataset.jump===slug;
+  row.classList.toggle('selected',active);
+  if(active)row.setAttribute('aria-current','page');else row.removeAttribute('aria-current')
+ }
+}
+jumpButton.addEventListener('click',()=>setJump(jumpPanel.hidden));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!jumpPanel.hidden){e.preventDefault();setJump(false,true)}});
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+ if(!jumpPanel.hidden&&!e.target.closest('.jump'))setJump(false)
+});
+jumpPanel.addEventListener('click',e=>{
+ const row=e.target.closest('[data-jump]');
+ if(row&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)setJump(false,row.dataset.jump===current)
+});
+function updateProject(slug,index){resetSpecial();markJump(slug);
+ const project=projects[slug];current=slug;document.body.classList.add('is-project');gallery.hidden=true;indexSection.hidden=true;page.hidden=false;
+ page.dataset.work=slug;
+ if(slug==='about'){aboutPage();return}
+ heading.textContent=project.title;meta.textContent=project.record.season||project.year;copy.replaceChildren();specs.replaceChildren();
+ const description=project.record?.description||[];
+ description.forEach((text,i)=>{const p=document.createElement('p');if(description.length>1&&i===0&&text.length<60)p.className='opening';addText(p,text);copy.append(p)});
+ for(const value of project.record?.specs||[]){if(value.length!==2||String(value[1]).includes('[confirm]'))continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=value[0];dd.textContent=value[1];specs.append(dt,dd)}
+ full.hidden=true;
+ const i=order.indexOf(slug);adjacent(document.querySelector('.previous-work'),order[i-1],'');adjacent(document.querySelector('.next-work'),order[i+1],'');
+ if(['history-as-mentor','exquisite-corpse'].includes(slug))specialFlow(project.record);else {renderSpread(index);extras(project.record)}document.title=project.title+' | Eric Mosheim';
+}
+function updateHome(){resetSpecial();setJump(false);current=null;document.body.classList.remove('is-project');gallery.hidden=false;indexSection.hidden=false;page.hidden=true;document.title='Eric Mosheim'}
+function snap(img){
+ if(!img||!img.complete||!img.naturalWidth||reduced.matches)return null;
+ const rect=img.getBoundingClientRect();if(rect.width<1||rect.height<1||rect.bottom<=0||rect.top>=innerHeight)return null;
+ const fit=getComputedStyle(img);
+ const flight=document.createElement('img');flight.className='flight';flight.src=img.src;flight.alt='';flight.setAttribute('aria-hidden','true');
+ Object.assign(flight.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',objectPosition:fit.objectPosition,objectFit:fit.objectFit==='contain'?'contain':'cover'});
+ document.body.append(flight);return {flight,rect};
+}
+async function loaded(img){if(img.complete&&img.naturalWidth)return;try{await img.decode()}catch{}}
+async function fly(start,dest,token){
+ if(!start)return;
+ const {flight,rect}=start;
+ if(!dest||reduced.matches||token!==navigationToken){flight.remove();return}
+ await Promise.race([loaded(dest),new Promise(r=>setTimeout(r,650))]);
+ if(token!==navigationToken){flight.remove();return}
+ const to=dest.getBoundingClientRect();
+ if(to.width<1||to.height<1||to.top>=innerHeight||to.bottom<=0){flight.remove();return}
+ // The clone animates from the visible card to the new photo frame. The destinations never move under the pointer.
+ const previous=dest.style.visibility;dest.style.visibility='hidden';
+ try{
+ const a=flight.animate([{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.22,.74,.26,1)',fill:'forwards'});
+ await a.finished;
+ }catch{}finally{dest.style.visibility=previous;flight.remove()}
+}
+function pickImage(project,event){
+ const x=event.clientX,y=event.clientY;
+ const hasPoint=event.detail!==0;
+ const visible=project.images.map((photo,i)=>({photo,i})).filter(v=>v.photo.img).map(({photo,i})=>({photo,i,r:photo.img.getBoundingClientRect(),opacity:+getComputedStyle(photo.img).opacity,display:getComputedStyle(photo.img).display})).filter(v=>v.display!=='none'&&v.opacity>.45&&v.r.width&&v.r.height);
+ let candidates=hasPoint?visible.filter(v=>x>=v.r.left&&x<=v.r.right&&y>=v.r.top&&y<=v.r.bottom):[];
+ if(!candidates.length)candidates=visible;
+ if(!candidates.length)return 0;
+ const primary=candidates.filter(c=>c.photo.img.classList.contains('alternate-photo'));return (primary[primary.length-1]||candidates[0]).i;
+}
+async function navigate(slug,{push=true,startImg=null,index=0}={}){
+ if(busy||slug===current)return;
+ busy=true;if(dialog.open)dialog.close();const token=++navigationToken;const from=current;
+ let destination=null,snapshot=null,landing=null,oldOpacity='';
+ if(push){
+  if(!from)homeScroll=window.scrollY;
+  history.pushState({},'',slug?'#'+slug:'#');
+ }
+ try{
+  if(slug){
+   if(!from){homeScroll=window.scrollY;restOrigin=startImg?.closest('.rest-photo')?slug:null;snapshot=snap(startImg)}
+   else if(startImg){snapshot=snap(startImg)}
+   window.scrollTo(0,0);updateProject(slug,index);window.scrollTo(0,0);markTo('house');page.classList.add('entering');
+   destination=hero;
+  }else{
+   const source=projects[from];const activePhoto=source?.images[slide];
+   snapshot=snap(hero);
+   updateHome();
+   const returnToRest=from==='about'||(from===restOrigin&&slide===0&&desktopVisible());
+   if(returnToRest)showRest(false);else showPreview(from,{returnSlide:slide,animate:false});
+   window.scrollTo(0,homeScroll);markTo('e');
+   if(activePhoto){
+    if(desktopVisible())destination=returnToRest?restPhotos.find(a=>a.dataset.rest===from)?.querySelector('img'):slide===0?primary:secondary;
+    else if(activePhoto.img){destination=activePhoto.img;landing=destination;oldOpacity=landing.style.opacity;if(landing.classList.contains('alternate-photo'))landing.style.opacity='1'}
+   }
+  }
+  await fly(snapshot,destination,token);
+  if(slug)heading.focus({preventScroll:true});
+  else if(from==='about'){document.querySelector('.masthead .about').focus({preventScroll:true})}else if(from){const a=desktopVisible()?(focusedPlate.hidden?restPhotos.find(row=>row.dataset.rest===from):desktopRows.find(row=>row.dataset.preview===from)):projects[from]?.card.querySelector('a');if(a)a.focus({preventScroll:true})}
+ }finally{
+  if(landing)landing.style.opacity=oldOpacity;
+  page.classList.remove('entering');busy=false;
+ }
+}
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a');if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const href=a.getAttribute('href');if(!href||!href.startsWith('#'))return;
+ const slug=href.slice(1);
+ if(slug&&slug!=="about"&&!Object.hasOwn(projects,slug))return;
+ event.preventDefault();
+ if(busy)return;
+ if(slug){
+  const project=projects[slug],tile=a.closest('article.project');
+  let index=tile?pickImage(project,event):0,startImg=tile?project.images[index].img:null;
+  if(current&&a.classList.contains('next-work')){index=0;startImg=a.querySelector('.next-thumbnail')}
+  else if(!current&&a.classList.contains('rest-photo')){
+   index=0;startImg=a.querySelector('img');
+  }else if(!current&&(a.closest('.desktop-index')||a.closest('.index-plate'))){
+   if(previewSlug!==slug||focusedPlate.hidden)showPreview(slug,{animate:false});
+   if(a.classList.contains('secondary-link')){index=previewSecondary;startImg=secondary}else{index=0;startImg=primary}
+  }
+  navigate(slug,{startImg,index})
+ }
+ else if(current)navigate(null);
+ else window.scrollTo(0,0);
+});
+document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
+document.querySelector('.dialog-prev').addEventListener('click',()=>{if(current&&!busy)setActivePhoto(slide-1)});
+document.querySelector('.dialog-next').addEventListener('click',()=>{if(current&&!busy)setActivePhoto(slide+1)});
+dialog.addEventListener('keydown',e=>{if(!current)return;if(e.key==='ArrowLeft'){e.preventDefault();setActivePhoto(slide-1)}if(e.key==='ArrowRight'){e.preventDefault();setActivePhoto(slide+1)}});
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+window.addEventListener('popstate',()=>{const dest=hashSlug();if(!busy)navigate(dest,{push:false});else setTimeout(()=>navigate(hashSlug(),{push:false}),600)});
+history.scrollRestoration='manual';
+document.addEventListener('pointerdown',()=>document.documentElement.classList.add('pointer-mode'),true);
+document.addEventListener('keydown',()=>document.documentElement.classList.remove('pointer-mode'),true);
+window.addEventListener('hashchange',()=>{if(!busy&&hashSlug()!==current)navigate(hashSlug(),{push:false})});
+const direct=hashSlug();if(direct){updateProject(direct,0);markTo('house')}
+</script></body></html>
