@@ -428,6 +428,7 @@ html.dark{--gray:#aaa69d;--rule:#49463e}
 .top .mk,.top .info{display:flex;gap:10px;align-items:center;min-height:36px;font-size:clamp(15px,1.14vw,18px);letter-spacing:-.01em}
 .top .info{justify-self:end}
 .top .mk:hover,.top .info:hover{color:var(--gray)}
+.top #mark{width:30px;height:30px;flex:none;display:block}
 .top .info[aria-current=page],.top .mk[aria-current=page] span{text-decoration:underline;text-underline-offset:5px}
 .top #brand.cur{color:var(--ink);font-style:normal}
 .top{padding-bottom:10px}
@@ -550,6 +551,7 @@ body:has(#zoom.on){overflow:hidden}
 }
 @media(max-width:860px){
   .top{padding-top:12px;margin-top:-16px;padding-bottom:10px}
+  .top #mark{width:24px;height:24px}
   .top .mk,.top .info{font-size:15px;gap:6px;min-height:42px}
   .top #brand{font-size:18px}
   #grid.compact.proj .nav{display:none}
@@ -1020,29 +1022,8 @@ function aboutTxt(){
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
 var $app=document.getElementById('app');
-$app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Work index"><svg id="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><clipPath id="mkc"><circle cx="12" cy="12" r="10"/></clipPath><circle cx="12" cy="12" r="10" stroke-width="1.5"/><g clip-path="url(#mkc)"><path class="t" stroke-width="1.5"/><path class="e" stroke-linecap="butt"/></g></svg><span>Work</span></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
+$app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Work index"><svg id="mark" viewBox="0 2 100 100" aria-hidden="true"><path style="fill:#f6dc1e" d="M4.0 25.0L15.0 13.0L38.0 7.0L66.0 8.0L88.0 15.0L97.0 27.0L85.0 38.0L60.0 44.0L34.0 43.0L13.0 37.0Z"/><path style="fill:var(--blue)" d="M22.0 20.0L34.0 19.0L21.0 90.0L8.0 87.0Z"/><path style="fill:var(--red)" d="M45.0 27.0L58.0 27.0L59.0 97.0L44.0 96.0Z"/><path style="fill:var(--blue)" d="M67.0 18.0L79.0 20.0L93.0 86.0L80.0 90.0Z"/><path style="fill:var(--green)" d="M29.8 41.8L34.0 19.0L22.0 20.0L18.1 38.5Z"/><path style="fill:var(--orange)" d="M58.2 43.9L58.0 27.0L45.0 27.0L44.8 43.4Z"/><path style="fill:var(--green)" d="M82.9 38.5L79.0 20.0L67.0 18.0L71.2 41.3Z"/></svg><span>Work</span></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
   '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
-/* icon: a square E at rest; on hover it turns a quarter clockwise and straightens into an upright peace sign */
-(function(){
-  var s=document.getElementById('mark'),a=document.getElementById('work-link'),t=s.querySelector('.t'),e=s.querySelector('.e'),p=0,raf=0,
-      still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function draw(){
-    function m(x,y){return +(x+(y-x)*p).toFixed(3)}
-    var x=m(22,19.6),y=m(5.4,7.6),cx=m(8.7,15.8),cy=m(5.4,3.8),v=m(8.7,12);
-    e.setAttribute('d','M'+x+' '+(12-y)+'L'+cx+' '+(12-cy)+' '+v+' 12 '+cx+' '+(12+cy)+' '+x+' '+(12+y)+'M'+v+' 12H22');
-    e.setAttribute('stroke-width',m(2.5,1.5));
-    t.setAttribute('d','M2 12H'+(v+.2));
-    s.style.transform='rotate('+90*p+'deg)';
-  }
-  function go(to){
-    cancelAnimationFrame(raf);if(still){p=to;draw();return}
-    var from=p,t0=0,D=480*Math.max(.35,Math.abs(to-from));
-    raf=requestAnimationFrame(function f(n){t0=t0||n;var q=Math.min(1,(n-t0)/D);p=from+(to-from)*(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2);draw();if(q<1)raf=requestAnimationFrame(f)});
-  }
-  if(window.matchMedia&&matchMedia('(hover:hover)').matches){a.addEventListener('mouseenter',function(){go(1)});a.addEventListener('mouseleave',function(){go(0)})}
-  else if(!still){p=1;setTimeout(function(){go(0)},900)}
-  draw();
-})();
 var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs'),$brand=document.getElementById('brand');
 
 function show(mode,cur,txt,imgs,title,cls){
