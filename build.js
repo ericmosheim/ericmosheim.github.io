@@ -47,6 +47,13 @@ const photo=r=>BASE+(r==='about'?SITE.about.portrait:r?find(r).share||(find(r).i
 const me={'@type':'Person',name:'Eric Mosheim',url:BASE,jobTitle:'Designer and fabricator',sameAs:[SITE.instagram]};
 const facts=r=>{const i=find(r),m=i&&(i.specs.find(s=>s[0]==='Materials')||[])[1];return JSON.stringify({'@context':'https://schema.org',...(i?{'@type':'CreativeWork',name:i.title,creator:me,dateCreated:i.date.slice(0,4),...(m?{material:m}:{}),description:plain(i.text.join(' ')),image:photo(r),url:BASE+r}:{...me,description:says(r)})}).replace(/</g,'\\u003c')};
 
+/* the browser tab icon: the same wide e as the home page, in the site's main color, lighter on dark tabs */
+put('icon.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 -265 1030 1030"><style>path{fill:${SITE.theme.main}}@media(prefers-color-scheme:dark){path{fill:#a9b8f5}}</style><path d="${window.MARK.e}"/></svg>\n`);
+const pv=f=>f+'?v='+crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
+const icons=`<link rel="icon" type="image/png" sizes="96x96" href="${pv('icon.png')}">
+<link rel="icon" type="image/svg+xml" href="${pv('icon.svg')}">
+<link rel="apple-touch-icon" href="${pv('apple-touch-icon.png')}">`;
+
 const html=r=>{
   const main=page(r),end=foot(r),t=esc(title(r)),d=esc(says(r));
   return `<!DOCTYPE html>
@@ -57,9 +64,7 @@ ${MADE}
 <title>${t}</title>
 <meta name="description" content="${d}">
 <link rel="canonical" href="${BASE+r}">
-${r?'':`<script>/* old links such as /#ark go to /ark */(function(h){if(/(ericmosheim\\.com|\\.github\\.io|^localhost)$/.test(location.hostname)&&${JSON.stringify(['about',...WORK.map(i=>i.slug)])}.indexOf(h)>-1)location.replace(h)})(location.hash.slice(1))</script>\n`}<link rel="icon" type="image/png" href="icon.png?v=3">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+${r?'':`<script>/* old links such as /#ark go to /ark */(function(h){if(/(ericmosheim\\.com|\\.github\\.io|^localhost)$/.test(location.hostname)&&${JSON.stringify(['about',...WORK.map(i=>i.slug)])}.indexOf(h)>-1)location.replace(h)})(location.hash.slice(1))</script>\n`}${icons}
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:type" content="website">
@@ -102,6 +107,7 @@ ${MADE}
 <meta charset="utf-8">
 <title>Page not found – Eric Mosheim</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/${pv('icon.svg')}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* /ark/ or /Ark still find /ark */(function(p){if(${JSON.stringify(routes.slice(1))}.indexOf(p)>-1&&location.pathname!=='/'+p)location.replace('/'+p)})(location.pathname.toLowerCase().replace(/^\\/+|\\/+$/g,'').replace(/\\.html$/,''))</script>
 <link rel="stylesheet" href="/${v('site.css')}">
