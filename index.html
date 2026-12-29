@@ -1022,15 +1022,15 @@ function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Da
 var $app=document.getElementById('app');
 $app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Work index"><svg id="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><clipPath id="mkc"><circle cx="12" cy="12" r="10"/></clipPath><circle cx="12" cy="12" r="10" stroke-width="1.5"/><g clip-path="url(#mkc)"><path class="t" stroke-width="1.5"/><path class="e" stroke-linecap="butt"/></g></svg><span>Work</span></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
   '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
-/* icon: an E at rest; on hover it turns a quarter clockwise and straightens into an upright peace sign */
+/* icon: a square E at rest; on hover it turns a quarter clockwise and straightens into an upright peace sign */
 (function(){
   var s=document.getElementById('mark'),a=document.getElementById('work-link'),t=s.querySelector('.t'),e=s.querySelector('.e'),p=0,raf=0,
       still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function draw(){
     function m(x,y){return +(x+(y-x)*p).toFixed(3)}
-    var x=m(21,19.6),d=m(6.7,7.6),cx=m(9.2,15.5),cd=m(6,3.5),v=m(8.3,12);
-    e.setAttribute('d','M'+x+' '+(12-d)+'Q'+cx+' '+(12-cd)+' '+v+' 12Q'+cx+' '+(12+cd)+' '+x+' '+(12+d)+'M'+v+' 12H22');
-    e.setAttribute('stroke-width',m(2.7,1.5));
+    var x=m(22,19.6),y=m(5.4,7.6),cx=m(8.7,15.8),cy=m(5.4,3.8),v=m(8.7,12);
+    e.setAttribute('d','M'+x+' '+(12-y)+'L'+cx+' '+(12-cy)+' '+v+' 12 '+cx+' '+(12+cy)+' '+x+' '+(12+y)+'M'+v+' 12H22');
+    e.setAttribute('stroke-width',m(2.5,1.5));
     t.setAttribute('d','M2 12H'+(v+.2));
     s.style.transform='rotate('+90*p+'deg)';
   }
