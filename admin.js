@@ -2,13 +2,14 @@
    It changes a copy of data.js in this browser, shows it live, and saves it to GitHub when you press Publish.
    render.js supplies the templates, so the editor always follows the real layouts. */
 const REPO='ericmosheim/ericmosheim.github.io',BRANCH='main';
+const FIRST='2026-12-29T23:06:39Z'; /* when data.js took the shape this editor reads */
 const REAL=/(^|\.)ericmosheim\.com$|\.github\.io$|^localhost$/.test(location.hostname);
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const clone=x=>JSON.parse(JSON.stringify(x)),e=esc;
 const panel=$('#panel'),see=$('#see'),ask=$('#ask');
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const TAKEN=['about','admin','index','404','img','fonts','new-project'];
-let data,base='',sha='',header='',pending={},screen={name:'projects'},sel=null,size='computer',live=false;
+let data,base='',sha='',header='',pending={},screen={name:'projects'},sel=null,size=innerWidth<=900?'phone':'computer',live=false;
 
 /* ---------- small helpers ---------- */
 const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],data);
@@ -25,11 +26,12 @@ const shown=()=>({...data,items:data.items.map(i=>i.slug===screen.slug&&screen.n
 
 /* ---------- drafts stay in this browser until they're published ---------- */
 const store=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('site-editor',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
-let saving=0;
-function keep(){clearTimeout(saving);saving=setTimeout(()=>{
+let saving=0,unsaved=false;
+addEventListener('beforeunload',x=>{if(unsaved)x.preventDefault()});
+function keep(){unsaved=true;clearTimeout(saving);saving=setTimeout(()=>{
   const files={};for(const k in pending)files[k]={blob:pending[k].blob,ratio:pending[k].ratio};
-  (dirty()?store('readwrite',s=>s.put({data,base,sha,header,files},'draft')):store('readwrite',s=>s.delete('draft'))).catch(()=>{});
-},300)}
+  (dirty()?store('readwrite',s=>s.put({data,base,sha,header,files},'draft')):store('readwrite',s=>s.delete('draft'))).catch(()=>{}).then(()=>{unsaved=false});
+},120)}
 const dirty=()=>JSON.stringify(data)!==base;
 
 /* ---------- GitHub ---------- */
@@ -59,20 +61,21 @@ async function latest(){
 
 /* ---------- live preview ---------- */
 const pageOf=()=>({project:screen.slug,home:'',about:'about'})[screen.name];
-let ready=false,sending=0,expect=null;
+let ready=false,sending=0,next;
 function show(go){
+  if(typeof go==='string')next=go;
   if(!ready)return;clearTimeout(sending);
   sending=setTimeout(()=>{
     const photos={},sizes={};for(const k in pending){photos[k]=pending[k].url;if(pending[k].ratio)sizes[k]=pending[k].ratio}
-    if(typeof go==='string')expect=go;
+    go=next;next=undefined;
     see.contentWindow.postMessage({data:shown(),photos,sizes,go},location.origin==='null'?'*':location.origin);
   },typeof go==='string'?0:120);
 }
 addEventListener('message',x=>{
   if(x.source!==see.contentWindow||!x.data)return;
-  if(x.data.ready){ready=true;return show(pageOf())}
+  if(x.data.ready){ready=true;return show(pageOf()||'')}
   /* clicking around in the preview opens the matching page here */
-  const at=x.data.at;if(typeof at!=='string'||at===pageOf())return;
+  const at=x.data.at;if(typeof at!=='string'||at===pageOf()||next!==undefined)return;
   if(screen.name==='look')return;
   if(at==='')open_('home',null,true);else if(at==='about')open_('about',null,true);else if(data.items.some(i=>i.slug===at))open_('project',at,true);
 });
@@ -106,7 +109,7 @@ const field=(label,p,o={})=>`<label>${label}${o.hint?`<span class="hint">${o.hin
 const words=(label,p,o={})=>{const v=get(p);return `<label>${label}${o.hint?`<span class="hint">${o.hint}</span>`:''}<textarea data-p="${p}"${Array.isArray(v)?' data-as="paras"':''} class="${o.tall?'tall':''}">${e(Array.isArray(v)?v.join('\n\n'):v||'')}</textarea></label>${o.link===false?'':`<button type="button" class="small" data-do="link" data-for="${p}">Add a link to selected words</button>`}`};
 const specs=p=>`<div class="rows">${get(p).map((s,k)=>`<div class="pairrow"><input data-p="${p}.${k}.0" value="${e(s[0])}" aria-label="Name" placeholder="Materials"><input data-p="${p}.${k}.1" value="${e(s[1])}" aria-label="Detail" placeholder="Walnut, Steel"><button type="button" class="x" data-do="unrow" data-path="${p}" data-k="${k}" aria-label="Remove ${e(s[0]||'line')}">×</button></div>`).join('')}</div><button type="button" class="small" data-do="row" data-path="${p}">Add a line</button>`;
 const part=(t,h,body)=>`<section class="part"><h2>${t}</h2>${h?`<p class="hint">${h}</p>`:''}${body}</section>`;
-const upload=(what,label,more='')=>`<div class="drop" data-drop="${what}"><label class="line">${label}<input type="file" data-files="${what}" ${more}></label><span class="hint">or drop them here</span></div>`;
+const upload=(what,label,more='')=>`<div class="drop" data-drop="${what}"><label class="line">${label}<input type="file" data-files="${what}" ${more}></label><span class="hint">or drop ${/multiple/.test(more)?'them':'it'} here</span></div>`;
 
 /* ---------- photos arranged as they sit on the page ---------- */
 const pic=s=>video(s)?`<video src="${url(s)}#t=0.1" muted preload="metadata"></video>`:`<img src="${url(s)}" alt="" loading="lazy">`;
@@ -263,12 +266,12 @@ const DO={
   unstrip(b){get(b.dataset.path).splice(+sel.id,1);sel=null;changed(true)},
   original(){const f=data.site.theme.fonts;data.site.theme={...THEME,...(f?{fonts:f}:{})};changed(true)},
   delete(){const i=item();say(`Delete ${e(i.title||'this project')}?`,`<p>Its page comes off the site when you publish. You can bring it back later from earlier versions.</p>`,[['Delete',()=>{
-    data=JSON.parse(JSON.stringify(data).replaceAll(new RegExp(`\\[([^\\]]+)\\]\\(#${i.slug}\\)`,'g'),'$1'));data.items=data.items.filter(o=>o.slug!==i.slug);data.site.about.exhibitions.forEach(x=>{if(x.project===i.slug)x.project=''});
+    data=JSON.parse(JSON.stringify(data).replaceAll(new RegExp(`\\[([^\\]\\["]+)\\]\\(#${i.slug}\\)`,'g'),'$1'));data.items=data.items.filter(o=>o.slug!==i.slug);data.site.about.exhibitions.forEach(x=>{if(x.project===i.slug)x.project=''});
     open_('projects');show('');keep();status()}],['Keep it']])},
   link(b){
     const t=$(`[data-p="${b.dataset.for}"]`,panel),[a,z]=[t.selectionStart,t.selectionEnd],w=t.value.slice(a,z).trim();
     if(!w)return say('Select the words first','<p>Highlight the words in the text that should become a link, then press the button again.</p>',[['OK']]);
-    say(`Link “${e(w.slice(0,40))}”`,`<label>To one of your projects<select id="lp"><option value="">Choose…</option>${data.items.map(i=>`<option value="#${e(i.slug)}">${e(i.title)}</option>`).join('')}</select></label><label>Or to a web address<input id="lu" placeholder="https://"></label>`,[['Add link',()=>{const to=$('#lp').value||$('#lu').value.trim();if(!to)return;const u=/^#|^https?:/.test(to)?to:'https://'+to;t.setRangeText(`[${w}](${u.replace(/[()\s]/g,encodeURIComponent)})`,a,z,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}],['Cancel']]);
+    say(`Link “${e(w.slice(0,40))}”`,`<label>To one of your projects<select id="lp"><option value="">Choose…</option>${data.items.map(i=>`<option value="#${e(i.slug)}">${e(i.title)}</option>`).join('')}</select></label><label>Or to a web address<input id="lu" placeholder="https://"></label>`,[['Add link',()=>{const to=$('#lp').value||$('#lu').value.trim();if(!to)return;const u=/^#|^https?:/.test(to)?to:'https://'+to;t.setRangeText(`[${w}](${u.replace(/[()\s]/g,c=>'%'+c.charCodeAt(0).toString(16))})`,a,z,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}],['Cancel']]);
   }
 };
 function lead(id){plan(item(),p=>{const old=p.lead,a=spot(p.rows,id);if(a){const [r,c,k]=a;if(k<0)p.rows[r][c]=old;else p.rows[r][c][k]=old}for(const k of ['aside','beside','lit'])if(p[k]===id)p[k]=k==='lit'?'':old;p.lead=id});changed(true)}
@@ -368,7 +371,7 @@ function more(){
 async function versions(){
   if(!REAL)return tryout();
   try{
-    const l=await api(`commits?path=data.js&sha=${BRANCH}&per_page=20`);
+    const l=await api(`commits?path=data.js&sha=${BRANCH}&per_page=30&since=${FIRST}`);
     say('Earlier versions',`<p>Opening one doesn’t change the site until you publish it.</p><ul style="list-style:none;padding:0;max-height:300px;overflow:auto">${l.map((c,k)=>`<li><button type="button" class="small" data-v="${k}">${e(new Date(c.commit.author.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}</button> <span class="hint">${e(c.commit.message.split('\n')[0].slice(0,70))}</span></li>`).join('')}</ul>`,[['Close']]);
     $$('[data-v]',ask).forEach(b=>b.onclick=async()=>{
       try{const f=await api(`contents/data.js?ref=${l[b.dataset.v].sha}`);data=read(text64(f.content)).data;ask.close();faces();open_('projects');show('');keep();status()}
@@ -445,6 +448,7 @@ async function watch(want){
 }
 
 /* ---------- start ---------- */
+$$('[data-size]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.size===size));
 (async()=>{
   try{
     const now=await latest(),d=await store('readonly',s=>s.get('draft')).catch(()=>null);

@@ -54,6 +54,7 @@ textarea{resize:vertical;min-height:76px;field-sizing:content}textarea.tall{min-
 .big{max-width:230px;margin-top:8px}
 .tools{margin-top:14px;padding:14px 16px;background:#e9e6d9;border-radius:6px}.tools label:first-child{margin-top:0}
 .acts{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+.field+.brow{margin-top:8px}
 .pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pick button{height:64px;border-radius:2px}.pick img{height:64px;width:auto;max-width:110px;object-fit:cover;display:block}.pick [aria-pressed=true]{outline:3px solid var(--blue);outline-offset:1px}
 .show{border-top:1.5px solid var(--line);padding:14px 0}.show label{margin-top:10px}
 details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 0}
