@@ -101,7 +101,7 @@ const PLAN={
 'burst':{lead:src('burst-',2),aside:{src:src('burst-',5),tag:'Burst City'},rows:[[src('burst-',1),{src:src('burst-',4),tag:'Cardboard prototype'}]]}
 };
 /* the light switch: knob up and filled in for on, knob down and outlined for off */
-const TOGGLE='<button type="button" class="switch" role="switch" aria-checked="true" aria-label="Light"><i></i><span aria-hidden="true"><b>On</b><b>Off</b></span></button>';
+const TOGGLE='<button type="button" class="switch" role="switch" aria-checked="true" aria-label="Light"><i aria-hidden="true"><b></b></i></button>';
 const flat=i=>i.images.flatMap(x=>x.row||(x.src?[x]:[]));
 function first(i,{lead,flip,say='',text=i.text,after=''}){
   const long=i.specs.filter(s=>String(s[1]).length<200),open=i.slug==='horse-altar';
