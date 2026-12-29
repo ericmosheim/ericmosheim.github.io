@@ -150,7 +150,7 @@ window.SITE_DATA = {
       ],
       "text": [
         "Coming to the end of my time at Parsons, I wanted to make myself a place to continue making and learning. A portable woodshop and library. Throughout my thesis, [History as Mentor](#history-as-mentor), I had come to understand reading as a means of making, and making as a means of learning. Books hang the way tools do, and tools sit on the shelf the way books do.",
-        "sort of encapsulates who I am and what I plan to do"
+        "The shelves are made of insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The top drawer, made of pine, is the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a surface for the next one."
       ],
       "images": [
         {
