@@ -245,6 +245,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "fossil-mount",
+      "homeCrop": "50% 50%",
       "layout": "gallery",
       "section": "lighting",
       "title": "Fossil Mount",
@@ -967,6 +968,7 @@ window.SITE_DATA = {
     },
     {
       "slug": "vessel-chair",
+      "homeCrop": "46% 50%",
       "layout": "gallery",
       "section": "furniture",
       "title": "Vessel Chair",
