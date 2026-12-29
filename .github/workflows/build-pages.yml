@@ -1,0 +1,30 @@
+# After every change to the site, rewrites the project pages so they match data.js, then publishes them.
+name: Build project pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node build.js
+      - name: Save and publish the pages that changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Every page is already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild project pages"
+          git pull --rebase
+          git push
+          # GitHub doesn't publish commits made by a workflow unless it is asked to
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

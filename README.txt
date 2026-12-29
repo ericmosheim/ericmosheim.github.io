@@ -1,30 +1,28 @@
 ERIC MOSHEIM SITE
+https://ericmosheim.com, hosted on GitHub Pages. Pushing to the main branch updates the live site.
 
-What is here
-  index.html   the site (do not edit)
-  data.js      all of your text and the list of projects (edit this)
-  img/         all images
+What to edit
+  data.js      all project text, dates, materials, photo lists, email and Instagram
+  img/         all photos
+  render.js    page layouts: which photo goes where, the About page and exhibitions list
+  site.css     type, color, spacing
+  site.js      hovers, transitions, the photo viewer, the light switch, the stools
 
-Preview: double-click index.html.
+Do not edit
+  Any .html file, sizes.js, sitemap.xml or robots.txt. build.js writes them, and changes made there are lost.
 
-Add a project (5 minutes)
-  1. Put the images in img/ and name them like the project: my-new-piece-1.jpg, my-new-piece-2.jpg
-  2. Open data.js in TextEdit (Format > Make Plain Text) or any code editor.
-  3. Copy an existing project block (from { to }) and paste it right after another block. Put a comma between blocks.
-  4. Change the title, section ("objects", "curated" or "prints"), date ("2026-12" decides the order, newest first),
-     season, specs, text and the image names. Delete spec rows you do not need.
-  5. Save and refresh index.html. If the page is blank, a comma or quotation mark is missing.
+How it works
+  Every project has its own address (ericmosheim.com/ark is ark.html) with its text and photos already in the page,
+  so Google, ChatGPT and link previews can read it. Clicking around the site doesn't reload anything.
+  After each push, GitHub runs build.js and rewrites the pages to match (.github/workflows/build-pages.yml).
+  To do it by hand: node build.js
+  Visitors see new text from data.js right away, even before the pages are rebuilt.
 
-Edit About text, email, Instagram and the Exhibited list: the "site" section at the top of data.js.
-Remove a project: delete its block.
+Add a project
+  1. Put the photos in img/, named like the project: my-new-piece-1.jpg, my-new-piece-2.jpg
+  2. In data.js, copy an existing project from { to } and paste it after another one, with a comma between them.
+  3. Change the slug (this becomes the address), title, section, date ("2026-12" sets the order, newest first),
+     season, specs, text and photo names.
+  It gets a simple layout by itself. To compose the photos by hand, add it to PLAN (and HOME) in render.js.
 
-Publish
-  Drag this whole folder onto https://app.netlify.com/drop. It gives you a link right away. To use
-  ericmosheim.com, add it as a custom domain in Netlify and point the domain's DNS there (Cargo currently holds it).
-  Any static host works (GitHub Pages, Cloudflare Pages).
-
-Or send me the images and a few lines and I will add the project for you.
-
-About page
-  Portrait: put a photo in img/ and set "portrait": "img/portrait.jpg" in data.js.
-  CV: put the PDF in the folder and set "cv": "cv.pdf".
+Hide a project: add "hidden": true to it in data.js. Its page is removed.
