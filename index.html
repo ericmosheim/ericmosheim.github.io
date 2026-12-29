@@ -370,6 +370,56 @@ body:has(#ecDoc[open]){overflow:hidden}
   .thesis .hm-study+.mscene .galx .gt img{height:42px;width:auto}
 }
 @media(prefers-reduced-motion:reduce){.hm-project .scene,.hm-project .galx .sl{transition:none}}
+
+/* About: portrait and contact details beside the statement and exhibition index. */
+#grid.about{--quiet:#706f69;grid-template-columns:.62fr 1.5fr 2fr;align-items:start;font:clamp(14px,1.08vw,18px)/1.46 var(--sans);letter-spacing:-.015em}
+#grid.about .txt,#grid.about #txt{display:contents}
+#grid.about .imgs,#grid.about .legend{display:none}
+#grid.about .nav{font-size:clamp(13px,1vw,16px);line-height:1.22}
+#grid.about .nav h4{color:var(--quiet)}
+#grid.about #txt a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+#grid.about #txt a:hover{color:#65635c}
+#grid.about aside{min-width:0}
+#grid.about aside{padding-right:5.5vw}
+#grid.about img{width:100%;height:auto;display:block}
+#grid.about dl{display:grid;grid-template-columns:max-content 1fr;gap:.38em 1.25em;font-size:clamp(13px,1vw,17px);margin:1.55em 0 0}
+#grid.about dt,#grid.about time{color:var(--quiet)}#grid.about dd,#grid.about p{margin:0}#grid.about dd{min-width:0;overflow-wrap:anywhere}#grid.about dt:nth-of-type(3),#grid.about dd:nth-of-type(3){margin-top:.8em}
+#grid.about article{min-width:0}
+#grid.about .intro{font:italic 320 clamp(32px,3.15vw,67px)/1.055 var(--serif);letter-spacing:-.034em;text-wrap:balance;text-align:right;margin:-.095em 0 0 auto}
+#grid.about .bio{max-width:51ch;margin:clamp(32px,3.6vw,68px) 0 0;text-wrap:pretty}
+#grid.about h2{font:340 clamp(23px,2vw,37px)/1.12 var(--serif);letter-spacing:-.028em;margin:clamp(38px,4.25vw,80px) 0 .74em}
+#grid.about section{display:grid;grid-template-columns:4.3em minmax(0,1fr);font-size:clamp(13px,1.01vw,17px);border-bottom:1px solid var(--rule)}
+#grid.about section>*{border-top:1px solid var(--rule);padding:.67em 0}
+#grid.about time{font-variant-numeric:tabular-nums;padding-top:.91em}#grid.about i{font:340 1.28em/1.21 var(--serif);letter-spacing:-.019em}
+#grid.about #txt section a{text-decoration-color:#aaa69c}#grid.about small{display:block;color:var(--quiet);font-size:.94em;margin-top:.2em}
+#grid.about footer{display:none}
+@media(max-width:1020px){
+  #grid.about aside{padding-right:3.4vw}
+  #grid.about dl{gap:.38em .8em}
+}
+@media(max-width:860px){
+  #grid.about nav{display:none}
+  #grid.about{display:grid;grid-template-columns:40% 60%}
+  #grid.about footer{display:block;grid-column:1/-1;order:6;margin:38px 0 0}
+  #grid.about aside{padding-right:4vw}
+  #grid.about dl{display:block}
+  #grid.about dt{margin-top:1em}
+  #grid.about dt:nth-of-type(3),#grid.about dd:nth-of-type(3){margin-top:0}
+  #grid.about dt:nth-of-type(3){padding-top:1em}
+}
+@media(max-width:660px){
+  #grid.about{display:flex;flex-direction:column;align-items:stretch;padding-bottom:38px}
+  #grid.about article{display:contents}
+  #grid.about .intro{order:1;font-size:clamp(29px,7.65vw,42px)}
+  #grid.about aside{order:2;display:grid;grid-template-columns:42% 1fr;gap:5vw;align-items:center;padding:0;margin:34px 0 0}
+  #grid.about dl{margin:0;font-size:clamp(12px,3.2vw,15px)}
+  #grid.about dt:first-child{margin-top:0}
+  #grid.about .bio{order:3;font-size:16px;margin-top:28px}
+  #grid.about h2{order:4}
+  #grid.about section{order:5;grid-template-columns:3.55em 1fr}
+  #grid.about section>*{padding:.85em 0}
+  #grid.about time{padding-top:1.05em}
+}
 </style>
 <script>document.write('<script src="data.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 </head>
@@ -661,15 +711,23 @@ function printsImgs(){
 }
 
 function aboutTxt(){
-  var ex=SITE.exhibitions&&SITE.exhibitions.length?SITE.exhibitions.map(function(e){return '<dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd>'}).join(''):'';
-  var rows=(SITE.cv?'<dt>CV</dt><dd><a href="'+esc(SITE.cv)+'" target="_blank" rel="noopener">Download</a></dd>':'')+
-    '<dt>Instagram</dt><dd><a href="'+esc(SITE.instagram)+'" target="_blank" rel="noopener">'+esc(String(SITE.instagram).replace(/^https?:\/\/(www\.)?instagram\.com\//,'@').replace(/\/$/,''))+'</a></dd>'+
-    '<dt>Email</dt><dd><a href="mailto:'+esc(SITE.email)+'">'+esc(SITE.email)+'</a></dd>'+ex;
-  return '<div class="flow"><div class="blk tt"><p class="kind" style="color:var(--gray)">About</p><h1 class="t">'+esc(SITE.name)+'</h1></div><div class="blk"><dl class="specs">'+rows+'</dl></div></div>';
-}
-function aboutImg(){
-  var im=SITE.portrait?'<img src="'+esc(SITE.portrait)+'" alt="'+esc(SITE.name)+'">':'<div class="ph" style="aspect-ratio:4/5">portrait</div>';
-  return '<div class="hero" style="--dc:var(--ink)"><div class="scene one on s0 h1 nz"><figure><span class="mt"><span class="fr cm">'+im+'</span></span></figure></div></div>';
+  return `<aside><img width="1400" height="1776" src="${esc(SITE.portrait)}" alt="Eric Mosheim in the workshop">
+<dl><dt>Practice</dt><dd>Designer and fabricator<br>New York City</dd>
+<dt>Education</dt><dd>BFA Product Design, 2024<br>Parsons School of Design</dd>
+<dt>Email</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd>
+<dt>Instagram</dt><dd><a href="${esc(SITE.instagram)}">@ericmosh</a></dd></dl></aside>
+<article><p class="intro">Eric Mosheim is a designer and fabricator whose work explores the relationships between people, objects, and the worlds they inhabit.</p>
+<p class="bio">He thinks of an object as the tip of an iceberg. Beneath it lie the circumstances of its making, its conception, and the life of its maker. He approaches making as a means of learning and design as a form of unspoken dialogue.</p>
+<h2>Selected Exhibitions</h2>
+<section>
+<time>2026</time><p><a href="#horse-altar"><i>Horse Show</i></a>, Joint NYC, New York</p>
+<span></span><p><i>4th Annual Garage Sale of Upscale Garbage</i>, Brooklyn</p>
+<span></span><p><i>Apparatus</i>, Morto Vivo, Portugal</p>
+<span></span><p><i>For the Time Being</i>, Royal Beef Gallery, Brooklyn</p>
+<time>2025</time><p><a href="#exquisite-corpse"><i>Exquisite Corpse</i></a>, Fredericks &amp; Mae, New York<small>Co-curator and participant</small></p>
+<time>2024</time><p><i>Continuum</i>, Parsons School of Design, New York<small>Class of 2024 Capstone Exhibition</small></p>
+<span></span><p><a href="#birch-table"><i>The New Antique Sale</i></a>, Hal Bromm, New York</p>
+</section></article><footer><a href="#">← All projects</a></footer>`;
 }
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
@@ -741,7 +799,7 @@ function route(){
   if(bookOff){bookOff();bookOff=null}
   if(homeOff){homeOff();homeOff=null}
   var h=(location.hash||'').replace('#',''), it=bySlug(h);
-  if(h==='about') show('compact','about',aboutTxt(),aboutImg(),'About | '+SITE.name,'proj');
+  if(h==='about') show('compact','about',aboutTxt(),'','About | '+SITE.name,'about');
   else if(h==='prints') show('compact','prints','',printsImgs(),'Prints | '+SITE.name);
   else if(it&&it.section!=='prints'){document.documentElement.classList.toggle('dark',it.section==='lighting');var pf=projectFlow(it);show('compact',it.slug,pf.txt,pf.imgs,bare(it.title)+' | '+SITE.name,'proj'+(pf.cls?' '+pf.cls:''));flowInit();bookInit();galInit();ecLegOff=connectLegs();carryIn(it)}
   else{show('home','',cardsHtml(),plateHtml(),SITE.name);homeInit()}
