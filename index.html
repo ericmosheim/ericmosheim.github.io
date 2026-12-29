@@ -113,8 +113,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .facts dt{color:var(--blue);font-weight:500}
 .aside{margin-top:34px;max-width:440px}
 .ph .switch{position:absolute;left:0;bottom:0;width:auto;cursor:pointer;background:var(--paper);padding:12px 16px 0 0}
-.switch svg{width:38px;height:56px}
-.low{fill:#ec6054;transition:fill .08s}.switch[aria-checked=false] .low{fill:#9c1d18}
+.switch i{display:block;width:30px;height:58px;border:2.5px solid #d6322a;border-radius:15px;background:#d6322a;transition:background .14s}
+.switch i::after{content:'';display:block;width:19px;height:19px;margin:3px;border-radius:50%;background:var(--paper);transition:transform .14s cubic-bezier(.4,0,.3,1),background .14s}
+.switch[aria-checked=false] i{background:transparent}.switch[aria-checked=false] i::after{background:#d6322a;transform:translateY(28px)}
 .lamp{overflow:hidden}
 .lamp .glow{position:absolute;inset:0;transform-origin:0 0;transform:translate(-9.86%,-11.2%) scale(1.195);transition:opacity .16s ease .07s}
 .lamp.off .glow{opacity:0}
@@ -232,7 +233,6 @@ body:has(dialog[open]){overflow:hidden}
 .stools .row{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:26px var(--g);margin-bottom:26px}.stool .who{display:block}.who button{display:block;padding:4px 0}
 .mine .pair{flex-wrap:nowrap;gap:var(--g)}.mine .pair .ph{flex:var(--r) 1 0px}
 .method,.study{margin-top:100px}.study .row{gap:var(--g)}.study .cell{margin-bottom:32px}.study h2{margin-bottom:20px}.cut{margin-bottom:24px}
-.switch svg{width:34px;height:50px}
 .shows li{grid-template-columns:56px 1fr}.shows span{grid-column:2}
 .next{align-items:center}.next b{font-size:min(10.5vw,60px)}.next em{margin-bottom:8px}
 .ends .push{margin-left:0}
@@ -372,8 +372,8 @@ const PLAN={
 'vessel-chair':{flip:1,lead:src('vessel-chair-',1),rows:[[src('vessel-chair-',3),src('vessel-chair-',2)]]},
 'burst':{lead:src('burst-',2),aside:{src:src('burst-',5),tag:'Burst City'},rows:[[src('burst-',1),{src:src('burst-',4),tag:'Cardboard prototype'}]]}
 };
-/* a red rocker switch */
-const TOGGLE=`<button type="button" class="switch" role="switch" aria-checked="true" aria-label="Light"><svg viewBox="0 0 60 88" aria-hidden="true"><rect width="60" height="88" rx="7" fill="#23231f"/><path d="M6 44V9.5A3.5 3.5 0 0 1 9.5 6h41A3.5 3.5 0 0 1 54 9.5V44Z" fill="#d6322a"/><path class="low" d="M6 44H54V78.5A3.5 3.5 0 0 1 50.5 82h-41A3.5 3.5 0 0 1 6 78.5Z"/><path d="M28.4 17.5h3.2v15h-3.2z" fill="#f4f2e9"/><circle cx="30" cy="63" r="6.4" fill="none" stroke="#f4f2e9" stroke-width="3.2"/></svg></button>`;
+/* the light switch: knob up and filled in for on, knob down and outlined for off */
+const TOGGLE='<button type="button" class="switch" role="switch" aria-checked="true" aria-label="Light"><i></i></button>';
 const flat=i=>i.images.flatMap(x=>x.row||(x.src?[x]:[]));
 function first(i,{lead,flip,say='',text=i.text,after=''}){
   const long=i.specs.filter(s=>String(s[1]).length<200),open=i.slug==='horse-altar';
