@@ -104,7 +104,7 @@ history.scrollRestoration='manual';
 const view=$('#view'),big=$('img',view);let set=[],n=0,from=null;
 function show(k){n=(k+set.length)%set.length;const s=set[n];big.src=s.src;big.alt=s.alt;$('p',view).textContent=`${s.cap?s.cap+'  ':''}${set.length>1?`${n+1} / ${set.length}`:''}`;new Image().src=set[(n+1)%set.length].src}
 function enlarge(b){
-  from=b;const every=$$('[data-view]',app);set=[];let start=0;
+  from=b;const every=$$('[data-view]',b.closest('[data-set]')||app);set=[];let start=0;
   every.forEach(x=>{
     const all=x.dataset.all;
     const add=(s,c)=>set.push({src:s,cap:c||'',alt:ALT[s]||$('img',x).alt});

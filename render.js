@@ -62,9 +62,9 @@ const facts=l=>l.length?`<dl class="facts">${l.map(([k,v])=>`<dt>${esc(k)}</dt><
 const HOME=()=>{
   const c=(s,o={})=>({slug:s,...o});
   return [
-    [c('horse-altar',{src:src('horse-altar-',1),r:.8,first:1,alt:src('horse-altar-',2),altPos:'42% 50%'}),[c('fossil-mount',{src:src('coral-fossil-light-',1),r:1.5}),c('exquisite-corpse',{src:'img/ec/h00.webp',r:1.12,pos:'50% 62%'})]],
+    [c('horse-altar',{src:src('horse-altar-',1),r:.8,first:1}),[c('fossil-mount',{src:src('coral-fossil-light-',1),r:1.5}),c('exquisite-corpse',{src:'img/ec/h00.webp',r:1.12,pos:'50% 62%'})]],
     [c('tool-shelf',{src:src('tool-shelf-',1),r:.7147}),c('history-as-mentor',{src:'img/thesis-acetate.jpg',r:.86}),c('ash-light',{src:src('ash-light-',1),r:.75,pos:'50% 0'})],
-    [c('ark',{src:src('ark-',2),r:1.3333,small:'img/ark-pdf.jpg',alt:'img/ark-pdf.jpg',whole:1}),c('rocking-stool',{src:src('rocking-stool-',1),r:.8})],
+    [c('ark',{src:src('ark-',2),r:1.3333,small:'img/ark-pdf.jpg'}),c('rocking-stool',{src:src('rocking-stool-',1),r:.8})],
     [c('birch-table',{src:src('birch-table-',1),r:.8}),c('vessel-chair',{src:src('vessel-chair-',1),r:1.25}),c('burst',{src:src('burst-',2),r:.6663})]
   ];
 };
@@ -74,9 +74,7 @@ const cover=i=>i.slug==='exquisite-corpse'?'img/ec/h00.webp':(i.images[0]||{}).s
 function card(p,o=''){
   const i=find(p.slug);if(!i)return '';
   const img=`<img src="${p.src}" alt="${esc(ALT[p.src]||i.title)}" decoding="async"${p.pos?` style="object-position:${p.pos}"`:''}>`;
-  /* alt: a second photo that shows while the first is hovered */
-  const over=p.alt?`<img class="alt${p.whole?' whole':''}" src="${p.alt}" alt="" decoding="async"${p.altPos?` style="object-position:${p.altPos}"`:''}>`:'';
-  return `<a class="ph work${p.first?' work-first':''}" href="${to(i.slug)}" data-slug="${i.slug}" style="--r:${p.r}${o?`;--o:${o}`:''}"><span class="pic">${p.small?`<picture><source media="(max-width:900px)" srcset="${p.small}">${img}</picture>`:img}${over}</span><b>${esc(i.title)}</b></a>`;
+  return `<a class="ph work${p.first?' work-first':''}" href="${to(i.slug)}" data-slug="${i.slug}" style="--r:${p.r}${o?`;--o:${o}`:''}"><span class="pic">${p.small?`<picture><source media="(max-width:900px)" srcset="${p.small}">${img}</picture>`:img}</span><b>${esc(i.title)}</b></a>`;
 }
 function home(){
   let year='';
@@ -145,12 +143,13 @@ function corpse(i){
   for(let k=0;k<legs.length;k+=3)groups.push(legs.slice(k,k+3));
   const fours=[];for(let k=1;k<groups.length;k+=4)fours.push(groups.slice(k,k+4));
   const im=open.stage.images.map(x=>x.src);
-  return first({...i,specs:[]},{lead:'img/ec/h00.webp',say:`<div class="paper"><button type="button" data-doc="invitation"><img src="img/ec/envelope.webp" alt="">Open the invitation</button><button type="button" data-doc="flyer"><img src="img/ec/flyer.webp" alt="">View the flyer</button></div>`})
-  +row([1,2,3].map(n=>`img/ec/h0${n}.webp`))
-  +`<section class="sec split low"><div class="cell"><h2>${esc(open.label)}</h2>${facts(open.rows)}</div><div>${row([im[0]])}</div></section>`+row(im.slice(1),'pairs')
+  /* data-set: enlarged photos only step through their own set */
+  return '<div data-set>'+first({...i,specs:[]},{lead:'img/ec/h00.webp',say:`<div class="paper"><button type="button" data-doc="invitation"><img src="img/ec/envelope.webp" alt="">Open the invitation</button><button type="button" data-doc="flyer"><img src="img/ec/flyer.webp" alt="">View the flyer</button></div>`})
+  +row([1,2,3].map(n=>`img/ec/h0${n}.webp`))+'</div><div data-set>'
+  +`<section class="sec split low"><div class="cell"><h2>${esc(open.label)}</h2>${facts(open.rows)}</div><div>${row([im[0]])}</div></section>`+row(im.slice(1),'pairs')+'</div><div data-set>'
 +`<section class="sec split mine"><div class="cell"><h2>${esc(mine.label)}</h2><div class="read">${paras(mine.paras)}</div>${facts(mine.rows)}</div>
   <div class="row pair">${ph({src:i.lit})}${stool(groups[0])}</div></section>
-  <section class="stools" aria-label="Stools">${fours.map(f=>`<div class="row">${f.map(stool).join('')}</div>`).join('')}</section>`;
+  <section class="stools" aria-label="Stools">${fours.map(f=>`<div class="row">${f.map(stool).join('')}</div>`).join('')}</section></div>`;
 }
 
 /* ---------- History as Mentor ---------- */
@@ -172,11 +171,11 @@ const SHOWS=[
 ['2024','Continuum','Parsons School of Design, New York','Class of 2024 Capstone Exhibition'],
 ['','The New Antique Sale','Hal Bromm, New York','','birch-table']];
 function about(){
-  return `<div class="about"><section class="first"><div class="head"><h1 class="state" tabindex="-1">Eric Mosheim is a designer and fabricator whose work explores the relationships between people, objects, and the worlds they inhabit.</h1></div>
-  <div class="lead" style="--r:${ratio({src:SITE.portrait})}">${ph(SITE.portrait,'',1)}</div>
-  <div class="say"><p>He thinks of an object as the tip of an iceberg. Beneath it lie the circumstances of its making, its conception, and the life of its maker. He approaches making as a means of learning and design as a form of unspoken dialogue.</p>
-  <dl class="facts"><dt>Practice</dt><dd>Designer and fabricator, New York City</dd><dt>Education</dt><dd>BFA Product Design, 2024, Parsons School of Design</dd><dt>Email</dt><dd><a class="txtlink" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd><dt>Instagram</dt><dd><a class="txtlink" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">@ericmosh</a></dd></dl></div></section>
-  <section class="sec"><h2>Selected Exhibitions</h2><ul class="shows">${SHOWS.map(([y,t,w,n,s])=>`<li><time>${y}</time>${s&&find(s)?`<a href="${to(s)}"><b>${esc(t)}</b></a>`:`<b>${esc(t)}</b>`}<span>${esc(w)}${n?`<small>${esc(n)}</small>`:''}</span></li>`).join('')}</ul></section></div>`;
+  return `<div class="about"><h1 class="state" tabindex="-1">Eric Mosheim is a designer and fabricator whose work explores the relationships between people, objects, and the worlds they inhabit.</h1>
+  <p class="bio">He thinks of an object as the tip of an iceberg. Beneath it lie the circumstances of its making, its conception, and the life of its maker. He approaches making as a means of learning and design as a form of unspoken dialogue.</p>
+  <div class="who-is">${ph(SITE.portrait,'',1)}
+  <dl class="facts"><dt>Practice</dt><dd>Designer and fabricator, New York City</dd><dt>Education</dt><dd>BFA Product Design, 2024, Parsons School of Design</dd><dt>Email</dt><dd><a class="txtlink" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd><dt>Instagram</dt><dd><a class="txtlink" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">@ericmosh</a></dd></dl></div>
+  <section class="exhibits"><h2>Selected Exhibitions</h2><ul class="shows">${SHOWS.map(([y,t,w,n,s])=>`<li><time>${y}</time>${s&&find(s)?`<a href="${to(s)}"><b>${esc(t)}</b></a>`:`<b>${esc(t)}</b>`}<span>${esc(w)}${n?`<small>${esc(n)}</small>`:''}</span></li>`).join('')}</ul></section></div>`;
 }
 
 /* ---------- foot ---------- */

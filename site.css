@@ -15,6 +15,7 @@ img,video,svg{display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
@@ -64,8 +65,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .peek img.on{opacity:1}
 .hang .row{margin-bottom:34px}
 .pic{display:block;position:relative}
-.ph .alt{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .22s steps(4,end)}.ph .whole{object-fit:contain;background:var(--paper)}
-@media(hover:hover){.work:hover .alt,.work:focus-visible .alt{opacity:1}}
 .work b{display:block;font:500 16px/1.2 var(--sans);letter-spacing:-.02em;margin-top:9px}
 .work:hover b,.work:focus-visible b{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
@@ -141,15 +140,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .turn button:hover:not(:disabled){background:var(--blue);color:var(--paper)}.turn button:disabled{opacity:.3;cursor:default}
 .turn span{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
 
-/* about */
-.about .first{align-items:start}
-.head .state{font:400 clamp(30px,3.3vw,56px)/1.06 var(--serif);letter-spacing:-.036em;color:var(--blue);margin:-.12em 0 0;text-wrap:pretty}
-.about .say p{margin-top:28px}
-.shows{list-style:none;margin-top:26px}
-.shows li{display:grid;grid-template-columns:minmax(60px,1fr) 5fr 6fr;gap:4px var(--g);align-items:baseline;padding:13px 0;border-top:1.5px solid var(--line)}
+/* about: exhibitions start on the first screen, beside a smaller portrait */
+.about{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,25vw,440px);grid-template-rows:auto auto 1fr;column-gap:clamp(40px,7vw,130px);margin-top:14px}
+.about>.state,.about>.bio,.about>.exhibits{grid-column:1}.about>.who-is{grid-column:2;grid-row:1/4}
+.state{font:400 clamp(28px,2.75vw,48px)/1.08 var(--serif);letter-spacing:-.034em;color:var(--blue);margin:-.12em 0 0;text-wrap:pretty}
+.bio{font-size:clamp(17px,1.3vw,22px);line-height:1.46;max-width:36em;margin-top:22px}
+.exhibits{margin-top:clamp(36px,3.8vw,64px)}.exhibits h2{font:700 clamp(28px,2.4vw,42px)/1 var(--sans);letter-spacing:-.05em;color:var(--blue)}
+.shows{list-style:none;margin-top:18px}
+.shows li{display:grid;grid-template-columns:minmax(54px,1fr) 7fr 6fr;gap:4px var(--g);align-items:baseline;padding:10px 0;border-top:1.5px solid var(--line)}
 .shows li:last-child{border-bottom:1.5px solid var(--line)}
 .shows time{font:500 16px/1 var(--sans);color:var(--blue)}
-.shows b{font:400 clamp(22px,2.1vw,36px)/1.1 var(--serif);letter-spacing:-.03em}
+.shows b{font:400 clamp(20px,1.65vw,28px)/1.12 var(--serif);letter-spacing:-.025em}
 .shows a:hover b{color:var(--blue)}.shows a b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
 .shows span{font:400 16px/1.35 var(--sans)}.shows span small{display:block;font-size:14px;color:var(--soft)}
 
@@ -220,7 +221,8 @@ body:has(dialog[open]){overflow:hidden}
 .shows li{grid-template-columns:56px 1fr}.shows span{grid-column:2}
 .next{align-items:center}.next b{font-size:min(10.5vw,60px)}.next em{margin-bottom:8px}
 .ends .push{margin-left:0}
-.about .first>.head{order:-1}.head .state{font-size:min(8.6vw,46px);margin-bottom:20px}
+.about{display:block;margin-top:6px}.state{font-size:min(7.7vw,44px)}.bio{margin-top:18px}
+.who-is{display:grid;grid-template-columns:5fr 6fr;gap:18px;align-items:end;margin-top:26px}.who-is .facts{display:block;margin:0;font-size:14px}.who-is dd+dt{margin-top:9px}.exhibits{margin-top:44px}
 #view img{padding:10px}#view div{padding:4px 14px 12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
