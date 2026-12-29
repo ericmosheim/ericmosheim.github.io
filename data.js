@@ -222,28 +222,6 @@ window.SITE_DATA = {
       "caps": {}
     },
     {
-      "slug": "sun-and-moon",
-      "section": "objects",
-      "title": "Sun and Moon",
-      "subtitle": "",
-      "date": "2026-11",
-      "season": "2026",
-      "specs": [
-        ["Materials", "[confirm]"],
-        ["Exhibited", "Ornament sale, Fredericks and Mae"],
-        ["Dimensions", "[confirm]"]
-      ],
-      "text": ["A sun and a moon, both lit, made for the Fredericks and Mae ornament sale."],
-      "images": [
-        {"src": "img/sun-and-moon-2.jpg", "cap": ""},
-        {"src": "img/sun-and-moon-1.jpg", "cap": ""},
-        {"src": "img/sun-and-moon-3.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
       "slug": "fossil-mount",
       "homeCrop": "50% 50%",
       "layout": "gallery",
@@ -285,28 +263,6 @@ window.SITE_DATA = {
       ],
       "placeholders": 0,
       "caps": {}
-    },
-    {
-      "slug": "assemblage-wall-hook",
-      "section": "objects",
-      "title": "Assemblage Wall Hook",
-      "subtitle": "",
-      "date": "2026-03",
-      "season": "Spring 2026",
-      "specs": [
-        ["Materials", "[confirm]"],
-        ["Exhibited", "Apparatus: Hooks Made From Waste, Estúdio Morto Vivo, Porto"],
-        ["Dimensions", "[confirm]"]
-      ],
-      "text": ["A wall hook assembled from scrap, made for Apparatus, a show of hooks made from waste."],
-      "images": [
-        {"src": "img/assemblage-wall-hook-1.jpg", "cap": ""},
-        {"src": "img/assemblage-wall-hook-2.jpg", "cap": ""},
-        {"src": "img/assemblage-wall-hook-3.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
     },
     {
       "slug": "ash-light",
@@ -837,30 +793,6 @@ window.SITE_DATA = {
       "caps": {}
     },
     {
-      "slug": "from-scratch",
-      "hidden": true,
-      "section": "furniture",
-      "title": "From Scratch",
-      "subtitle": "",
-      "date": "2023-09",
-      "season": "Fall 2023",
-      "specs": [
-        ["Materials", "Recycled Paper, Rice Glue, Milkweed, Wool Roving"]
-      ],
-      "text": [
-        "A collaboration with [Thomas Granger](https://thomasgrangerdesign.com/), who made the felt and the graphic identity, including the field guide.",
-        "What does it mean to make “from scratch”? To find out, Thomas and I made a chair with every material produced ourselves, from the most basic level. Controlling the source and lifecycle of each material made it trustworthy. Instead of buying wood and unknowingly supporting a timber industry with many environmental shortcomings, I developed a paper pulp composite from recycled paper and rice glue to take on the characteristics of wood. Thomas wet felted wool roving and milkweed seed fiber into a modular cushion.",
-        "I built the wooden prototype shown here, dressed with Thomas’s felt. The pulp samples are my material studies."
-      ],
-      "images": [
-        {"src": "img/from-scratch-1.jpg", "cap": ""},
-        {"src": "img/from-scratch-2.jpg", "cap": ""},
-        {"src": "img/from-scratch-3.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {}
-    },
-    {
       "slug": "ark",
       "section": "objects",
       "title": "Ark",
@@ -882,24 +814,6 @@ window.SITE_DATA = {
       "caps": {},
       "hover": "img/ark-pdf.jpg",
       "heroEmbed": {"src": "design-as-unspoken-dialogue.pdf", "label": "Design as Unspoken Dialogue (PDF)", "pages": ["img/ark-book-1.jpg","img/ark-book-2.jpg","img/ark-book-3.jpg","img/ark-book-4.jpg","img/ark-book-5.jpg","img/ark-book-6.jpg","img/ark-book-7.jpg","img/ark-book-8.jpg"]}
-    },
-    {
-      "slug": "ad-hoc",
-      "section": "objects",
-      "title": "Ad Hoc",
-      "subtitle": "",
-      "date": "2023-05",
-      "season": "Spring 2023",
-      "specs": [
-        ["Materials", "Street Wood, Hardware"]
-      ],
-      "text": ["Inspired by my visits to [Skilset](https://www.instagram.com/skilset/) in Brooklyn, I decided to harvest the fruits of the street (litter) and design and make a coat rack from it. Thanks to National Grid’s “kindness” in abandoning this plank in front of my building, I had my opportunity. With only my trusty jobsite table saw, I split the plank into four triangular beams, a lap-joint foot, and eight hooks. The pieces fit together with just two bolts in a cross formation."],
-      "images": [
-        {"src": "img/ad-hoc-1.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
     },
     {
       "slug": "rocking-stool",
@@ -927,46 +841,6 @@ window.SITE_DATA = {
       "caps": {}
     },
     {
-      "slug": "grandpa-in-the-woods",
-      "section": "prints",
-      "title": "Grandpa in the Woods",
-      "subtitle": "",
-      "date": "2023-06",
-      "season": "",
-      "specs": [
-        ["Technique", "printed on reclaimed industrial waste"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/grandpa-in-the-woods-1.jpg", "cap": ""},
-        {"src": "img/grandpa-in-the-woods-2.jpg", "cap": ""},
-        {"src": "img/grandpa-in-the-woods-3.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
-      "slug": "king-david",
-      "section": "prints",
-      "title": "King David",
-      "subtitle": "",
-      "date": "2023-05",
-      "season": "",
-      "specs": [
-        ["Technique", "on glass"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/king-david-1.jpg", "cap": ""},
-        {"src": "img/king-david-2.jpg", "cap": ""},
-        {"src": "img/king-david-3.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
       "slug": "vessel-chair",
       "homeCrop": "46% 50%",
       "layout": "gallery",
@@ -988,25 +862,6 @@ window.SITE_DATA = {
       ],
       "placeholders": 0,
       "caps": {}
-    },
-    {
-      "slug": "jan-chair",
-      "section": "furniture",
-      "title": "Jan Chair",
-      "subtitle": "",
-      "date": "2022-10",
-      "season": "Fall 2022",
-      "specs": [
-        ["Materials", "Walnut, Steel, Hand-Dyed Canvas"]
-      ],
-      "text": ["What chair is needed today? To answer this question, I explored furniture that aids recovery, which felt especially pertinent as we navigated strict COVID regulations. I drew inspiration from the Adirondack chair, used as a therapeutic tool for tuberculosis in the 19th century. It was made to be “simple but comfortable” and to “open your chest up.” Adapting this idea to the insecure post-COVID environment, I set out to fuse therapeutic aid with a throne. Beyond literally opening the chest, the design intends to revitalize it, to “pump your chest.”"],
-      "images": [
-        {"src": "img/jan-chair-1.jpg", "cap": ""},
-        {"src": "img/jan-chair-2.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
     },
     {
       "slug": "burst",
@@ -1031,80 +886,6 @@ window.SITE_DATA = {
       ],
       "placeholders": 0,
       "caps": {}
-    },
-    {
-      "slug": "mosh-logo",
-      "section": "prints",
-      "title": "MOSH Logo",
-      "subtitle": "",
-      "date": "2023-04",
-      "season": "",
-      "specs": [
-        ["Technique", "on felt, cover of the From Scratch process book"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/mosh-logo-1.jpg", "cap": ""},
-        {"src": "img/mosh-logo-2.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
-      "slug": "mom-and-dad",
-      "section": "prints",
-      "title": "Mom and Dad in Golden Gate Park",
-      "subtitle": "",
-      "date": "2023-03",
-      "season": "",
-      "specs": [
-        ["Technique", "in a homemade walnut and mahogany frame"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/mom-and-dad-1.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
-      "slug": "my-buddy-tombo",
-      "section": "prints",
-      "title": "My Buddy Tombo",
-      "subtitle": "",
-      "date": "2023-02",
-      "season": "",
-      "specs": [
-        ["Technique", "blockprint on Japanese masa paper"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/my-buddy-tombo-1.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
-    },
-    {
-      "slug": "hey-bud",
-      "section": "prints",
-      "title": "Hey Bud",
-      "subtitle": "",
-      "date": "2023-01",
-      "season": "",
-      "specs": [
-        ["Technique", "from a found image of a happy guy"]
-      ],
-      "text": [],
-      "images": [
-        {"src": "img/hey-bud-1.jpg", "cap": ""},
-        {"src": "img/hey-bud-2.jpg", "cap": ""}
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "hidden": true
     }
   ]
 };
