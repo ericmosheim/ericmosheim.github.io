@@ -1,186 +1,129 @@
-// ERIC MOSHEIM SITE CONTENT
-// To add a project: put its images in the img folder (name them like my-new-piece-1.jpg, my-new-piece-2.jpg),
-// then copy any project block below, paste it at the end of the list (add a comma between blocks) and edit it.
-//   section: "furniture", "lighting", "objects", "curated" or "prints"
-//   hidden: true keeps a project in this file but off the site. Delete that line to bring it back.
-//   date: "YYYY-MM" decides the order (newest first)
-//   specs: the small gray label/value rows under the paragraph. Add or delete rows freely.
-//   images: lead image first.
-// To remove a project, delete its block. Keep all commas and quotation marks as they are.
-// Optional "flow" on an item sets the project page layout: a list of blocks shown in the middle column.
-// Block types: title, img (src, optional ratio like "3/2"), text (optional paras), specs, rule (optional label), row (row of images).
-// Any block can carry "stage": an image, or {"layout":"row"|"col","images":[...]}. The right column fades to it when that block scrolls into view.
-// Without "flow", the page is: title with image 1 on the right, image 2 as a break, text, specs, then remaining images.
+// Everything the site says and shows. Easiest to change at ericmosheim.com/admin.
+// To edit by hand: keep every comma and quotation mark, and use only double quotes. No comments inside the { }.
+//
+// site.theme      colors and fonts           site.home   rows of photos on the home page (a list inside a row is a stack)
+// site.about      the About page and exhibitions
+// items           the projects. date ("2026-12") sets the order, newest first. "hidden": true takes one off the site.
+//   text          paragraphs. [words](#slug) links to a project, [words](https://...) to anything else.
+//   opening       true makes the first paragraph a large opening line
+//   images        the project's photos: src, caption (shown), alt (describes the photo for Google and screen readers)
+//   plan          where the photos go: lead is the large one beside the text, then rows. Without a plan it is laid out by itself.
+//   card / hover  the photo on the home page / the photo shown when its name is hovered
 window.SITE_DATA = {
   "site": {
     "name": "Eric Mosheim",
-    "portrait": "img/eric-portrait.jpg",
-    "cv": "",
-    "about": "Eric Mosheim's work explores the relationships between people, objects, and the worlds they inhabit.",
+    "description": "Eric Mosheim is a designer and maker in Brooklyn. Furniture, lighting, objects and curation.",
+    "statement": "Eric Mosheim’s work explores the relationships between people, objects, and the worlds they inhabit.",
     "email": "ericmosheim@gmail.com",
     "instagram": "https://instagram.com/ericmosh",
-    "exhibitions": [
-
-    ]
+    "theme": {
+      "paper": "#f4f2e9",
+      "main": "#263ea1",
+      "ink": "#23231f",
+      "headings": "Space Grotesk",
+      "reading": "Fraunces"
+    },
+    "home": [
+      [
+        "horse-altar",
+        [
+          "fossil-mount",
+          "exquisite-corpse"
+        ]
+      ],
+      [
+        "tool-shelf",
+        "history-as-mentor",
+        "ash-light"
+      ],
+      [
+        "ark",
+        "rocking-stool"
+      ],
+      [
+        "birch-table",
+        "vessel-chair",
+        "burst"
+      ]
+    ],
+    "about": {
+      "portrait": "img/eric-portrait.jpg",
+      "portraitAlt": "Eric Mosheim in the workshop",
+      "statement": "Eric Mosheim is a designer and fabricator whose work explores the relationships between people, objects, and the worlds they inhabit.",
+      "bio": "He thinks of an object as the tip of an iceberg. Beneath it lie the circumstances of its making, its conception, and the life of its maker. He approaches making as a means of learning and design as a form of unspoken dialogue.",
+      "specs": [
+        [
+          "Practice",
+          "Designer and fabricator, New York City"
+        ],
+        [
+          "Education",
+          "BFA Product Design, 2024, Parsons School of Design"
+        ]
+      ],
+      "exhibitions": [
+        {
+          "year": "2026",
+          "title": "Horse Show",
+          "place": "Joint NYC, New York",
+          "note": "",
+          "project": "horse-altar"
+        },
+        {
+          "year": "2026",
+          "title": "4th Annual Garage Sale of Upscale Garbage",
+          "place": "Brooklyn",
+          "note": "",
+          "project": ""
+        },
+        {
+          "year": "2026",
+          "title": "Apparatus",
+          "place": "Morto Vivo, Portugal",
+          "note": "",
+          "project": ""
+        },
+        {
+          "year": "2026",
+          "title": "For the Time Being",
+          "place": "Royal Beef Gallery, Brooklyn",
+          "note": "",
+          "project": ""
+        },
+        {
+          "year": "2025",
+          "title": "Exquisite Corpse",
+          "place": "Fredericks & Mae, New York",
+          "note": "Co-curator and participant",
+          "project": "exquisite-corpse"
+        },
+        {
+          "year": "2024",
+          "title": "Continuum",
+          "place": "Parsons School of Design, New York",
+          "note": "Class of 2024 Capstone Exhibition",
+          "project": ""
+        },
+        {
+          "year": "2024",
+          "title": "The New Antique Sale",
+          "place": "Hal Bromm, New York",
+          "note": "",
+          "project": "birch-table"
+        }
+      ]
+    }
   },
   "items": [
     {
-      "slug": "history-as-mentor",
-      "section": "objects",
-      "title": "History as Mentor",
-      "subtitle": "",
-      "date": "2024-05",
-      "season": "Spring 2024",
-      "roomy": true,
-      "specs": [],
-      "text": [
-        "I understand a mentor to be someone who teaches that which can only be discovered. For my thesis at Parsons, I developed a curriculum through which historical figures could act as mentors in the design process."
-      ],
-      "images": [
-        {
-          "src": "img/thesis-acetate.jpg",
-          "cap": ""
-        }
-      ],
-      "placeholders": 0,
-      "caps": {},
-      "flow": [
-        {
-          "type": "title",
-          "stage": {
-            "src": "img/thesis-acetate.jpg",
-            "zoom": true
-          }
-        },
-        {
-          "type": "text"
-        },
-        {
-          "type": "text",
-          "head": "Method",
-          "paras": [
-            "I began by collecting objects that had influenced me throughout my time at Parsons. I thought of each as the tip of an iceberg, beneath which lay its making, its conception, and the life of its maker. I read about each person’s life, taking from it an idea that resonated with me, and made a study object through which to explore that idea. Together, these studies formed a kind of cabinet of curiosities, a collection of thoughts from which I designed the [Tool Shelf](#tool-shelf).",
-            "In formalizing this largely intuitive process, I hoped to offer others a sense of direction while leaving the discoveries to them. The curriculum begins with an object you intend to make and ends with one informed by your discoveries."
-          ]
-        },
-        {
-          "type": "text",
-          "head": "Simple",
-          "cut": "img/thesis-cut-simple.webp",
-          "label": " ",
-          "paras": [
-            "“Do all your work as though you had a thousand years to live, and as you would if you knew you must die tomorrow.” — Mother Ann Lee",
-            "I was drawn to the Shakers’ spiritual devotion to making. Thinking about what simplicity might mean in my own practice, I began to question my dependence on manufactured fasteners and adhesives. I adapted a traditional woodworking joint, the tusk tenon, to join wood and steel."
-          ],
-          "stage": {
-            "layout": "car",
-            "images": [
-              {
-                "src": "img/thesis-simple-1.jpg"
-              },
-              {
-                "src": "img/thesis-simple-2.jpg"
-              }
-            ],
-            "zoom": true
-          }
-        },
-        {
-          "type": "text",
-          "head": "Individual",
-          "cut": "img/thesis-cut-individual.webp",
-          "paras": [
-            "I was drawn to the individuality of Charles Rohlfs’ furniture, both in its form and in the presence of its maker. Interested in how I might physically imbue an object with something of myself, I hammered a piece of steel by hand. I then polished it, giving each hammer mark a place in the finished surface."
-          ],
-          "stage": {"layout": "car", "images": [{"src": "img/thesis-individual-1.jpg"}], "zoom": true}
-        },
-        {
-          "type": "text",
-          "head": "Universal",
-          "cut": "img/thesis-cut-universal.webp",
-          "paras": [
-            "I was first drawn to Gerrit Rietveld’s Crate Chair and the instructions he provided for making it yourself. In reading about Rietveld and De Stijl, I became interested in the pursuit of a universal truth, the idea of designing ‘the’ chair. I came to understand universality as the ability to accommodate individuality. This study pairs readily available pine with a steel clamp that allows its height to be adjusted."
-          ],
-          "stage": {"layout": "car", "images": [{"src": "img/thesis-universal-1.jpg"}, {"src": "img/thesis-universal-2.jpg"}], "zoom": true}
-        },
-        {
-          "type": "text",
-          "head": "Organic",
-          "cut": "img/thesis-cut-organic.webp",
-          "paras": [
-            "I was introduced to Alvar Aalto’s work after making my [Burst Lamp](#burst), through a shared interest in bent lamination. In reading about Alvar and his wife and collaborator, Aino Aalto, I became interested in the organic qualities of their work. I explored the organic through both form and process, allowing the dish to take shape intuitively as I hammered it. To give movement to an already undulating surface, I mounted it on a ball joint of my own making."
-          ],
-          "stage": {
-            "layout": "car",
-            "images": [
-              {
-                "src": "img/thesis-organic-1.jpg"
-              },
-              {
-                "src": "img/thesis-organic-2.jpg"
-              }
-            ],
-            "zoom": true
-          }
-        },
-        {
-          "type": "text",
-          "head": "Harmony",
-          "cut": "img/thesis-cut-harmony.webp",
-          "paras": [
-            "Reading about Isamu Noguchi’s life and his friendship with Buckminster Fuller, I became interested in Noguchi’s ability to find harmony in his surroundings, wherever he found himself. I made a percussion instrument pairing a hammered dish with a geometric counterpart, a nod to Fuller’s geodesic domes. The walnut I found on my way to school happened to have a knot whose opening accommodated the brass rod."
-          ],
-          "stage": {"layout": "car", "images": [{"src": "img/thesis-harmony-1.jpg"}], "zoom": true}
-        }
-      ]
-    },
-    {
-      "slug": "tool-shelf",
-      "layout": "gallery",
-      "section": "furniture",
-      "title": "Tool Shelf",
-      "subtitle": "",
-      "date": "2024-05",
-      "season": "Spring 2024",
-      "specs": [
-        [
-          "Materials",
-          "Pine, Walnut, Steel"
-        ]
-      ],
-      "text": [
-        "Coming to the end of my time at Parsons, I wanted to make myself a place to continue making and learning. A portable woodshop and library. Throughout my thesis, [History as Mentor](#history-as-mentor), I had come to understand reading as a means of making, and making as a means of learning. Books hang the way tools do, and tools sit on the shelf the way books do.",
-        "The shelves are made of insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The top drawer, made of pine, is the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a surface for the next one."
-      ],
-      "images": [
-        {
-          "src": "img/tool-shelf-1.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/tool-shelf-2.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/tool-shelf-3.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/tool-shelf-4.jpg",
-          "cap": ""
-        }
-      ],
-      "placeholders": 0,
-      "caps": {}
-    },
-    {
       "slug": "horse-altar",
-      "layout": "gallery",
-      "section": "objects",
       "title": "Horse Altar",
-      "subtitle": "",
       "date": "2026-12",
       "season": "Winter 2026",
+      "text": [
+        "An altar defined as an index.",
+        "Conversations about how many bands have “horse” in their name led me to make a small index of the horse’s presence in culture. The hand-carved frame and hammered brass knob borrow from a rustic aesthetic I associate with horses. Behind the door’s carved halftone portrait are CDs referencing horses in their band names or album titles, a horseshoe found on a hike with my family, a knight from a chess set, a wind-up toy horse, and hay."
+      ],
       "specs": [
         [
           "Materials",
@@ -195,41 +138,56 @@ window.SITE_DATA = {
           "20 x 17 x 9 in"
         ]
       ],
-      "text": [
-        "An altar defined as an index.",
-        "Conversations about how many bands have “horse” in their name led me to make a small index of the horse’s presence in culture. The hand-carved frame and hammered brass knob borrow from a rustic aesthetic I associate with horses. Behind the door’s carved halftone portrait are CDs referencing horses in their band names or album titles, a horseshoe found on a hike with my family, a knight from a chess set, a wind-up toy horse, and hay."
-      ],
+      "opening": true,
       "images": [
         {
           "src": "img/horse-altar-1.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "Closed cabinet with carved horse portrait and scalloped frame"
         },
         {
           "src": "img/horse-altar-2.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "Hammered brass knob and carved halftone detail"
         },
         {
           "src": "img/horse-altar-3.jpg",
-          "cap": "",
-          "zoom": true
+          "caption": "",
+          "alt": "Open cabinet with horseshoe, CDs and collected objects"
         },
         {
           "src": "img/horse-altar-4.jpg",
-          "cap": "The altar in Joint NYC."
+          "caption": "The altar in Joint NYC.",
+          "alt": "Horse Altar installed at Joint NYC"
         }
       ],
-      "placeholders": 0,
-      "caps": {}
+      "plan": {
+        "lead": "img/horse-altar-1.jpg",
+        "side": "right",
+        "rows": [
+          [
+            "img/horse-altar-3.jpg",
+            [
+              "img/horse-altar-2.jpg",
+              "img/horse-altar-4.jpg"
+            ]
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/horse-altar-1.jpg",
+        "shape": 0.8
+      },
+      "hover": "img/horse-altar-2.jpg"
     },
     {
       "slug": "fossil-mount",
-      "homeCrop": "50% 50%",
-      "layout": "gallery",
-      "section": "lighting",
       "title": "Fossil Mount",
-      "subtitle": "",
       "date": "2026-05",
       "season": "2026",
+      "text": [
+        "A mounted piece of fossilized coral found while walking along the beach at Sandy Hook in northern New Jersey. Drawing from museum artifact mounting techniques, I shaped two arms to hold the coral in front of an aluminum plate with a diffusion shade. With the light off, the fossil is on display. With the light on, its internal structure is revealed."
+      ],
       "specs": [
         [
           "Materials",
@@ -240,376 +198,146 @@ window.SITE_DATA = {
           "5 x 5 x 4 in"
         ]
       ],
-      "text": [
-        "A mounted piece of fossilized coral found while walking along the beach at Sandy Hook in northern New Jersey. Drawing from museum artifact mounting techniques, I shaped two arms to hold the coral in front of an aluminum plate with a diffusion shade. With the light off, the fossil is on display. With the light on, its internal structure is revealed."
-      ],
       "images": [
         {
           "src": "img/coral-fossil-light-1.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "Backlit coral casting a halo on the wall"
         },
         {
           "src": "img/coral-fossil-light-2.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "Unlit coral on its square mount"
         },
         {
           "src": "img/coral-fossil-light-4.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "Side view of the mounting arms, unlit"
         },
         {
           "src": "img/coral-fossil-light-3.jpg",
-          "cap": ""
+          "caption": "",
+          "alt": "The illuminated coral seen from an angle"
         }
       ],
-      "placeholders": 0,
-      "caps": {}
-    },
-    {
-      "slug": "ash-light",
-      "layout": "gallery",
-      "section": "lighting",
-      "title": "Ash Light",
-      "subtitle": "",
-      "date": "2024-03",
-      "season": "Spring 2024",
-      "specs": [
-        [
-          "Materials",
-          "Ash, Paper, Hardware"
+      "plan": {
+        "lead": "img/coral-fossil-light-2.jpg",
+        "side": "left",
+        "rows": [
+          [
+            "img/coral-fossil-light-4.jpg",
+            "img/coral-fossil-light-3.jpg"
+          ]
         ],
-        [
-          "Dimensions",
-          "14 x 4 x 4 in"
-        ]
-      ],
-      "text": [
-        "Tyler Kelley, who I often worked alongside in the woodshop, takes fallen trees from his property in West Virginia to a local Amish mill and brings the lumber back to New York. Much of the ash is too riddled with insect holes for his liking. I took a particular liking to a discarded block of it. The shade is made of strips planed thin enough to diffuse light through the wood, while hard light passes through the insect holes."
-      ],
-      "images": [
-        {
-          "src": "img/ash-light-1.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/ash-light-2.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/ash-light-3.jpg",
-          "cap": ""
-        },
-        {
-          "src": "img/ash-light-4.jpg",
-          "cap": ""
-        }
-      ],
-      "heroPos": "50% 0%",
-      "placeholders": 0,
-      "caps": {},
-      "flow": [
-        {
-          "type": "title",
-          "stage": {
-            "src": "img/ash-light-1.jpg"
-          }
-        },
-        {
-          "type": "text"
-        },
-        {
-          "type": "specs"
-        },
-        {
-          "type": "img",
-          "src": "img/ash-light-2.jpg"
-        },
-        {
-          "type": "img",
-          "src": "img/ash-light-3.jpg"
-        },
-        {
-          "type": "img",
-          "src": "img/ash-light-4.jpg"
-        }
-      ]
+        "lit": "img/coral-fossil-light-1.jpg"
+      },
+      "card": {
+        "src": "img/coral-fossil-light-1.jpg",
+        "shape": 1.5
+      }
     },
     {
       "slug": "exquisite-corpse",
-      "section": "curated",
       "title": "Exquisite Corpse",
-      "subtitle": "",
       "date": "2025-06",
       "season": "Summer 2025",
-      "specs": [
-        [
-          "Designers",
-          "Christian Borger, Luke Malaney, Kira Wilson, Sam Stewart, Andres Tawil, Gregory Beson, James Bouche, Jisu Jung, Jessica Song, Elana Kates, Madeleine Young, Hannah Bigeleisen, Steven Bukowski, Thomas Yang, Mitchell Hiers, Brian Broker, Nat Hilton, Jade Freed, Max Giesecke, Michael Leach, Basia Pruszyńska, Outgoing HQ, Webb Hunt, Weston Rivell, Elise Malterre, Sophie Colle, Brian Welch, Liam Mahoney, Matt Riley, John Grund, Nifemi Ogunro, Cultivation Objects, Max Hurley, Zane Keating-Bell, Eric Mosheim, Alexis and Ginger, Kylie Mitchell, Molly Martin, Christie Keshet"
-        ]
-      ],
       "text": [
         "Exquisite Corpse was a furniture experiment I curated with Max Hurley, adapting the Surrealist drawing game of the same name to the three-legged stool. We invited 39 designers working in New York City, at different stages of their careers, to each design and make a single stool leg without seeing the others. The only requirement was that it be 15 inches tall.",
         "We made the seats. To keep the combinations a surprise even to us, we grouped the legs in threes in the order they arrived. Together, the 13 stools form a collective portrait of a small part of New York’s design community."
       ],
+      "specs": [],
       "images": [
         {
-          "src": "img/exquisite-corpse-1.jpg",
-          "cap": ""
+          "src": "img/ec/h00.webp",
+          "caption": "",
+          "alt": "The assembled stools"
+        },
+        {
+          "src": "img/ec/h01.webp",
+          "caption": "",
+          "alt": "The stools viewed from above"
+        },
+        {
+          "src": "img/ec/h02.webp",
+          "caption": "",
+          "alt": "Low view between the stools"
+        },
+        {
+          "src": "img/ec/h03.webp",
+          "caption": "",
+          "alt": "Close view of a sculpted leg"
         }
       ],
-      "placeholders": 0,
-      "caps": {},
-      "flow": [
-        {
-          "type": "title",
-          "stage": {
-            "layout": "car",
-            "images": [
-              {
-                "src": "img/ec/h00.webp"
-              },
-              {
-                "src": "img/ec/h01.webp"
-              },
-              {
-                "src": "img/ec/h02.webp"
-              },
-              {
-                "src": "img/ec/h03.webp"
-              }
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "doc": "invitation"
-        },
-        {
-          "type": "text",
-          "label": "Opening, June 14",
-          "paras": [],
-          "rows": [
-            [
-              "Curated by",
-              "Eric Mosheim and Max Hurley"
-            ],
-            [
-              "Venue",
-              "Fredericks & Mae"
-            ],
-            [
-              "Address",
-              "6 Allen Street, New York"
-            ],
-            [
-              "Exhibition",
-              "June 14 – July 12, 2025"
-            ],
-            [
-              "Participants",
-              "39 designers"
-            ]
+      "card": {
+        "src": "img/ec/h00.webp",
+        "shape": 1.12,
+        "position": "50% 62%"
+      },
+      "page": "stools",
+      "share": "img/exquisite-corpse-1.jpg",
+      "event": {
+        "title": "Opening, June 14",
+        "specs": [
+          [
+            "Curated by",
+            "Eric Mosheim and Max Hurley"
           ],
-          "doc": "flyer",
-          "stage": {
-            "layout": "car",
-            "images": [
-              {
-                "src": "img/ec/O04.webp"
-              },
-              {
-                "src": "img/ec/O01.webp"
-              },
-              {
-                "src": "img/ec/O02.webp"
-              },
-              {
-                "src": "img/ec/O00.webp"
-              },
-              {
-                "src": "img/ec/O03.webp"
-              }
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "label": "Individual legs",
-          "paras": [
-            "My leg was inspired by the way sun shines through a dust collector's hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."
+          [
+            "Venue",
+            "Fredericks & Mae"
           ],
-          "rows": [
-            [
-              "Materials",
-              "Dust Hose, Acrylic, Silicone, LEDs"
-            ]
+          [
+            "Address",
+            "6 Allen Street, New York"
           ],
-          "stage": {
-            "layout": "car",
-            "images": [
-              {
-                "src": "img/ec/l27.webp",
-                "name": "Eric Mosheim"
-              },
-              {
-                "src": "img/ec/l28.webp",
-                "name": "Alexis and Ginger"
-              },
-              {
-                "src": "img/ec/l29.webp",
-                "name": "Zane Keating-Bell"
-              },
-              {
-                "src": "img/ec/l00.webp",
-                "name": "Sophie Colle"
-              },
-              {
-                "src": "img/ec/l01.webp",
-                "name": "Brian Welch"
-              },
-              {
-                "src": "img/ec/l02.webp",
-                "name": "Elise Malterre"
-              },
-              {
-                "src": "img/ec/l03.webp",
-                "name": "Sam Stewart"
-              },
-              {
-                "src": "img/ec/l04.webp",
-                "name": "Andres Tawil"
-              },
-              {
-                "src": "img/ec/l05.webp",
-                "name": "Gregory Beson"
-              },
-              {
-                "src": "img/ec/l06.webp",
-                "name": "Liam Mahoney"
-              },
-              {
-                "src": "img/ec/l07.webp",
-                "name": "Matt Riley"
-              },
-              {
-                "src": "img/ec/l08.webp",
-                "name": "John Grund"
-              },
-              {
-                "src": "img/ec/l09.webp",
-                "name": "Elana Kates"
-              },
-              {
-                "src": "img/ec/l10.webp",
-                "name": "Hannah Bigeleisen"
-              },
-              {
-                "src": "img/ec/l11.webp",
-                "name": "Madeleine Young"
-              },
-              {
-                "src": "img/ec/l12.webp",
-                "name": "Christian Borger"
-              },
-              {
-                "src": "img/ec/l13.webp",
-                "name": "Kira Wilson"
-              },
-              {
-                "src": "img/ec/l14.webp",
-                "name": "Luke Malaney"
-              },
-              {
-                "src": "img/ec/l15.webp",
-                "name": "Max Hurley"
-              },
-              {
-                "src": "img/ec/l16.webp",
-                "name": "Nifemi Ogunro"
-              },
-              {
-                "src": "img/ec/l17.webp",
-                "name": "Cultivation Objects"
-              },
-              {
-                "src": "img/ec/l18.webp",
-                "name": "Thomas Yang"
-              },
-              {
-                "src": "img/ec/l19.webp",
-                "name": "Mitchell Hiers"
-              },
-              {
-                "src": "img/ec/l20.webp",
-                "name": "Steven Bukowski"
-              },
-              {
-                "src": "img/ec/l21.webp",
-                "name": "Jessica Song"
-              },
-              {
-                "src": "img/ec/l22.webp",
-                "name": "Jisu Jung"
-              },
-              {
-                "src": "img/ec/l23.webp",
-                "name": "James Bouche"
-              },
-              {
-                "src": "img/ec/l24.webp",
-                "name": "Michael Leach"
-              },
-              {
-                "src": "img/ec/l25.webp",
-                "name": "Basia Pruszyńska"
-              },
-              {
-                "src": "img/ec/l26.webp",
-                "name": "Max Giesecke"
-              },
-              {
-                "src": "img/ec/l30.webp",
-                "name": "Brian Broker"
-              },
-              {
-                "src": "img/ec/l31.webp",
-                "name": "Nat Hilton"
-              },
-              {
-                "src": "img/ec/l32.webp",
-                "name": "Jade Freed"
-              },
-              {
-                "src": "img/ec/l33.webp",
-                "name": "Weston Rivell"
-              },
-              {
-                "src": "img/ec/l34.webp",
-                "name": "Webb Hunt"
-              },
-              {
-                "src": "img/ec/l35.webp",
-                "name": "Outgoing HQ"
-              },
-              {
-                "src": "img/ec/l36.webp",
-                "name": "Molly Martin"
-              },
-              {
-                "src": "img/ec/l37.webp",
-                "name": "Christie Keshet"
-              },
-              {
-                "src": "img/ec/l38.webp",
-                "name": "Kylie Mitchell"
-              }
-            ]
+          [
+            "Exhibition",
+            "June 14 – July 12, 2025"
+          ],
+          [
+            "Participants",
+            "39 designers"
+          ]
+        ],
+        "images": [
+          {
+            "src": "img/ec/O04.webp",
+            "alt": "Exquisite Corpse lettering on the gallery window"
+          },
+          {
+            "src": "img/ec/O01.webp",
+            "alt": "Looking through the gallery windows"
+          },
+          {
+            "src": "img/ec/O02.webp",
+            "alt": "Visitors at the opening"
+          },
+          {
+            "src": "img/ec/O00.webp",
+            "alt": "Visitors gathered around the stools"
+          },
+          {
+            "src": "img/ec/O03.webp",
+            "alt": "Crowd outside the gallery"
           }
-        },
-        {
-          "type": "legIndex"
-        }
-      ],
-      "roomy": true,
+        ]
+      },
+      "making": {
+        "title": "Individual legs",
+        "text": [
+          "My leg was inspired by the way sun shines through a dust collector's hose. The light activates when sat on. It stands alongside Alexis and Ginger’s and Zane Keating-Bell’s legs."
+        ],
+        "specs": [
+          [
+            "Materials",
+            "Dust Hose, Acrylic, Silicone, LEDs"
+          ]
+        ]
+      },
+      "lit": {
+        "src": "img/exquisite-corpse-5.jpg",
+        "alt": "Eric Mosheim’s leg lit up while someone sits on the stool"
+      },
       "legs": [
         {
           "src": "img/ec/l27.webp",
@@ -767,126 +495,478 @@ window.SITE_DATA = {
           "src": "img/ec/l38.webp",
           "name": "Kylie Mitchell"
         }
-      ],
-      "lit": "img/exquisite-corpse-5.jpg"
+      ]
     },
     {
-      "slug": "birch-table",
-      "layout": "gallery",
-      "section": "furniture",
-      "title": "Birch Table",
-      "subtitle": "",
-      "date": "2023-03",
-      "season": "Spring 2023",
-      "specs": [
-        ["Materials", "Maple, Steel Rod, Birch Logs"]
-      ],
+      "slug": "tool-shelf",
+      "title": "Tool Shelf",
+      "date": "2024-05",
+      "season": "Spring 2024",
       "text": [
-        "Growing up on the West Coast, I rarely encountered birch trees. I was particularly taken with a set of birch logs Emma-Cecelia Moran brought me from her home in Minnesota. Familiar with the use of steel to lend rigidity to wood, as in the truss rod of a guitar neck, I ran a steel rod the length of each log, giving the table its structure and letting the legs remain logs."
+        "Coming to the end of my time at Parsons, I wanted to make myself a place to continue making and learning. A portable woodshop and library. Throughout my thesis, [History as Mentor](#history-as-mentor), I had come to understand reading as a means of making, and making as a means of learning. Books hang the way tools do, and tools sit on the shelf the way books do.",
+        "The shelves are made of insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The top drawer, made of pine, is the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a surface for the next one."
+      ],
+      "specs": [
+        [
+          "Materials",
+          "Pine, Walnut, Steel"
+        ]
       ],
       "images": [
-        {"src": "img/birch-table-1.jpg", "cap": ""},
-        {"src": "img/birch-table-3.jpg", "cap": ""},
-        {"src": "img/birch-table-2.jpg", "cap": ""}
+        {
+          "src": "img/tool-shelf-1.jpg",
+          "caption": "",
+          "alt": "Tool Shelf with books suspended under the shelves"
+        },
+        {
+          "src": "img/tool-shelf-2.jpg",
+          "caption": "",
+          "alt": "A hand reaching toward a hanging book"
+        },
+        {
+          "src": "img/tool-shelf-3.jpg",
+          "caption": "",
+          "alt": "Grasping a book beneath the shelf"
+        },
+        {
+          "src": "img/tool-shelf-4.jpg",
+          "caption": "",
+          "alt": "Lifting the book from its hook"
+        }
       ],
-      "placeholders": 0,
-      "caps": {}
+      "plan": {
+        "lead": "img/tool-shelf-1.jpg",
+        "side": "right",
+        "rows": [
+          [
+            "img/tool-shelf-2.jpg",
+            "img/tool-shelf-3.jpg",
+            "img/tool-shelf-4.jpg"
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/tool-shelf-1.jpg",
+        "shape": 0.7147
+      }
+    },
+    {
+      "slug": "history-as-mentor",
+      "title": "History as Mentor",
+      "date": "2024-05",
+      "season": "Spring 2024",
+      "text": [
+        "I understand a mentor to be someone who teaches that which can only be discovered. For my thesis at Parsons, I developed a curriculum through which historical figures could act as mentors in the design process."
+      ],
+      "specs": [],
+      "images": [
+        {
+          "src": "img/thesis-acetate.jpg",
+          "caption": "",
+          "alt": "Hands arranging transparent colored shapes on a light table"
+        }
+      ],
+      "card": {
+        "src": "img/thesis-acetate.jpg",
+        "shape": 0.86
+      },
+      "page": "studies",
+      "method": {
+        "title": "Method",
+        "text": [
+          "I began by collecting objects that had influenced me throughout my time at Parsons. I thought of each as the tip of an iceberg, beneath which lay its making, its conception, and the life of its maker. I read about each person’s life, taking from it an idea that resonated with me, and made a study object through which to explore that idea. Together, these studies formed a kind of cabinet of curiosities, a collection of thoughts from which I designed the [Tool Shelf](#tool-shelf).",
+          "In formalizing this largely intuitive process, I hoped to offer others a sense of direction while leaving the discoveries to them. The curriculum begins with an object you intend to make and ends with one informed by your discoveries."
+        ]
+      },
+      "studies": [
+        {
+          "title": "Simple",
+          "cut": "img/thesis-cut-simple.webp",
+          "text": [
+            "“Do all your work as though you had a thousand years to live, and as you would if you knew you must die tomorrow.” — Mother Ann Lee",
+            "I was drawn to the Shakers’ spiritual devotion to making. Thinking about what simplicity might mean in my own practice, I began to question my dependence on manufactured fasteners and adhesives. I adapted a traditional woodworking joint, the tusk tenon, to join wood and steel."
+          ],
+          "images": [
+            "img/thesis-simple-1.jpg",
+            "img/thesis-simple-2.jpg"
+          ]
+        },
+        {
+          "title": "Individual",
+          "cut": "img/thesis-cut-individual.webp",
+          "text": [
+            "I was drawn to the individuality of Charles Rohlfs’ furniture, both in its form and in the presence of its maker. Interested in how I might physically imbue an object with something of myself, I hammered a piece of steel by hand. I then polished it, giving each hammer mark a place in the finished surface."
+          ],
+          "images": [
+            "img/thesis-individual-1.jpg"
+          ]
+        },
+        {
+          "title": "Universal",
+          "cut": "img/thesis-cut-universal.webp",
+          "text": [
+            "I was first drawn to Gerrit Rietveld’s Crate Chair and the instructions he provided for making it yourself. In reading about Rietveld and De Stijl, I became interested in the pursuit of a universal truth, the idea of designing ‘the’ chair. I came to understand universality as the ability to accommodate individuality. This study pairs readily available pine with a steel clamp that allows its height to be adjusted."
+          ],
+          "images": [
+            "img/thesis-universal-1.jpg",
+            "img/thesis-universal-2.jpg"
+          ]
+        },
+        {
+          "title": "Organic",
+          "cut": "img/thesis-cut-organic.webp",
+          "text": [
+            "I was introduced to Alvar Aalto’s work after making my [Burst Lamp](#burst), through a shared interest in bent lamination. In reading about Alvar and his wife and collaborator, Aino Aalto, I became interested in the organic qualities of their work. I explored the organic through both form and process, allowing the dish to take shape intuitively as I hammered it. To give movement to an already undulating surface, I mounted it on a ball joint of my own making."
+          ],
+          "images": [
+            "img/thesis-organic-1.jpg",
+            "img/thesis-organic-2.jpg"
+          ]
+        },
+        {
+          "title": "Harmony",
+          "cut": "img/thesis-cut-harmony.webp",
+          "text": [
+            "Reading about Isamu Noguchi’s life and his friendship with Buckminster Fuller, I became interested in Noguchi’s ability to find harmony in his surroundings, wherever he found himself. I made a percussion instrument pairing a hammered dish with a geometric counterpart, a nod to Fuller’s geodesic domes. The walnut I found on my way to school happened to have a knot whose opening accommodated the brass rod."
+          ],
+          "images": [
+            "img/thesis-harmony-1.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ash-light",
+      "title": "Ash Light",
+      "date": "2024-03",
+      "season": "Spring 2024",
+      "text": [
+        "Tyler Kelley, who I often worked alongside in the woodshop, takes fallen trees from his property in West Virginia to a local Amish mill and brings the lumber back to New York. Much of the ash is too riddled with insect holes for his liking. I took a particular liking to a discarded block of it. The shade is made of strips planed thin enough to diffuse light through the wood, while hard light passes through the insect holes."
+      ],
+      "specs": [
+        [
+          "Materials",
+          "Ash, Paper, Hardware"
+        ],
+        [
+          "Dimensions",
+          "14 x 4 x 4 in"
+        ]
+      ],
+      "images": [
+        {
+          "src": "img/ash-light-1.jpg",
+          "caption": "",
+          "alt": "Illuminated shade of narrow ash strips"
+        },
+        {
+          "src": "img/ash-light-2.jpg",
+          "caption": "",
+          "alt": "Light between the lower ends of the strips"
+        },
+        {
+          "src": "img/ash-light-3.jpg",
+          "caption": "",
+          "alt": "Points of light through insect holes"
+        },
+        {
+          "src": "img/ash-light-4.jpg",
+          "caption": "",
+          "alt": "Unlit ash shade and base"
+        }
+      ],
+      "plan": {
+        "lead": "img/ash-light-1.jpg",
+        "side": "left",
+        "rows": [
+          [
+            "img/ash-light-2.jpg",
+            "img/ash-light-3.jpg",
+            "img/ash-light-4.jpg"
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/ash-light-1.jpg",
+        "shape": 0.75,
+        "position": "50% 0"
+      }
     },
     {
       "slug": "ark",
-      "section": "objects",
       "title": "Ark",
-      "subtitle": "",
       "date": "2023-10",
       "season": "Fall 2023",
-      "specs": [],
       "text": [
         "A dream cap, a talisman, a vestment, and an ark to carry them. Made for Robert Kirkbride’s Poetics of Design course at Parsons, each object was an opportunity to explore my understanding of design as an unspoken dialogue between the maker, the user, and the object itself. The dream cap allows me to alternate between looking closely and seeing the bigger picture. The talisman, carved from a pear tree branch and inlaid with brass, is an object for thinking through touch. The vestment is a screen-printed translation of William Wordsworth’s “My Heart Leaps Up,” made to aid in its recitation. In the ark, the metal cap rests in wood, the wooden talisman rests in metal, and the vestment serves as a veil for both. The process informed my manifesto, [Design as Unspoken Dialogue](design-as-unspoken-dialogue.pdf)."
       ],
+      "specs": [],
       "images": [
-        {"src": "img/ark-1.jpg", "cap": "Ark"},
-        {"src": "img/ark-2.jpg", "cap": ""},
-        {"src": "img/ark-3.jpg", "cap": ""},
-        {"src": "img/ark-4.jpg", "cap": "Talisman"},
-        {"src": "img/ark-5.jpg", "cap": "Vestment"}
+        {
+          "src": "img/ark-1.jpg",
+          "caption": "",
+          "alt": "The ark covered by the vestment"
+        },
+        {
+          "src": "img/ark-2.jpg",
+          "caption": "Dream cap, talisman and vestment",
+          "alt": "The three objects laid out together"
+        },
+        {
+          "src": "img/ark-3.jpg",
+          "caption": "Dream cap",
+          "alt": "Looking through the dream cap"
+        },
+        {
+          "src": "img/ark-4.jpg",
+          "caption": "Talisman",
+          "alt": "Pear wood talisman"
+        },
+        {
+          "src": "img/ark-5.jpg",
+          "caption": "Vestment",
+          "alt": "Screen-printed vestment"
+        }
       ],
-      "placeholders": 0,
-      "caps": {},
+      "plan": {
+        "lead": "img/ark-1.jpg",
+        "side": "right",
+        "rows": [
+          [
+            "img/ark-3.jpg",
+            "img/ark-4.jpg",
+            "img/ark-5.jpg"
+          ]
+        ],
+        "beside": "img/ark-2.jpg"
+      },
+      "card": {
+        "src": "img/ark-2.jpg",
+        "shape": 1.3333,
+        "phone": "img/ark-pdf.jpg"
+      },
       "hover": "img/ark-pdf.jpg",
-      "heroEmbed": {"src": "design-as-unspoken-dialogue.pdf", "label": "Design as Unspoken Dialogue (PDF)", "pages": ["img/ark-book-1.jpg","img/ark-book-2.jpg","img/ark-book-3.jpg","img/ark-book-4.jpg","img/ark-book-5.jpg","img/ark-book-6.jpg","img/ark-book-7.jpg","img/ark-book-8.jpg"]}
+      "book": {
+        "file": "design-as-unspoken-dialogue.pdf",
+        "label": "Design as Unspoken Dialogue (PDF)",
+        "pages": [
+          "img/ark-book-1.jpg",
+          "img/ark-book-2.jpg",
+          "img/ark-book-3.jpg",
+          "img/ark-book-4.jpg",
+          "img/ark-book-5.jpg",
+          "img/ark-book-6.jpg",
+          "img/ark-book-7.jpg",
+          "img/ark-book-8.jpg"
+        ]
+      }
     },
     {
       "slug": "rocking-stool",
-      "layout": "gallery",
-      "galleryN": 4,
-      "section": "furniture",
       "title": "Rocking Stool",
-      "subtitle": "",
       "date": "2023-04",
       "season": "Spring 2023",
-      "specs": [
-        ["Materials", "Red Oak, Walnut"]
-      ],
       "text": [
         "I wanted to see how much of a stool’s structure I could make from steam-bent wood. The curves lent themselves to a rocking stool, its geometry largely determined by the need for rigidity. I became interested in the idea that, in temporarily reanimating the wood, I had given movement to the otherwise fairly static act of sitting."
       ],
-      "images": [
-        {"src": "img/rocking-stool-1.jpg", "cap": ""},
-        {"src": "img/rocking-stool-2.jpg", "cap": ""},
-        {"src": "img/rocking-stool-3.jpg", "cap": ""},
-        {"src": "img/rocking-stool-4.jpg", "cap": ""},
-        {"src": "img/rocking-stool-5.mp4", "cap": ""}
+      "specs": [
+        [
+          "Materials",
+          "Red Oak, Walnut"
+        ]
       ],
-      "placeholders": 0,
-      "caps": {}
+      "images": [
+        {
+          "src": "img/rocking-stool-1.jpg",
+          "caption": "",
+          "alt": "Side view of the curved oak rockers and seat"
+        },
+        {
+          "src": "img/rocking-stool-2.jpg",
+          "caption": "",
+          "alt": "Bent oak members meeting beneath the seat"
+        },
+        {
+          "src": "img/rocking-stool-3.jpg",
+          "caption": "",
+          "alt": "A seated person balancing on the rockers"
+        },
+        {
+          "src": "img/rocking-stool-4.jpg",
+          "caption": "",
+          "alt": "The stool tilting under a shift in weight"
+        },
+        {
+          "src": "img/rocking-stool-5.mp4",
+          "caption": "",
+          "alt": "The stool rocking"
+        }
+      ],
+      "plan": {
+        "lead": "img/rocking-stool-1.jpg",
+        "side": "left",
+        "rows": [
+          [
+            "img/rocking-stool-3.jpg",
+            "img/rocking-stool-4.jpg"
+          ],
+          [
+            "img/rocking-stool-5.mp4",
+            "img/rocking-stool-2.jpg"
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/rocking-stool-1.jpg",
+        "shape": 0.8
+      }
+    },
+    {
+      "slug": "birch-table",
+      "title": "Birch Table",
+      "date": "2023-03",
+      "season": "Spring 2023",
+      "text": [
+        "Growing up on the West Coast, I rarely encountered birch trees. I was particularly taken with a set of birch logs Emma-Cecelia Moran brought me from her home in Minnesota. Familiar with the use of steel to lend rigidity to wood, as in the truss rod of a guitar neck, I ran a steel rod the length of each log, giving the table its structure and letting the legs remain logs."
+      ],
+      "specs": [
+        [
+          "Materials",
+          "Maple, Steel Rod, Birch Logs"
+        ]
+      ],
+      "images": [
+        {
+          "src": "img/birch-table-1.jpg",
+          "caption": "",
+          "alt": "Maple tabletop above three birch logs"
+        },
+        {
+          "src": "img/birch-table-3.jpg",
+          "caption": "",
+          "alt": "A person lifting the table"
+        },
+        {
+          "src": "img/birch-table-2.jpg",
+          "caption": "",
+          "alt": "Steel bracing between the birch legs"
+        }
+      ],
+      "plan": {
+        "lead": "img/birch-table-1.jpg",
+        "side": "right",
+        "rows": [
+          [
+            "img/birch-table-2.jpg",
+            "img/birch-table-3.jpg"
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/birch-table-1.jpg",
+        "shape": 0.8
+      },
+      "hover": "img/birch-table-3.jpg"
     },
     {
       "slug": "vessel-chair",
-      "homeCrop": "46% 50%",
-      "layout": "gallery",
-      "section": "furniture",
       "title": "Vessel Chair",
-      "subtitle": "",
       "date": "2022-11",
       "season": "2022",
-      "specs": [
-        ["Materials", "PVC, Walnut, Internal Straw Apparatus"]
-      ],
       "text": [
         "In response to a prompt by Allan Wexler to design a vessel to transport water from one point to another, I chose the second point to be my mouth. I became interested in what other purposes the structure of a chair might serve. The hollow space within its structure becomes useful, and the act of sitting becomes connected to another everyday bodily need. Made of food-safe PVC, the chair holds a day’s worth of drinking water. An internal straw reaches the bottom of each of its four legs, and walnut is used wherever the body meets the chair."
       ],
-      "images": [
-        {"src": "img/vessel-chair-1.jpg", "cap": ""},
-        {"src": "img/vessel-chair-2.jpg", "cap": ""},
-        {"src": "img/vessel-chair-3.jpg", "cap": ""}
+      "specs": [
+        [
+          "Materials",
+          "PVC, Walnut, Internal Straw Apparatus"
+        ]
       ],
-      "placeholders": 0,
-      "caps": {}
+      "images": [
+        {
+          "src": "img/vessel-chair-1.jpg",
+          "caption": "",
+          "alt": "Chair with a drinking tube above the back"
+        },
+        {
+          "src": "img/vessel-chair-2.jpg",
+          "caption": "",
+          "alt": "Seated figure reaching for the tube"
+        },
+        {
+          "src": "img/vessel-chair-3.jpg",
+          "caption": "",
+          "alt": "Side view of a person sitting in the chair"
+        }
+      ],
+      "plan": {
+        "lead": "img/vessel-chair-1.jpg",
+        "side": "left",
+        "rows": [
+          [
+            "img/vessel-chair-3.jpg",
+            "img/vessel-chair-2.jpg"
+          ]
+        ]
+      },
+      "card": {
+        "src": "img/vessel-chair-1.jpg",
+        "shape": 1.25
+      },
+      "hover": "img/vessel-chair-2.jpg"
     },
     {
       "slug": "burst",
-      "layout": "gallery",
-      "galleryN": 2,
-      "section": "lighting",
       "title": "Burst",
-      "subtitle": "",
       "date": "2022-05",
       "season": "2022",
-      "specs": [
-        ["Materials", "Poplar, Hardware"]
-      ],
       "text": [
         "I was drawn to the atmosphere of Gakuryū Ishii’s 1982 film Burst City, particularly the way hard light appeared through dust and steam. Through a series of cardboard models, I explored how I might achieve a sense of diffusion while retaining the qualities of hard light. Using just two bending molds, I laminated strips of poplar into curves that obscure the bulb from view while allowing uninterrupted shafts of light to escape."
       ],
-      "images": [
-        {"src": "img/burst-2.jpg", "cap": ""},
-        {"src": "img/burst-1.jpg", "cap": ""},
-        {"title": " "},
-        {"row": [{"src": "img/burst-4.jpg", "cap": "Cardboard prototype"}, {"src": "img/burst-5.jpg", "cap": "Burst City"}], "cap": "", "zoom": true}
+      "specs": [
+        [
+          "Materials",
+          "Poplar, Hardware"
+        ]
       ],
-      "placeholders": 0,
-      "caps": {}
+      "images": [
+        {
+          "src": "img/burst-2.jpg",
+          "caption": "",
+          "alt": "Light radiating across two walls"
+        },
+        {
+          "src": "img/burst-1.jpg",
+          "caption": "",
+          "alt": "Bent poplar strips casting shafts of light"
+        },
+        {
+          "src": "img/burst-4.jpg",
+          "caption": "Cardboard prototype",
+          "alt": "Cardboard shade prototype"
+        },
+        {
+          "src": "img/burst-5.jpg",
+          "caption": "Burst City",
+          "alt": "Still from Burst City"
+        }
+      ],
+      "plan": {
+        "lead": "img/burst-2.jpg",
+        "side": "right",
+        "rows": [
+          [
+            "img/burst-1.jpg",
+            "img/burst-4.jpg"
+          ]
+        ],
+        "aside": "img/burst-5.jpg"
+      },
+      "card": {
+        "src": "img/burst-2.jpg",
+        "shape": 0.6663
+      },
+      "hover": "img/burst-1.jpg"
     }
   ]
 };
-

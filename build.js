@@ -33,7 +33,7 @@ for(const f of [...new Set([...shown.matchAll(/img\/[\w\/-]+\.(?:jpe?g|png|webp)
 const put=(f,s)=>{if(!fs.existsSync(f)||read(f)!==s){fs.writeFileSync(f,s);console.log('wrote',f)}};
 put('sizes.js','/* Made by build.js: width divided by height of each photo. */\nwindow.SIZES='+JSON.stringify(sizes)+';\n');
 run(read('sizes.js'));run(read('render.js'));
-const {WORK,SITE,find,page,foot,title,list,sum,esc}=run('({WORK,SITE,find,page,foot,title,list,sum,esc})');
+const {WORK,SITE,find,page,foot,title,list,sum,esc,themeCss,fontFile}=run('({WORK,SITE,find,page,foot,title,list,sum,esc,themeCss,fontFile})');
 
 const v=f=>f+'?v='+crypto.createHash('md5').update(read(f)).digest('hex').slice(0,8);
 /* the house, placed exactly where site.js puts it, so nothing jumps when the page wakes up */
@@ -42,9 +42,8 @@ const house=window.MARK.house.at(-1),e=box(window.MARK.e),h=box(house),side=Math
 const icon=r=>r?`<svg viewBox="${[e.r-side,(h.t+h.b)/2-side/2,side,side].join(' ')}" aria-hidden="true"><path d="${house}" transform="translate(${(e.r-h.r).toFixed(1)} 0)"/></svg>`:`<svg viewBox="0 0 1100 500" aria-hidden="true"><path d="${window.MARK.e}"/></svg>`;
 const plain=s=>s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
 const short=s=>s.length<=170?s:s.slice(0,170).replace(/\s+\S*$/,'').replace(/[,;:.]$/,'')+'…';
-const HOME='Eric Mosheim is a designer and maker in Brooklyn. Furniture, lighting, objects and curation.';
-const says=r=>r==='about'?'Eric Mosheim is a designer and fabricator whose work explores the relationships between people, objects, and the worlds they inhabit.':r?short(plain(find(r).text.join(' '))):HOME;
-const photo=r=>BASE+(r==='about'?SITE.portrait:r?find(r).images[0].src:'img/share.jpg');
+const says=r=>r==='about'?plain(SITE.about.statement):r?short(plain(find(r).text.join(' '))):SITE.description;
+const photo=r=>BASE+(r==='about'?SITE.about.portrait:r?find(r).share||(find(r).images[0]||{src:'img/share.jpg'}).src:'img/share.jpg');
 const me={'@type':'Person',name:'Eric Mosheim',url:BASE,jobTitle:'Designer and fabricator',sameAs:[SITE.instagram]};
 const facts=r=>{const i=find(r),m=i&&(i.specs.find(s=>s[0]==='Materials')||[])[1];return JSON.stringify({'@context':'https://schema.org',...(i?{'@type':'CreativeWork',name:i.title,creator:me,dateCreated:i.date.slice(0,4),...(m?{material:m}:{}),description:plain(i.text.join(' ')),image:photo(r),url:BASE+r}:{...me,description:says(r)})}).replace(/</g,'\\u003c')};
 
@@ -69,9 +68,9 @@ ${r?'':`<script>/* old links such as /#ark go to /ark */(function(h){if(/(ericmo
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+${[...new Set([SITE.theme.headings,SITE.theme.reading])].map(n=>`<link rel="preload" href="${fontFile(n)}" as="font" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${v('site.css')}">
+<style id="theme">${themeCss()}</style>
 <script type="application/ld+json">${facts(r)}</script>
 </head>
 <body class="${r?'inner':'home'}">
@@ -106,6 +105,7 @@ ${MADE}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* /ark/ or /Ark still find /ark */(function(p){if(${JSON.stringify(routes.slice(1))}.indexOf(p)>-1&&location.pathname!=='/'+p)location.replace('/'+p)})(location.pathname.toLowerCase().replace(/^\\/+|\\/+$/g,'').replace(/\\.html$/,''))</script>
 <link rel="stylesheet" href="/${v('site.css')}">
+<style>${themeCss().replace(/url\(fonts/g,'url(/fonts')}</style>
 </head>
 <body class="inner">
 <header class="bar"><a class="brand" href="/">${icon('404')}<span>Eric Mosheim</span></a><nav class="links"><a href="/about">About</a></nav></header>

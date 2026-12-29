@@ -1,6 +1,9 @@
 /* How the site moves: hovers, going between pages, the photo viewer, the light switch, the stools, the invitation. */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const phone=matchMedia('(max-width:900px)');
+/* inside the editor, photos that aren't uploaded yet stand in for the real ones */
+const framed=parent!==self;let waiting={};
+const real=s=>{for(const k in waiting)s=s.split(k).join(waiting[k]);return s};
 
 /* ---------- hovering on the home page ---------- */
 function homeReady(){
@@ -9,7 +12,7 @@ function homeReady(){
     $$('.names a').forEach(a=>a.classList.toggle('lit',a.dataset.slug===s&&!a.matches(':hover')));
     if(phone.matches)return;
     let im=$(`img[data-slug="${s}"]`,peek);
-    if(!im){im=new Image();im.alt='';im.dataset.slug=s;im.src=PEEK[s]||cover(find(s));peek.append(im);im.getBoundingClientRect()}
+    if(!im){im=new Image();im.alt='';im.dataset.slug=s;im.src=real(find(s).hover||cover(find(s)));peek.append(im);im.getBoundingClientRect()}
     $$('img',peek).forEach(x=>x.classList.toggle('on',x===im));wall.classList.add('peeking');
   };
   const hide=()=>{wall.classList.remove('peeking');$$('img',peek).forEach(x=>x.classList.remove('on'));$$('.lit').forEach(x=>x.classList.remove('lit'))};
@@ -62,8 +65,10 @@ function toggle(open){
   panel.hidden=!open;indexButton.setAttribute('aria-expanded',open);document.documentElement.classList.toggle('open',open);
   if(open&&!phone.matches)scrollTo(0,0);
 }
+/* colors and fonts changed since this page was built */
+function dress(){const t=$('#theme'),c=real(themeCss());if(t.textContent!==c)t.textContent=c}
 function draw(fresh){
-  const r=route(),html=page(r),end=foot(r);here=r;toggle(false);
+  const r=route(),html=real(page(r)),end=real(foot(r));dress();here=r;toggle(false);
   document.body.className=r?'inner':'home';
   /* the page arrives already written. Only redraw it if data.js has changed since */
   if(!fresh||document.documentElement.dataset.page!==sum(html+end)){app.innerHTML=html;$('#foot').innerHTML=end}
@@ -146,7 +151,7 @@ document.addEventListener('click',e=>{
   if(typeof dest==='string'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
     kept[here]=scrollY;
     if(dest===here){e.preventDefault();toggle(false);scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}
-    else{clicked=true;if(PATHS){e.preventDefault();history.pushState(null,'',to(dest));go()}}
+    else{clicked=true;if(PATHS){e.preventDefault();history[framed?'replaceState':'pushState'](null,'',to(dest));go()}}
     return;
   }
   if(t.closest('[data-index]'))return toggle(panel.hidden);
@@ -191,3 +196,18 @@ d.addEventListener('cancel',e=>{if(!pic.hidden&&pic.alt!=='Exhibition flyer'){e.
 })();
 
 draw(true);mark('house',!!route(),true);
+
+/* ---------- live preview in the editor (ericmosheim.com/admin) ---------- */
+if(framed){
+  const tell=()=>parent.postMessage({at:route()},'*');
+  addEventListener('message',e=>{
+    if(e.source!==parent||e.origin!==location.origin||!e.data||!e.data.data)return;
+    const m=e.data,was=here,y=scrollY;
+    waiting=m.photos;Object.assign(RATIO,m.sizes);use(m.data);
+    if(typeof m.go==='string'&&m.go!==route())history.replaceState(null,'',to(m.go));
+    draw();mark('house',!!here,true);scrollTo(0,here===was?y:0);
+  });
+  const move=go;go=function(){move();tell()};
+  addEventListener(PATHS?'popstate':'hashchange',tell);
+  parent.postMessage({ready:1,at:route()},'*');
+}
