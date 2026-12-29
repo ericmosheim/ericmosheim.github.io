@@ -259,7 +259,7 @@ html.dark .ht{opacity:.14}
   #grid.homeg .txt{display:block;margin:0}
   .hcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7vw 4vw}
   .hc{display:block}
-  .hc .ph2{position:relative;display:block;aspect-ratio:4/5;background:var(--soft);overflow:hidden}
+  .hc .ph2{position:relative;display:block;aspect-ratio:4/5;overflow:hidden}
   .hc img{display:block;width:100%;height:100%;object-fit:cover}
   .hc b.t{display:block;font-family:var(--serif);font-weight:340;font-size:19px;line-height:1.1;letter-spacing:-.02em;margin-top:.55em}
   #grid.proj .imgs{display:none}
@@ -331,7 +331,7 @@ body:has(#ecDoc[open]){overflow:hidden}
 .scene.on .ec-more{pointer-events:auto;visibility:visible}
 .ec-opening{scroll-margin-top:calc(88px + var(--dt) + var(--gg))}
 @media(max-width:860px){
-  .mscene .ec-more{display:flex;margin:-2vw auto 1vw}
+  .mscene .ec-more{display:none}
   .ec-opening{scroll-margin-top:76px}
 }
 /* History as Mentor */
@@ -550,13 +550,11 @@ body:has(#zoom.on){overflow:hidden}
   #grid.homeg,#grid.compact{margin-top:16px}
   #grid.homeg .txt{position:static;overflow:visible}
   .mobile-note{font:italic 320 clamp(24px,5.6vw,35px)/1.09 var(--serif);text-align:right;letter-spacing:-.028em;margin:0 0 36px auto;max-width:20em;text-wrap:balance}
-  .hc .card-meta{display:flex;justify-content:space-between;margin-top:10px;text-transform:uppercase;font:500 11px/1.35 var(--sans);letter-spacing:.05em;color:var(--gray)}
-  .card-meta span{color:var(--dc)}
-  .hc .ph2{background:var(--soft)}
-  .hc .ph2 img{object-fit:contain}
-  .hc b.t{font-size:clamp(18px,4.85vw,26px);margin-top:4px}
-  .hc:last-child:nth-child(odd){grid-column:1/-1}
-  .hc:last-child:nth-child(odd) .ph2{aspect-ratio:1.45;background:#121110}
+  /* Photography fills a common 4:5 frame. Keep every tile, including the last, the same size. */
+  .hc .ph2{background:transparent;aspect-ratio:4/5}
+  .hc .ph2 img{object-fit:cover;object-position:center}
+  .hc b.t{font-size:clamp(18px,4.85vw,26px);margin-top:9px}
+  .hc .card-meta{display:block;margin-top:5px;text-transform:uppercase;font:500 11px/1.35 var(--sans);letter-spacing:.055em;color:var(--dc)}
   #grid.proj.galp{display:flex;flex-direction:column;align-items:stretch}
   #grid.proj.galp .txt,#grid.galp #txt,#grid.galp .flow{display:contents}
   #grid.proj.galp .imgs{order:-1;align-self:stretch;margin:0 0 20px;width:100%}
@@ -576,7 +574,7 @@ body:has(#zoom.on){overflow:hidden}
   .proj .pn{margin-top:24px}
   .proj .pn a{padding:16px 0;font-size:20px}
   .proj .flow .blk{scroll-margin-top:76px}
-  .proj .mscene .ec-more{margin:4px auto 0}
+  .proj .ec-more{display:none}
   .proj .blk .brk:not(:empty){margin-bottom:18px}
   .proj .longspec .maker{font-size:15px}
   .proj .mscene .legs .gc{margin-bottom:10px}
@@ -650,8 +648,8 @@ function cardsHtml(){
     var sc=secOf(r.section),cs=thumbOf(r);
     return '<a class="hc" href="#'+r.slug+'" style="--dc:'+sc.color+'"><span class="ph2">'+
       (cs?'<img loading="lazy" src="'+esc(cs)+'" alt="">':'')+'</span>'+
-      '<span class="card-meta"><span>'+esc(sc.label)+'</span>'+esc(r.date.slice(0,4))+'</span>'+
-      '<b class="t">'+esc(r.title)+'</b></a>';
+      '<b class="t">'+esc(r.title)+'</b>'+
+      '<span class="card-meta">'+esc(sc.label)+'</span></a>';
   }).join('')+'</div>';
 }
 var homeOff=null;
