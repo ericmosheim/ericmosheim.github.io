@@ -1020,8 +1020,29 @@ function aboutTxt(){
 function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 
 var $app=document.getElementById('app');
-$app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Work index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><clipPath id="mkc"><circle cx="12" cy="12" r="10"/></clipPath><circle cx="12" cy="12" r="10" stroke-width="1.5"/><path stroke-width="1.5" d="M2 12H8"/><g clip-path="url(#mkc)"><path stroke-width="2.7" stroke-linecap="butt" d="M21 5.3Q9.2 6 8.3 12Q9.2 18 21 18.7M8.3 12H22"/></g></svg><span>Work</span></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
+$app.innerHTML='<div class="top"><a href="#" class="mk" id="work-link" aria-label="Work index"><svg id="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><clipPath id="mkc"><circle cx="12" cy="12" r="10"/></clipPath><circle cx="12" cy="12" r="10" stroke-width="1.5"/><g clip-path="url(#mkc)"><path class="t" stroke-width="1.5"/><path class="e" stroke-linecap="butt"/></g></svg><span>Work</span></a><span id="brand">'+esc(SITE.name)+'</span><a class="info" id="about-link" href="#about">About</a></div>'+
   '<div id="grid"><nav class="nav" id="nav" aria-label="Work"></nav><div class="txt"><div class="fade" id="txt"></div></div><div class="imgs"><div class="fade" id="imgs"></div></div></div>';
+/* icon: an E at rest; on hover it turns a quarter clockwise and straightens into an upright peace sign */
+(function(){
+  var s=document.getElementById('mark'),a=document.getElementById('work-link'),t=s.querySelector('.t'),e=s.querySelector('.e'),p=0,raf=0,
+      still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function draw(){
+    function m(x,y){return +(x+(y-x)*p).toFixed(3)}
+    var x=m(21,19.6),d=m(6.7,7.6),cx=m(9.2,15.5),cd=m(6,3.5),v=m(8.3,12);
+    e.setAttribute('d','M'+x+' '+(12-d)+'Q'+cx+' '+(12-cd)+' '+v+' 12Q'+cx+' '+(12+cd)+' '+x+' '+(12+d)+'M'+v+' 12H22');
+    e.setAttribute('stroke-width',m(2.7,1.5));
+    t.setAttribute('d','M2 12H'+(v+.2));
+    s.style.transform='rotate('+90*p+'deg)';
+  }
+  function go(to){
+    cancelAnimationFrame(raf);if(still){p=to;draw();return}
+    var from=p,t0=0,D=480*Math.max(.35,Math.abs(to-from));
+    raf=requestAnimationFrame(function f(n){t0=t0||n;var q=Math.min(1,(n-t0)/D);p=from+(to-from)*(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2);draw();if(q<1)raf=requestAnimationFrame(f)});
+  }
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches){a.addEventListener('mouseenter',function(){go(1)});a.addEventListener('mouseleave',function(){go(0)})}
+  else if(!still){p=1;setTimeout(function(){go(0)},900)}
+  draw();
+})();
 var $grid=document.getElementById('grid'),$nav=document.getElementById('nav'),$txt=document.getElementById('txt'),$imgs=document.getElementById('imgs'),$brand=document.getElementById('brand');
 
 function show(mode,cur,txt,imgs,title,cls){
