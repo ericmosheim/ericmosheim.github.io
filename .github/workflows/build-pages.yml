@@ -14,7 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Provide WebP conversion for mobile photos
+        run: |
+          if ! command -v magick && ! command -v convert; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
       - run: node build.js
+      - name: Check that mobile photos were generated
+        run: node -e "global.window=global; require('./sizes.js'); if (!Object.keys(window.PREVIEWS).length) process.exit(1)"
       - name: Save and publish the pages that changed
         env:
           GH_TOKEN: ${{ github.token }}
