@@ -61,7 +61,27 @@ const route=()=>known(PATHS?location.pathname:location.hash.slice(1));
 if(!PATHS){brand.href='#';$('.links a').href='#about'}
 const app=$('#app'),panel=$('#index'),indexButton=$('[data-index]'),kept={};
 let here=null,clicked=false;
+const bar=$('.bar');
+let lastTop=0;
+function showBar(){
+  lastTop=Math.max(scrollY,0);
+  bar.classList.remove('away');
+}
+addEventListener('scroll',()=>{
+  if(!phone.matches||!panel.hidden||$('dialog[open]'))return;
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+  if(y<bar.offsetHeight)return showBar();
+  if(Math.abs(y-lastTop)<12)return;
+  bar.classList.toggle('away',y>lastTop);
+  lastTop=y;
+},{passive:true});
+phone.addEventListener('change',()=>toggle(false));
 function toggle(open){
+  showBar();
+  indexButton.textContent=open&&phone.matches?'Close':'Index';
+  app.inert=open&&phone.matches;
+  $('.foot').inert=open&&phone.matches;
+  if(open)panel.scrollTop=0;
   panel.hidden=!open;indexButton.setAttribute('aria-expanded',open);document.documentElement.classList.toggle('open',open);
   if(open&&!phone.matches)scrollTo(0,0);
 }
@@ -131,7 +151,9 @@ function spin(n){
   const f=n.closest('.stool'),b=$('[data-all]',f),im=$('img',b),k=+n.dataset.leg,s=b.dataset.all.split('|')[k];
   $$('.who button',f).forEach(x=>x.setAttribute('aria-pressed',x===n));
   if(b.dataset.view===s)return;b.dataset.view=s;
-  const next=new Image();next.src=s;next.decode().catch(()=>{}).then(()=>{if(b.dataset.view===s){im.src=s;im.alt=`Stool, leg by ${n.textContent} in front`}});
+  const next=new Image();
+  const thumb=window.PREVIEWS?.[s]?.[0]?.[0];
+  next.src=(phone.matches&&thumb)||s;next.decode().catch(()=>{}).then(()=>{if(b.dataset.view===s){const source=$('source',b);if(source)source.srcset=thumb||s;im.src=source?s:next.src;im.alt=`Stool, leg by ${n.textContent} in front`}});
 }
 app.addEventListener('pointerover',e=>{
   if(e.pointerType==='touch')return;
@@ -160,6 +182,11 @@ document.addEventListener('click',e=>{
   const w=t.closest('.who button');if(w)return spin(w);
   const s=t.closest('.switch');
   if(s){const on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);$('.lamp').classList.toggle('off',!on);return}
+  if(t.closest('.studies-back')){
+    const links=$('.cuts');
+    links.scrollIntoView({behavior:still.matches?'auto':'smooth'});
+    links.focus({preventScroll:true});return;
+  }
   const st=t.closest('[data-study]');
   if(st){const b=$(`[data-band="${st.dataset.study}"]`);b.scrollIntoView({behavior:still.matches?'auto':'smooth'});b.focus({preventScroll:true});return}
   if(t.matches('video')&&!t.controls)return t.paused?t.play():t.pause();
@@ -211,3 +238,4 @@ if(framed){
   addEventListener(PATHS?'popstate':'hashchange',tell);
   parent.postMessage({ready:1,at:route()},'*');
 }
+

@@ -61,13 +61,20 @@ const RATIO=window.SIZES||(window.SIZES={});
 /* p: 'path' or {src,tag,r,html}. A row is a list of photos; a nested list is a column inside the row. */
 const norm=p=>typeof p==='string'?{src:p,tag:CAPTION[p]}:p;
 const ratio=p=>p.r||RATIO[p.src]||(/\.mp4$/.test(p.src)?1.7778:1.5);
+// Mobile art direction only. Desktop and enlarged views use the original file.
+function mobilePhoto(src,img,slot='100vw',override=''){
+  const copies=window.PREVIEWS?.[override||src];
+  if(!copies&&!override)return img;
+  const set=copies?copies.map(([path,width])=>path+' '+width+'w').join(', '):override;
+  return `<picture><source media="(max-width:900px)" sizes="${slot}" srcset="${set}">${img}</picture>`;
+}
 function ph(p,o='',eager){
   p=norm(p);const r=ratio(p),alt=esc(p.alt||ALT[p.src]||''),st=`--r:${r}${o?`;--o:${o}`:''}`;
   if(p.html)return `<figure class="ph" style="${st}">${p.html}</figure>`;
   if(/\.mp4$/.test(p.src))return `<figure class="ph" style="${st}"><video src="${p.src}" aria-label="${alt}" muted loop playsinline preload="metadata" ${still.matches?'controls':'autoplay'}></video></figure>`;
   const im=`<img src="${p.src}" alt="${alt}"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async"${p.pos?` style="object-position:${p.pos}"`:''}>`;
   const tag=p.tag?`<figcaption class="tag">${esc(p.tag)}</figcaption>`:'';
-  return `<figure class="ph" style="${st}"><button type="button" data-view="${p.src}" data-cap="${esc(p.tag||'')}" aria-label="Enlarge: ${alt}">${im}</button>${tag}</figure>`;
+  return `<figure class="ph" style="${st}"><button type="button" data-view="${p.src}" data-cap="${esc(p.tag||'')}" aria-label="Enlarge: ${alt}">${mobilePhoto(p.src,im)}</button>${tag}</figure>`;
 }
 /* Every photo in a row ends up the same height, and a column of photos matches it exactly:
    the widest gap allowance is shared out so nothing needs cropping. */
@@ -112,12 +119,12 @@ function wall(){
   return rows;
 }
 function card(p,o=''){
-  const i=find(p.slug),c=cardOf(i),img=`<img src="${c.src}" alt="${esc(ALT[c.src]||i.title)}" decoding="async"${c.position?` style="object-position:${c.position}"`:''}>`;
-  return `<a class="ph work${p.first?' work-first':''}" href="${to(i.slug)}" data-slug="${i.slug}" style="--r:${p.r}${o?`;--o:${o}`:''}"><span class="pic">${c.phone?`<picture><source media="(max-width:900px)" srcset="${c.phone}">${img}</picture>`:img}</span><b>${esc(i.title)}</b></a>`;
+  const i=find(p.slug),c=cardOf(i),img=`<img src="${c.src}"${p.first?' fetchpriority="high"':p.lazy?' loading="lazy"':''} alt="${esc(ALT[c.src]||i.title)}" decoding="async"${c.position?` style="object-position:${c.position}"`:''}>`;
+  return `<a class="ph work${p.first?' work-first':''}" href="${to(i.slug)}" data-slug="${i.slug}" style="--r:${p.r}${o?`;--o:${o}`:''}"><span class="pic">${mobilePhoto(c.src,img,i.slug==='exquisite-corpse'?'100vw':'(max-width: 600px) 50vw, 60vw',c.phone)}</span><b>${esc(i.title)}</b></a>`;
 }
 function home(){
-  let year='',first=true;
-  const one=s=>{const f=first;first=false;return {slug:s,src:cardOf(find(s)).src,r:cardOf(find(s)).shape,first:f}};
+  let year='',first=true,position=0;
+  const one=s=>{const f=first;first=false;return {slug:s,src:cardOf(find(s)).src,r:cardOf(find(s)).shape,first:f,lazy:position++>=3}};
   const rows=wall().map(r=>r.map(x=>Array.isArray(x)?x.map(one):one(x)));
   return `<div class="desk"><div class="side"><nav aria-label="All work"><ul class="names">${WORK.map(i=>{
     const y=i.date.slice(0,4),n=y!==year;year=y;
@@ -160,7 +167,7 @@ function project(i){
 /* ---------- Exquisite Corpse ---------- */
 function stools(i){
   /* one photo per stool. Each name turns the stool until that person's leg is in front */
-  const stool=g=>`<figure class="ph stool" style="--r:${ratio(g[0])}"><button type="button" data-view="${g[0].src}" data-all="${g.map(l=>l.src).join('|')}" data-names="${esc(g.map(l=>l.name).join('|'))}" aria-label="Enlarge: stool with legs by ${esc(g.map(l=>l.name).join(', '))}"><img src="${g[0].src}" alt="Stool, leg by ${esc(g[0].name)} in front" loading="lazy" decoding="async"></button><figcaption class="who">${g.map((l,k)=>`<button type="button" data-leg="${k}" aria-pressed="${!k}">${esc(l.name)}</button>`).join('')}</figcaption></figure>`;
+  const stool=g=>`<figure class="ph stool" style="--r:${ratio(g[0])}"><button type="button" data-view="${g[0].src}" data-all="${g.map(l=>l.src).join('|')}" data-names="${esc(g.map(l=>l.name).join('|'))}" aria-label="Enlarge: stool with legs by ${esc(g.map(l=>l.name).join(', '))}">${mobilePhoto(g[0].src,`<img src="${g[0].src}" alt="Stool, leg by ${esc(g[0].name)} in front" loading="lazy" decoding="async">`,'50vw')}</button><figcaption class="who">${g.map((l,k)=>`<button type="button" data-leg="${k}" aria-pressed="${!k}">${esc(l.name)}</button>`).join('')}</figcaption></figure>`;
   const groups=[],fours=[],im=i.event.images.map(p=>p.src),[lead,...more]=i.images.map(p=>p.src);
   for(let k=0;k<i.legs.length;k+=3)groups.push(i.legs.slice(k,k+3));
   for(let k=1;k<groups.length;k+=4)fours.push(groups.slice(k,k+4));
@@ -169,16 +176,16 @@ function stools(i){
   +row(more)+'</div><div data-set>'
   +`<section class="sec split low"><div class="cell"><h2>${esc(i.event.title)}</h2>${facts(i.event.specs)}</div><div>${row([im[0]])}</div></section>`+row(im.slice(1),'pairs')+'</div><div data-set>'
   +`<section class="sec split mine"><div class="cell"><h2>${esc(i.making.title)}</h2><div class="read">${paras(i.making.text)}</div>${facts(i.making.specs)}</div>
-  <div class="row pair">${ph(i.lit.src)}${stool(groups[0])}</div></section>
+  <p class="leg-help">Tap a name to see that designer’s leg.</p><div class="row pair">${ph(i.lit.src)}${stool(groups[0])}</div></section>
   <section class="stools" aria-label="Stools">${fours.map(f=>`<div class="row">${f.map(stool).join('')}</div>`).join('')}</section></div>`;
 }
 
 /* ---------- History as Mentor ---------- */
 function studies(i){
   const quote=p=>/^“.*— /.test(p)?`<p class="quote">${rich(p)}</p>`:`<p>${rich(p)}</p>`;
-  return first(i,{flip:1,lead:cover(i),say:`<div class="cuts">${i.studies.map((s,k)=>`<button type="button" data-study="${k}"><img src="${s.cut}" alt="">${esc(s.title)}</button>`).join('')}</div>`})
+  return first(i,{flip:1,lead:cover(i),say:`<div class="cuts" tabindex="-1">${i.studies.map((s,k)=>`<button type="button" data-study="${k}"><img src="${s.cut}" alt="">${esc(s.title)}</button>`).join('')}</div>`})
   +`<section class="sec split method"><div class="cell"><h2>${esc(i.method.title)}</h2></div><div class="read">${paras(i.method.text)}</div></section>`
-  +i.studies.map((s,k)=>`<section class="sec split study${k%2?' rev':''}" data-band="${k}" tabindex="-1"><div class="cell"><img class="cut" src="${s.cut}" alt="" loading="lazy"><h2>${esc(s.title)}</h2><div class="read">${s.text.map(quote).join('')}</div></div><div>${row(s.images.map((x,n)=>({src:x,alt:`${s.title} study${s.images.length>1?`, photo ${n+1}`:''}`})))}</div></section>`).join('');
+  +i.studies.map((s,k)=>`<section class="sec split study${k%2?' rev':''}" data-band="${k}" tabindex="-1"><div class="cell"><img class="cut" src="${s.cut}" alt="" loading="lazy"><h2>${esc(s.title)}</h2><div class="read">${s.text.map(quote).join('')}</div></div><div>${row(s.images.map((x,n)=>({src:x,alt:`${s.title} study${s.images.length>1?`, photo ${n+1}`:''}`})))}</div><button class="studies-back" type="button">↑ Back to studies</button></section>`).join('');
 }
 
 /* ---------- About ---------- */
@@ -195,13 +202,14 @@ function about(){
 function foot(r){
   const i=find(r);
   const k=i?WORK.indexOf(i):-1,next=i&&WORK[(k+1)%WORK.length],prev=k>0&&WORK[k-1];
-  return `${next?`<a class="next" href="${to(next.slug)}"><img src="${cover(next)}" alt="" loading="lazy"><span><em>Next project</em><b>${esc(next.title)}</b></span></a>`:''}
+  return `${next?`<a class="next" href="${to(next.slug)}">${mobilePhoto(cover(next),`<img src="${cover(next)}" alt="" loading="lazy">`,'28vw')}<span><em>Next project</em><b>${esc(next.title)}</b></span></a>`:''}
   <div class="ends">${prev?`<a href="${to(prev.slug)}">Previous: ${esc(prev.title)}</a>`:''}${r?`<a href="${to('')}">All work</a>`:''}<a class="push" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">Instagram</a></div>`;
 }
 
 /* ---------- a whole page ---------- r is '' for home, 'about', or a project */
 const page=r=>r==='about'?about():find(r)?project(find(r)):home();
 const title=r=>(r==='about'?'About – ':find(r)?find(r).title+' – ':'')+'Eric Mosheim';
-const list=r=>`<ul>${WORK.map(w=>`<li><a href="${to(w.slug)}"${w.slug===r?' aria-current="page"':''}>${esc(w.title)}</a></li>`).join('')}</ul>`;
+const list=r=>`<ul>${WORK.map((w,k)=>`<li><a href="${to(w.slug)}"${w.slug===r?' aria-current="page"':''}><small>${WORK[k-1]?.date.slice(0,4)===w.date.slice(0,4)?'':esc(w.date.slice(0,4))}</small>${esc(w.title)}</a></li>`).join('')}</ul>`;
 /* a short fingerprint of a page, so the browser can tell when the saved page is already up to date */
 const sum=s=>{let h=5381;for(let k=0;k<s.length;k++)h=(h*33^s.charCodeAt(k))>>>0;return h.toString(36)};
+

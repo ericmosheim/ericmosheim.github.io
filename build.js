@@ -31,7 +31,32 @@ const sizes={};
 for(const f of [...new Set([...shown.matchAll(/img\/[\w\/-]+\.(?:jpe?g|png|webp)/g)].map(m=>m[0]).concat(fs.readdirSync('img').map(f=>'img/'+f).filter(f=>/\.(jpe?g|png|webp)$/.test(f))))].sort())
   if(fs.existsSync(f)){const s=size(f);if(s)sizes[f]=+(s[0]/s[1]).toFixed(4)}
 const put=(f,s)=>{if(!fs.existsSync(f)||read(f)!==s){fs.writeFileSync(f,s);console.log('wrote',f)}};
-put('sizes.js','/* Made by build.js: width divided by height of each photo. */\nwindow.SIZES='+JSON.stringify(sizes)+';\n');
+/* Responsive copies are generated alongside the static pages. Keep originals for the viewer.
+   Only publish variants we actually wrote. A missing converter falls back to the originals. */
+const {spawnSync}=require('node:child_process');
+const tool=['magick','convert'].find(name=>spawnSync(name,['-version']).status===0);
+const variants={};
+if(tool){
+  const dest='img/responsive';
+  fs.mkdirSync(dest,{recursive:true});
+  const covers=new Set(window.SITE_DATA.items.filter(i=>!i.hidden).flatMap(i=>[i.card?.src||i.images[0]?.src,i.card?.phone]));
+  for(const f of Object.keys(sizes)){
+    if(!shown.includes(f)||!/^img\/[\w/-]+\.(jpe?g|webp)$/i.test(f)||f.includes('..')||f.startsWith(dest+'/'))continue;
+    const [width]=size(f);
+    const key=crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0,16);
+    for(const w of covers.has(f)?[540,1000]:[960]){
+      if(width<=w*1.1)continue;
+      const out=dest+'/'+key+'-'+w+'.webp';
+      if(!fs.existsSync(out)){
+        const result=spawnSync(tool,[f+'[0]','-auto-orient','-resize',w+'x>','-strip','-quality','83',out]);
+        if(result.status!==0||!fs.existsSync(out)||!fs.statSync(out).size){fs.rmSync(out,{force:true});console.warn('No preview for',f);continue}
+      }
+      if(fs.statSync(out).size<fs.statSync(f).size)(variants[f]??=[]).push([out,w]);
+    }
+  }
+}else console.warn('Install ImageMagick to generate responsive copies');
+
+put('sizes.js','/* Made by build.js: width divided by height of each photo. */\nwindow.SIZES='+JSON.stringify(sizes)+';\nwindow.PREVIEWS='+JSON.stringify(variants)+';\n');
 run(read('sizes.js'));run(read('render.js'));
 const {WORK,SITE,find,page,foot,title,list,sum,esc,themeCss,fontFile}=run('({WORK,SITE,find,page,foot,title,list,sum,esc,themeCss,fontFile})');
 
@@ -123,3 +148,4 @@ put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:/
 put('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
 /* pages of projects that were removed or hidden */
 for(const f of fs.readdirSync('.'))if(/\.html$/.test(f)&&f!=='404.html'&&!routes.includes(f==='index.html'?'':f.slice(0,-5))&&read(f).includes(MADE)){fs.unlinkSync(f);console.log('removed',f)}
+
