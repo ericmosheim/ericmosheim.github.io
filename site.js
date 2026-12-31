@@ -57,7 +57,15 @@ function travel(from){
 
 /* ---------- moving between pages ---------- */
 const known=s=>{try{s=decodeURIComponent(s)}catch(e){}s=s.replace(/^.*\//,'').replace(/\.html$/,'');return s==='about'||find(s)?s:''};
-const route=()=>known(PATHS?location.pathname:location.hash.slice(1));
+const route=()=>known(PATHS?location.pathname:location.hash.split('#')[1]||'');
+const sectionOf=url=>url.hash.split('#')[PATHS?1:2]||'';
+function jumpStudy(){
+  const el=document.getElementById(sectionOf(location));
+  if(!el?.matches('.study[data-band]'))return false;
+  el.scrollIntoView({block:'start',behavior:'instant'});
+  el.focus({preventScroll:true});
+  return true;
+}
 if(!PATHS){brand.href='#';$('.links a').href='#about'}
 const app=$('#app'),panel=$('#index'),indexButton=$('[data-index]'),kept={};
 let here=null,clicked=false;
@@ -100,18 +108,22 @@ function draw(fresh){
   $$('.ph img').forEach(im=>{const s=im.getAttribute('src');if(RATIO[s]||im.closest('.work,.book'))return;const fit=()=>im.naturalHeight&&im.closest('.ph').style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4));im.complete?fit():im.addEventListener('load',fit)});
 }
 function go(){
-  const r=route();if(r===here)return;
+  const r=route();
+  if(r===here){
+    if(find(r)?.studies){toggle(false);if(!jumpStudy())scrollTo(0,0)}
+    clicked=false;return;
+  }
   const from=here;if(!clicked)kept[from]=scrollY;const back=!clicked;clicked=false;
   $$('dialog[open]').forEach(d=>d.close());
   const hero=from===''&&r?$(`.work[data-slug="${CSS.escape(r)}"] .pic`):null,b=hero&&hero.getBoundingClientRect(),seen=b&&b.bottom>0&&b.top<innerHeight&&!$('.peeking');
   const resize=(from==='')!==(r===''),was=place();let moves=[];
   const swap=()=>{
-    draw();const y=back?kept[r]||0:0;scrollTo(0,y);
+    draw();const jumped=jumpStudy(),y=jumped?scrollY:back?kept[r]||0:0;if(!jumped)scrollTo(0,y);
     /* the name only travels when both ends of the trip are on screen */
     if(resize&&!still.matches&&was.w.bottom>0&&y<200){moves=travel(was);moves.forEach(m=>m.pause())}
     if(resize){if(!moves.length)mark('house',!!r,true);else if(r==='')armed=!brand.matches(':hover')}
     if(seen){const l=$('.lead .ph');if(l)l.style.viewTransitionName='photo'}
-    if(!back){const h=$('h1',app);if(h&&r)h.focus({preventScroll:true})}
+    if(!back&&!jumped){const h=$('h1',app);if(h&&r)h.focus({preventScroll:true})}
   };
   const start=()=>{moves.forEach(m=>m.play());if(moves.length)mark('house',!!r)};
   if(document.startViewTransition&&!still.matches){
@@ -164,7 +176,7 @@ app.addEventListener('pointerover',e=>{
 /* ---------- clicks ---------- */
 /* which page of this site a link goes to, or nothing if it leaves the site */
 function inside(a){
-  if(!PATHS)return a.getAttribute('href')[0]==='#'?known(a.getAttribute('href').slice(1)):null;
+  if(!PATHS)return a.getAttribute('href')[0]==='#'?known(a.getAttribute('href').slice(1).split('#')[0]):null;
   if(a.origin!==location.origin||a.target)return null;
   return a.pathname==='/'?'':known(a.pathname)||null;
 }
@@ -172,6 +184,12 @@ document.addEventListener('click',e=>{
   const t=e.target,a=t.closest('a[href]'),dest=a&&inside(a);
   if(typeof dest==='string'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
     kept[here]=scrollY;
+    const section=sectionOf(a);
+    if(find(dest)?.studies&&(section||dest===here&&sectionOf(location))){
+      e.preventDefault();clicked=true;
+      history[framed?'replaceState':'pushState'](null,'',to(dest)+(section?'#'+section:''));
+      go();return;
+    }
     if(dest===here){e.preventDefault();toggle(false);scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}
     else{clicked=true;if(PATHS){e.preventDefault();history[framed?'replaceState':'pushState'](null,'',to(dest));go()}}
     return;
@@ -222,7 +240,7 @@ d.addEventListener('close',()=>{clearTimeout(timer);d.className='';stage.replace
 d.addEventListener('cancel',e=>{if(!pic.hidden&&pic.alt!=='Exhibition flyer'){e.preventDefault();back()}});
 })();
 
-draw(true);mark('house',!!route(),true);
+draw(true);mark('house',!!route(),true);jumpStudy();
 
 /* ---------- live preview in the editor (ericmosheim.com/admin) ---------- */
 if(framed){

@@ -15,8 +15,10 @@ const still=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: 
 const PATHS=typeof location==='undefined'||/(^|\.)ericmosheim\.com$|\.github\.io$|^localhost$|^127\./.test(location.hostname);
 const to=s=>PATHS?s||'./':'#'+s;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// The cutout stays with a study even when its heading changes.
+const studyId=s=>s.cut.match(/thesis-cut-([a-z-]+)\.webp$/)?.[1]||s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 /* [words](link) becomes a link */
-const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf|#[\w-]+)\)/g,(m,t,u)=>u[0]==='#'?`<a href="${to(u.slice(1))}">${t}</a>`:`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w\/.-]+\.pdf|#[\w-]+(?:#[\w-]+)?)\)/g,(m,t,u)=>u[0]==='#'?`<a href="${to(u.slice(1))}">${t}</a>`:`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
 const paras=a=>a.map(p=>`<p>${rich(p)}</p>`).join('');
 
 /* ---------- colors and fonts ---------- */
@@ -185,7 +187,7 @@ function studies(i){
   const quote=p=>/^“.*— /.test(p)?`<p class="quote">${rich(p)}</p>`:`<p>${rich(p)}</p>`;
   return first(i,{flip:1,lead:cover(i),say:`<div class="cuts" tabindex="-1">${i.studies.map((s,k)=>`<button type="button" data-study="${k}"><img src="${s.cut}" alt="">${esc(s.title)}</button>`).join('')}</div>`})
   +`<section class="sec split method"><div class="cell"><h2>${esc(i.method.title)}</h2></div><div class="read">${paras(i.method.text)}</div></section>`
-  +i.studies.map((s,k)=>`<section class="sec split study${k%2?' rev':''}" data-band="${k}" tabindex="-1"><div class="cell"><img class="cut" src="${s.cut}" alt="" loading="lazy"><h2>${esc(s.title)}</h2><div class="read">${s.text.map(quote).join('')}</div></div><div>${row(s.images.map((x,n)=>({src:x,alt:`${s.title} study${s.images.length>1?`, photo ${n+1}`:''}`})))}</div><button class="studies-back" type="button">↑ Back to studies</button></section>`).join('');
+  +i.studies.map((s,k)=>`<section class="sec split study${k%2?' rev':''}" id="${studyId(s)}" data-band="${k}" tabindex="-1"><div class="cell"><img class="cut" src="${s.cut}" alt="" loading="lazy"><h2>${esc(s.title)}</h2><div class="read">${s.text.map(quote).join('')}</div></div><div>${row(s.images.map((x,n)=>({src:x,alt:`${s.title} study${s.images.length>1?`, photo ${n+1}`:''}`})))}</div><button class="studies-back" type="button">↑ Back to studies</button></section>`).join('');
 }
 
 /* ---------- About ---------- */
