@@ -269,3 +269,16 @@ body:has(dialog[open]){overflow:hidden}
   .who-is .facts a{display:inline-block;padding:8px 0;overflow-wrap:anywhere}
   .who-is{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 }
+
+/* Grow the introduction with its copy, keeping the supporting material separate. */
+.first>.say{min-width:0;overflow-wrap:break-word}
+.first>.say>*{flex-shrink:0}
+.first>.say>.paper{padding-top:clamp(40px,3.6vw,72px)}
+@media(min-width:901px){
+  .first,.first.flip{grid-template-rows:auto minmax(min-content,1fr)}
+  .first>.say>.facts,.first>.say>.cuts{padding-top:clamp(32px,2.5vw,52px)}
+  .first:has(.paper)>.lead{max-width:48vw}
+  .first:has(.paper){margin-bottom:clamp(32px,3vw,64px)}
+  .first>.say>.paper{padding-top:clamp(56px,4.5vw,86px);gap:clamp(30px,3vw,52px)}
+  .paper img{height:clamp(120px,10.5vw,150px)}
+}
