@@ -122,7 +122,7 @@ window.SITE_DATA = {
       "season": "Winter 2026",
       "text": [
         "An altar defined as an index.",
-        "Conversations about how many bands have “horse” in their name led me to make a small index of the horse’s presence in culture. The hand-carved frame and hammered brass knob borrow from a rustic aesthetic I associate with horses. Behind the door’s carved halftone portrait are CDs referencing horses in their band names or album titles, a horseshoe found on a hike with my family, a knight from a chess set, a wind-up toy horse, and hay."
+        "Inspired by conversations I’d had about how many bands have “horse” in their name, I made this cabinet as a small index of the horse’s presence in culture. The hand-carved frame and hammered brass knob allude to the rustic aesthetic I associate with horses. Drawing from my screen printing practice, I experimented with carving a halftone portrait into the door. Inside are CDs with band names or album titles referencing horses, a horseshoe I found hiking with my family, a knight from a chess set, a wind-up toy horse, and a bundle of hay."
       ],
       "specs": [
         [
@@ -186,7 +186,7 @@ window.SITE_DATA = {
       "date": "2026-05",
       "season": "2026",
       "text": [
-        "A mounted piece of fossilized coral found while walking along the beach at Sandy Hook in northern New Jersey. Drawing from museum artifact mounting techniques, I shaped two arms to hold the coral in front of an aluminum plate with a diffusion shade. With the light off, the fossil is on display. With the light on, its internal structure is revealed."
+        "A mount for a piece of fossilized coral I found on the beach at Sandy Hook in northern New Jersey. Interested in museum mountmaking techniques, I shaped two wire arms to hold the coral in front of a diffused light. With the light off, the fossil is on display. With the light on, its internal structure is revealed."
       ],
       "specs": [
         [
@@ -242,8 +242,8 @@ window.SITE_DATA = {
       "date": "2025-06",
       "season": "Summer 2025",
       "text": [
-        "Exquisite Corpse was a furniture experiment I curated with Max Hurley, adapting the Surrealist drawing game of the same name to the three-legged stool. We invited 39 designers working in New York City, at different stages of their careers, to each design and make a single stool leg without seeing the others. The only requirement was that it be 15 inches tall.",
-        "We made the seats. To keep the combinations a surprise even to us, we grouped the legs in threes in the order they arrived. Together, the 13 stools form a collective portrait of a small part of New York’s design community."
+        "Exquisite Corpse was a furniture experiment and exhibition I curated with Max Hurley. In the Surrealist drawing game of the same name, participants take turns drawing parts of a figure, folding the paper to conceal their contributions from one another. Only when the paper is unfolded at the end do the participants see the figure they’ve drawn together. Adapting the game to furniture, we invited 39 artists, designers, and makers working in New York City, at different stages of their careers, to each make a single stool leg. The only requirement was that it be 15 inches tall.",
+        "We chose a three-legged stool for the simple reason that three points of contact allow a stool to always sit without rocking. We made the seats, then grouped the legs in the order they arrived, preserving the element of surprise even for ourselves. Together, the 13 stools form a collective portrait of a small part of New York’s design community."
       ],
       "specs": [],
       "images": [
@@ -495,7 +495,8 @@ window.SITE_DATA = {
           "src": "img/ec/l38.webp",
           "name": "Kylie Mitchell"
         }
-      ]
+      ],
+      "opening": false
     },
     {
       "slug": "tool-shelf",
