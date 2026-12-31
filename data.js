@@ -575,8 +575,8 @@ window.SITE_DATA = {
       "method": {
         "title": "Method",
         "text": [
-          "I began by collecting objects that had influenced me throughout my time at Parsons. I thought of each as the tip of an iceberg, beneath which lay its making, its conception, and the life of its maker. I read about each person’s life, taking from it an idea that resonated with me, and made a study object through which to explore that idea. Together, these studies formed a kind of cabinet of curiosities, a collection of thoughts from which I designed the [Tool Shelf](#tool-shelf).",
-          "In formalizing this largely intuitive process, I hoped to offer others a sense of direction while leaving the discoveries to them. The curriculum begins with an object you intend to make and ends with one informed by your discoveries."
+          "I began by collecting objects that had caught my attention or inspired me throughout my time at Parsons. I thought of each as the tip of an iceberg, beneath it the circumstances in which it was made, the process by which it was made, and the life of its maker. I read about the lives of the people behind these objects, trying to boil down my understanding of each individual's philosophy into a single word. I then meditated on these words, using them as starting points for a series of study objects. Sometimes this meant adapting an idea to a contemporary context. Other times, it meant interpreting it personally or using it as a prompt for improvisation in the shops. Together, these studies formed a kind of cabinet of curiosities, a collection of thoughts from which I designed the [Tool Shelf](#tool-shelf).",
+          "I aimed to formalize this process into a curriculum others could use, giving them a sense of direction while leaving the discoveries to them. The curriculum begins with an object you intend to make and ends with one informed by what you find along the way."
         ]
       },
       "studies": [
