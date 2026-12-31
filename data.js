@@ -504,8 +504,8 @@ window.SITE_DATA = {
       "date": "2024-05",
       "season": "Spring 2024",
       "text": [
-        "Coming to the end of my time at Parsons, I wanted to make myself a place to continue making and learning. A portable woodshop and library. Throughout my thesis, [History as Mentor](#history-as-mentor), I had come to understand reading as a means of making, and making as a means of learning. Books hang the way tools do, and tools sit on the shelf the way books do.",
-        "The shelves are made of insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The top drawer, made of pine, is the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a surface for the next one."
+        "Over the course of my thesis, [History as Mentor](#history-as-mentor), I came to understand reading as a means of making, and making as a means of learning. As I approached graduation, I wanted to make myself a space to continue both. On the Tool Shelf, books hang as tools usually do, and tools sit on the shelf like books.",
+        "Inspired in part by the knotted walnut I used in Harmony, I made the shelves from insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The joinery borrows from the adaptation of the tusk tenon in wood and metal I developed in Simple. The top drawer, made of the same pine I used in Universal, acts as the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a writing surface for my next one."
       ],
       "specs": [
         [
