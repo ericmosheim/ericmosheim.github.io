@@ -505,7 +505,7 @@ window.SITE_DATA = {
       "season": "Spring 2024",
       "text": [
         "Over the course of my thesis, [History as Mentor](#history-as-mentor), I came to understand reading as a means of making, and making as a means of learning. As I approached graduation, I wanted to make myself a space to continue both. On the Tool Shelf, books hang as tools usually do, and tools sit on the shelf like books.",
-        "Inspired in part by the knotted walnut I used in Harmony, I made the shelves from insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The joinery borrows from the adaptation of the tusk tenon in wood and metal I developed in Simple. The top drawer, made of the same pine I used in Universal, acts as the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a writing surface for my next one."
+        "Inspired in part by the knotted walnut I used in [Harmony](#history-as-mentor#harmony), I made the shelves from insect-riddled walnut from a tree that fell on Tyler Kelley’s property in West Virginia. The joinery borrows from the adaptation of the tusk tenon in wood and metal I developed in [Simple](#history-as-mentor#simple). The top drawer, made of the same pine I used in [Universal](#history-as-mentor#universal), acts as the brain of the Tool Shelf. It holds an archive of my filled sketchbooks and notebooks. Above it, a writing surface for my next one."
       ],
       "specs": [
         [
