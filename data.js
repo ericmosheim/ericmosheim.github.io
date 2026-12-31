@@ -557,7 +557,8 @@ window.SITE_DATA = {
       "date": "2024-05",
       "season": "Spring 2024",
       "text": [
-        "I understand a mentor to be someone who teaches that which can only be discovered. For my thesis at Parsons, I developed a curriculum through which historical figures could act as mentors in the design process."
+        "I understand a mentor to be someone who teaches that which can only be discovered.",
+        "For my thesis at Parsons, I wanted to bring a more academic approach to what had largely been an intuitive design process. Interested in how the people whose work inspired me came to think the way they did, I developed a curriculum in which historical figures could act as mentors through the study of their lives and work."
       ],
       "specs": [],
       "images": [
@@ -585,7 +586,7 @@ window.SITE_DATA = {
           "cut": "img/thesis-cut-simple.webp",
           "text": [
             "“Do all your work as though you had a thousand years to live, and as you would if you knew you must die tomorrow.” — Mother Ann Lee",
-            "I was drawn to the Shakers’ spiritual devotion to making. Thinking about what simplicity might mean in my own practice, I began to question my dependence on manufactured fasteners and adhesives. I adapted a traditional woodworking joint, the tusk tenon, to join wood and steel."
+            "I was drawn to the Shakers' spiritual devotion to making, and their objection to ornament as something unnecessary. Thinking about simplicity in my own practice, I began to question what was unnecessary there too. I was often combining wood and metal at the time, and I wondered whether there was a more natural way to join them, without fasteners or adhesives. I adapted a traditional woodworking joint, the tusk tenon, to hold the two together."
           ],
           "images": [
             "img/thesis-simple-1.jpg",
@@ -634,7 +635,8 @@ window.SITE_DATA = {
             "img/thesis-harmony-1.jpg"
           ]
         }
-      ]
+      ],
+      "opening": true
     },
     {
       "slug": "ash-light",
